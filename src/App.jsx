@@ -1,172 +1,174 @@
+import { useEffect, useState } from 'react'
 import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
-import { menuCategories } from './data/menu'
+import { menuArabic, menuCategories } from './data/menu'
+import { uiCopy } from './data/translations'
 import './App.css'
 
-function formatPrice(price) {
-  return `${price} JD`
+function formatPrice(price, copy) {
+  return `${price} ${copy.menu.jd}`
 }
 
-function AppHeader() {
+function priceLabel(label, copy) {
+  if (!label) return ''
+  return copy.menu.sizes[label] || label
+}
+
+function localizedItemName(item, language) {
+  if (language === 'ar') return menuArabic.names[item.name] || item.name
+  return item.name.replace(/^(.+?)\s\((.+)\)$/, '$2')
+}
+
+function localizedItemDescription(item, language) {
+  if (language === 'ar') return menuArabic.descriptions[item.name] || item.description
+  return item.description
+}
+
+function PriceList({ item, copy }) {
+  if (item.prices.length === 0) return null
+
+  return (
+    <div className="prices">
+      {item.prices.map((price) => (
+        <span key={`${item.name}-${price.label}-${price.price}`}>
+          {priceLabel(price.label, copy) && `${priceLabel(price.label, copy)} `}
+          {formatPrice(price.price, copy)}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function TalabatOrderButton({ label, className = '' }) {
+  return (
+    <a
+      className={`talabat-order-button ${className}`.trim()}
+      href={contact.talabat}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+    >
+      <img src="/talabat-logo.png" alt="" />
+    </a>
+  )
+}
+
+function TranslationIcon() {
+  return (
+    <svg className="translation-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 5h9M9 3v2m2 0c-.7 3.1-2.6 5.7-5.7 7.9M6 8.5c1 1.8 2.4 3.2 4.3 4.2M13 19l4-9 4 9m-6.7-3h5.4M3 19h7"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+    </svg>
+  )
+}
+
+function MenuCategory({ category, copy, language, compact = false }) {
+  const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
+  const categoryMeta = language === 'ar' ? category.title : category.titleAr
+
+  return (
+    <article className={`menu-category${compact ? ' compact' : ''}`}>
+      <div className="category-top">
+        <img src={category.imageSrc} alt="" loading="lazy" />
+        <div>
+          <p className="category-ar">{categoryMeta}</p>
+          <h3>{categoryTitle}</h3>
+        </div>
+      </div>
+      <div className="menu-items">
+        {category.items.map((item) => (
+          <div className="menu-item" key={`${category.id}-${item.name}`}>
+            <img src={item.imageSrc} alt="" loading="lazy" />
+            <div>
+              <h4>{localizedItemName(item, language)}</h4>
+              {localizedItemDescription(item, language) && (
+                <p>{localizedItemDescription(item, language)}</p>
+              )}
+              <div className="menu-item-footer">
+                <PriceList item={item} copy={copy} />
+                <TalabatOrderButton label={copy.menu.itemOrder} className="talabat-order-button--item" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </article>
+  )
+}
+
+function AppHeader({ copy, language, onLanguageToggle, onNavigate }) {
   return (
     <header className="site-header">
-      <a className="logo-link" href="#home" aria-label="Drinkat home">
-        <img src={brand.logo} alt="Drinkat" />
-      </a>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {navLinks.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
-      <a className="order-button" href={contact.talabat} target="_blank" rel="noreferrer">
-        Order on Talabat
-      </a>
+      <div className="nav-inner">
+        <a
+          className="logo-link"
+          href="/#home"
+          aria-label={copy.header.homeLabel}
+          onClick={(event) => onNavigate(event, '/#home')}
+        >
+          <img src={brand.logo} alt="Drinkat" />
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} onClick={(event) => onNavigate(event, link.href)}>
+              {copy.nav[link.href]}
+            </a>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <button
+            className="language-toggle"
+            type="button"
+            onClick={onLanguageToggle}
+            aria-label={copy.switchLanguage}
+            aria-pressed={language === 'ar'}
+          >
+            <TranslationIcon />
+          </button>
+          <TalabatOrderButton label={copy.header.orderNow} className="talabat-order-button--header" />
+        </div>
+      </div>
     </header>
   )
 }
 
-function Hero() {
+function Hero({ copy, onNavigate }) {
   return (
     <section id="home" className="hero-section">
-      <video className="hero-video" autoPlay muted loop playsInline poster={brand.featuredImage}>
-        <source src={brand.heroVideo} type="video/mp4" />
-      </video>
-      <div className="hero-overlay" />
       <div className="hero-content">
-        <img className="hero-logo" src={brand.logo} alt="Drinkat" />
-        <p className="eyebrow">Coffee, juices & smash burgers</p>
-        <h1>
-          Drink Now
-          <span>Since 2019</span>
-        </h1>
-        <p className="hero-copy">
-          A modern lifestyle brand for a bold, energetic generation across Amman and Zarqa.
-        </p>
-        <div className="hero-actions">
-          <a className="primary-action" href="#menu">
-            Explore menu
-          </a>
-          <a className="secondary-action" href="#visit">
-            Visit us
-          </a>
+        <div className="hero-copy-panel">
+          <p className="eyebrow">{copy.hero.eyebrow}</p>
+          <h1>
+            {copy.hero.title[0]}
+            <span>{copy.hero.title[1]}</span>
+            <span>{copy.hero.title[2]}</span>
+          </h1>
+          <p className="hero-copy">{copy.hero.copy}</p>
+          <div className="hero-actions">
+            <a className="primary-action" href="#visit">
+              {copy.hero.findLocation}
+            </a>
+            <a
+              className="secondary-action"
+              href="/menu"
+              onClick={(event) => onNavigate(event, '/menu')}
+            >
+              {copy.hero.viewMenu}
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function About() {
-  return (
-    <section id="about" className="section about-section">
-      <div className="section-heading">
-        <p className="eyebrow">About Drinkat</p>
-        <h2>You know the question. We know the answer.</h2>
-      </div>
-      <div className="about-grid">
-        {aboutSections.map((section) => (
-          <article className="about-card" key={section.title}>
-            <h3>{section.title}</h3>
-            <p className="about-subtitle">{section.subtitle}</p>
-            <p>{section.body}</p>
-            {section.contact && (
-              <div className="inline-contact">
-                <a href={contact.marketingPhoneHref}>{contact.marketingPhoneDisplay}</a>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              </div>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function Menu() {
-  return (
-    <section id="menu" className="section menu-section">
-      <div className="section-heading">
-        <p className="eyebrow">Menu Drinkat</p>
-        <h2>Fresh drinks, coffee, burgers, and fries.</h2>
-      </div>
-      <div className="menu-grid">
-        {menuCategories.map((category) => (
-          <article className="menu-category" key={category.id}>
-            <div className="category-top">
-              <img src={category.imageSrc} alt="" loading="lazy" />
-              <div>
-                <p className="category-ar">{category.titleAr}</p>
-                <h3>{category.title}</h3>
-              </div>
-            </div>
-            <div className="menu-items">
-              {category.items.map((item) => (
-                <div className="menu-item" key={`${category.id}-${item.name}`}>
-                  <img src={item.imageSrc} alt="" loading="lazy" />
-                  <div>
-                    <h4>{item.name}</h4>
-                    {item.description && <p>{item.description}</p>}
-                    {item.prices.length > 0 && (
-                      <div className="prices">
-                        {item.prices.map((price) => (
-                          <span key={`${item.name}-${price.label}-${price.price}`}>
-                            {price.label && `${price.label} `}
-                            {formatPrice(price.price)}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function Visit() {
-  return (
-    <section id="visit" className="section visit-section">
-      <div className="section-heading">
-        <p className="eyebrow">Visit us</p>
-        <h2>Three branches across Amman and Zarqa.</h2>
-      </div>
-      <div className="branches-grid">
-        {branches.map((branch) => (
-          <article className="branch-card" key={branch.name}>
-            <video muted loop playsInline controls preload="metadata" poster={brand.featuredImage}>
-              <source src={branch.video} type="video/mp4" />
-            </video>
-            <div>
-              <p>{branch.city}</p>
-              <h3>{branch.name}</h3>
-              <span>{branch.description}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function Socials() {
-  return (
-    <section id="socials" className="section socials-section">
-      <div className="social-card">
-        <img src={brand.cup} alt="" loading="lazy" />
-        <div>
-          <p className="eyebrow">Follow Drinkat</p>
-          <h2>Stay close to the community.</h2>
-          <div className="social-links">
-            {socials.map((social) => (
-              <a key={social.href} href={social.href} target="_blank" rel="noreferrer">
-                <strong>{social.label}</strong>
-                <span>{social.handle}</span>
-              </a>
-            ))}
+        <div className="hero-media-card" aria-label={copy.hero.videoLabel}>
+          <video autoPlay muted loop playsInline poster={brand.featuredImage}>
+            <source src={brand.heroVideo} type="video/mp4" />
+          </video>
+          <div className="hero-badge">
+            <img src={brand.cup} alt="" />
+            <span>{copy.hero.badge}</span>
           </div>
         </div>
       </div>
@@ -174,37 +176,257 @@ function Socials() {
   )
 }
 
-function ContactFooter() {
+function About({ copy, language }) {
+  const story = aboutSections[0]
+  const storySubtitle = language === 'ar' ? story.subtitleAr : story.subtitle
+  const storyBody = language === 'ar' ? story.bodyAr : story.body
+
   return (
-    <footer className="site-footer">
-      <div>
-        <img src={brand.logo} alt="Drinkat" />
-        <p>{brand.tagline}</p>
+    <section id="about" className="section about-section">
+      <div className="split-section">
+        <div className="split-kicker">
+          <p className="eyebrow">{copy.about.eyebrow}</p>
+          <h2>{copy.about.title}</h2>
+        </div>
+        <div className="split-body">
+          <h3>{storySubtitle}</h3>
+          <p>{storyBody}</p>
+          <a className="text-link" href="#socials">
+            {copy.about.link}
+          </a>
+        </div>
       </div>
-      <div className="footer-links">
-        <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        <a href={contact.careers} target="_blank" rel="noreferrer">
-          Careers
+    </section>
+  )
+}
+
+function LocationsFeature({ copy }) {
+  return (
+    <section className="locations-feature">
+      <div>
+        <p className="eyebrow">{copy.locationsFeature.eyebrow}</p>
+        <h2>{copy.locationsFeature.title}</h2>
+        <a className="primary-action dark-action" href="#visit">
+          {copy.locationsFeature.action}
         </a>
       </div>
-      <p className="copyright">© {new Date().getFullYear()} Drinkat. Made with care in Jordan.</p>
+    </section>
+  )
+}
+
+function Menu({ copy, language }) {
+  return (
+    <section id="menu" className="section menu-section menu-page-section">
+      <div className="section-heading">
+        <p className="eyebrow">{copy.menu.eyebrow}</p>
+        <h2>{copy.menu.title}</h2>
+        <p>{copy.menu.copy}</p>
+      </div>
+      <div className="menu-grid">
+        {menuCategories.map((category) => (
+          <MenuCategory key={category.id} category={category} copy={copy} language={language} />
+        ))}
+      </div>
+      <div className="section-action">
+        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" />
+      </div>
+    </section>
+  )
+}
+
+function Visit({ copy, language }) {
+  return (
+    <section id="visit" className="section visit-section">
+      <div className="section-heading left-heading">
+        <p className="eyebrow">{copy.visit.eyebrow}</p>
+        <h2>{copy.visit.title}</h2>
+      </div>
+      <div className="branches-grid">
+        {branches.map((branch) => (
+          <article className="branch-card" key={branch.name}>
+            <video autoPlay muted loop playsInline preload="auto" poster={brand.featuredImage}>
+              <source src={branch.video} type="video/mp4" />
+            </video>
+            <div>
+              <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
+              <h3>{language === 'ar' ? branch.nameAr : branch.name}</h3>
+              <span>{language === 'ar' ? branch.descriptionAr : branch.description}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Socials({ copy, language }) {
+  const impactSections = aboutSections.slice(1)
+
+  return (
+    <section id="socials" className="section socials-section">
+      <div className="impact-layout">
+        <div className="impact-intro">
+          <p className="eyebrow">{copy.socials.eyebrow}</p>
+          <h2>{copy.socials.title}</h2>
+          <p>{copy.socials.copy}</p>
+          <a className="text-link" href={contact.careers} target="_blank" rel="noreferrer">
+            {copy.socials.careers}
+          </a>
+        </div>
+        <div className="impact-cards">
+          {impactSections.map((section) => (
+            <article key={section.title}>
+              <h3>{language === 'ar' ? section.titleAr : section.title}</h3>
+              <p>{language === 'ar' ? section.bodyAr : section.body}</p>
+              {section.contact && (
+                <div className="inline-contact">
+                  <a href={contact.marketingPhoneHref}>{contact.marketingPhoneDisplay}</a>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="newsletter-card">
+        <div>
+          <p className="eyebrow">{copy.socials.latestEyebrow}</p>
+          <h2>{copy.socials.latestTitle}</h2>
+        </div>
+        <div className="social-links">
+          {socials.map((social) => (
+            <a key={social.href} href={social.href} target="_blank" rel="noreferrer">
+              <strong>{social.label}</strong>
+              <span>{social.handle}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ContactFooter({ copy }) {
+  return (
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-brand">
+          <img src={brand.logo} alt="Drinkat" />
+          <p>{copy.footer.brand}</p>
+        </div>
+        <nav aria-label="Footer pages">
+          <h2>{copy.footer.pages}</h2>
+          {navLinks.slice(0, 4).map((link) => (
+            <a key={link.href} href={link.href}>
+              {copy.nav[link.href]}
+            </a>
+          ))}
+        </nav>
+        <div>
+          <h2>{copy.footer.contact}</h2>
+          <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href={contact.careers} target="_blank" rel="noreferrer">
+            {copy.footer.careers}
+          </a>
+        </div>
+        <div>
+          <h2>{copy.footer.social}</h2>
+          {socials.map((social) => (
+            <a key={social.href} href={social.href} target="_blank" rel="noreferrer">
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <p>
+          Drinkat © {new Date().getFullYear()} {copy.footer.rights}
+        </p>
+        <p>{copy.footer.made}</p>
+      </div>
     </footer>
   )
 }
 
 function App() {
+  const [language, setLanguage] = useState('en')
+  const [path, setPath] = useState(() => window.location.pathname)
+  const copy = uiCopy[language]
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+  }, [language])
+
+  useEffect(() => {
+    function handlePopState() {
+      setPath(window.location.pathname)
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  useEffect(() => {
+    if (path === '/') {
+      document.title = brand.title
+      const targetId = window.location.hash.slice(1)
+      if (targetId) {
+        window.setTimeout(() => {
+          document.getElementById(targetId)?.scrollIntoView({ block: 'start' })
+        }, 0)
+      }
+    } else {
+      document.title = `${copy.menu.title} | ${brand.name}`
+      window.scrollTo({ top: 0, left: 0 })
+    }
+  }, [copy.menu.title, path])
+
+  function toggleLanguage() {
+    setLanguage((currentLanguage) => (currentLanguage === 'en' ? 'ar' : 'en'))
+  }
+
+  function navigate(event, href) {
+    if (!href.startsWith('/')) return
+    event.preventDefault()
+
+    const url = new URL(href, window.location.origin)
+    window.history.pushState({}, '', `${url.pathname}${url.hash}`)
+    setPath(url.pathname)
+
+    if (url.hash) {
+      window.setTimeout(() => {
+        document.getElementById(url.hash.slice(1))?.scrollIntoView({ block: 'start' })
+      }, 0)
+    }
+  }
+
+  const isMenuPage = path === '/menu'
+
   return (
-    <div className="app-shell">
-      <AppHeader />
+    <div className="app-shell" data-language={language}>
+      <AppHeader
+        copy={copy}
+        language={language}
+        onLanguageToggle={toggleLanguage}
+        onNavigate={navigate}
+      />
       <main>
-        <Hero />
-        <About />
-        <Menu />
-        <Visit />
-        <Socials />
+        {isMenuPage ? (
+          <Menu copy={copy} language={language} />
+        ) : (
+          <>
+            <Hero copy={copy} onNavigate={navigate} />
+            <About copy={copy} language={language} />
+            <LocationsFeature copy={copy} />
+            <Visit copy={copy} language={language} />
+            <Socials copy={copy} language={language} />
+          </>
+        )}
       </main>
-      <ContactFooter />
+      <ContactFooter copy={copy} />
     </div>
   )
 }

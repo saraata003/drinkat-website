@@ -1,14 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@500;700;800;900&family=Inter:wght@500;700;800;900&display=swap');
 
 :root {
-  --background: #f7ffff;
-  --ink: #073c3d;
-  --muted: #4f7374;
+  --background: #ffffff;
+  --surface: #f2fbfb;
+  --ink: #0d2627;
+  --muted: #527173;
   --primary: #0ab8b8;
   --primary-dark: #068989;
   --primary-light: #7df2ec;
   --font-display: 'Bebas Neue', Impact, sans-serif;
   --font-rounded: 'Inter', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'Inter', system-ui, sans-serif;
 
   color: var(--ink);
   background: var(--background);
