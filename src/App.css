@@ -1,7 +1,126 @@
 .app-shell {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   overflow-x: hidden;
   background: var(--background);
+}
+
+.site-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-pattern__top-stripe,
+.page-main::before {
+  display: block;
+  width: 100%;
+  height: 1.1rem;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(45deg, var(--primary) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--primary) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--primary) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--primary) 75%);
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-size: 20px 20px;
+  box-shadow: 0 2px 8px rgba(7, 60, 61, 0.08);
+}
+
+.page-main::before {
+  content: '';
+}
+
+.site-pattern__checker {
+  position: absolute;
+  inset: 0;
+}
+
+.site-pattern__checker svg {
+  width: 100%;
+  height: 100%;
+}
+
+.site-pattern__floats {
+  position: absolute;
+  inset: 0;
+}
+
+.site-pattern__float {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  color: rgba(10, 184, 184, 0.28);
+}
+
+.site-pattern__float svg {
+  width: 100%;
+  height: 100%;
+}
+
+.site-pattern__float--sm {
+  width: 2.35rem;
+  height: 2.35rem;
+  opacity: 0.55;
+}
+
+.site-pattern__float--a {
+  animation: site-float-a 9s ease-in-out infinite;
+}
+
+.site-pattern__float--b {
+  animation: site-float-b 11s ease-in-out infinite;
+}
+
+.site-pattern__float--c {
+  animation: site-float-c 8s ease-in-out infinite;
+}
+
+@keyframes site-float-a {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-7deg);
+  }
+
+  50% {
+    transform: translate(12px, -18px) rotate(8deg);
+  }
+}
+
+@keyframes site-float-b {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(6deg);
+  }
+
+  50% {
+    transform: translate(-14px, 16px) rotate(-9deg);
+  }
+}
+
+@keyframes site-float-c {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+
+  33% {
+    transform: translate(-10px, -12px) rotate(7deg);
+  }
+
+  66% {
+    transform: translate(12px, 8px) rotate(-6deg);
+  }
+}
+
+.app-shell > .site-header,
+.app-shell > main,
+.app-shell > .site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .site-header {
@@ -241,7 +360,7 @@
 .hero-section {
   padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem);
   background:
-    linear-gradient(90deg, rgba(247, 255, 255, 0.95), rgba(247, 255, 255, 0.76)),
+    linear-gradient(90deg, rgba(247, 255, 255, 0.88), rgba(247, 255, 255, 0.68)),
     url('/featured-item1.jpeg') right center / cover no-repeat;
 }
 
@@ -509,7 +628,7 @@ h1 span {
 }
 
 .menu-section {
-  background: white;
+  background: transparent;
 }
 
 .menu-page-toolbar {
@@ -765,7 +884,7 @@ h1 span {
 }
 
 .visit-section {
-  background: var(--surface);
+  background: transparent;
 }
 
 .branches-grid {
@@ -842,7 +961,7 @@ h1 span {
 }
 
 .socials-section {
-  background: white;
+  background: transparent;
 }
 
 .impact-layout {
@@ -1093,7 +1212,7 @@ h1 span {
 
 [dir='rtl'] .hero-section {
   background:
-    linear-gradient(-90deg, rgba(247, 255, 255, 0.95), rgba(247, 255, 255, 0.76)),
+    linear-gradient(-90deg, rgba(247, 255, 255, 0.88), rgba(247, 255, 255, 0.68)),
     url('/featured-item1.jpeg') left center / cover no-repeat;
 }
 

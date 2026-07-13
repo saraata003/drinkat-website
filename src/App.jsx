@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import DrinkatSiteBackground from './components/DrinkatSiteBackground'
 import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
 import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
@@ -691,6 +692,7 @@ function App() {
 
   return (
     <div className="app-shell" data-language={language}>
+      <DrinkatSiteBackground />
       <AppHeader
         copy={copy}
         language={language}
@@ -699,7 +701,7 @@ function App() {
         mobileMenuOpen={mobileMenuOpen}
         onMobileMenuToggle={setMobileMenuOpen}
       />
-      <main>
+      <main className="page-main">
         {isMenuPage ? (
           <Menu copy={copy} language={language} path={path} onNavigate={navigate} />
         ) : (
