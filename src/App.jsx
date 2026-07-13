@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import DrinkatSiteBackground from './components/DrinkatSiteBackground'
 import ContactFab from './components/ContactFab'
+import ScrollReveal from './components/ScrollReveal'
 import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
 import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
@@ -259,7 +260,11 @@ function About({ copy, language }) {
 
   return (
     <section id="about" className="section about-section">
-      <div className="split-section">
+      <div className="about-section__palms" aria-hidden="true">
+        <img className="about-palm about-palm--left" src="/palm-tree.png" alt="" loading="lazy" />
+        <img className="about-palm about-palm--right" src="/palm-tree.png" alt="" loading="lazy" />
+      </div>
+      <ScrollReveal className="split-section about-section__content">
         <div className="split-kicker">
           <p className="eyebrow">{copy.about.eyebrow}</p>
           <h2>{copy.about.title}</h2>
@@ -271,7 +276,7 @@ function About({ copy, language }) {
             {copy.about.link}
           </a>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }

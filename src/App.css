@@ -763,6 +763,79 @@ h1 span {
   align-items: center;
 }
 
+.about-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-section__palms {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-palm {
+  position: absolute;
+  bottom: -1.5rem;
+  width: auto;
+  height: clamp(16rem, 34vw, 26rem);
+  opacity: 0.42;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 0.75rem 1.5rem rgba(10, 184, 184, 0.12));
+}
+
+.about-palm--left {
+  inset-inline-start: clamp(-2.5rem, -4vw, -1rem);
+  animation: about-palm-wind-left 5.8s ease-in-out infinite;
+}
+
+.about-palm--right {
+  inset-inline-end: clamp(-2.5rem, -4vw, -1rem);
+  transform: scaleX(-1);
+  animation: about-palm-wind-right 6.4s ease-in-out infinite;
+}
+
+@keyframes about-palm-wind-left {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes about-palm-wind-right {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(-2deg);
+  }
+
+  50% {
+    transform: scaleX(-1) rotate(3deg);
+  }
+}
+
+.about-section__content {
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(2.25rem);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .split-body {
   padding-top: 1rem;
 }

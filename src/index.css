@@ -72,4 +72,14 @@ video {
   .site-pattern__float--c {
     animation: none !important;
   }
+
+  .about-palm--left,
+  .about-palm--right {
+    animation: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
