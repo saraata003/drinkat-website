@@ -804,12 +804,12 @@ h1 span {
 }
 
 .about-palm--left {
-  inset-inline-start: clamp(-2.5rem, -4vw, -1rem);
+  left: clamp(-2.5rem, -4vw, -1rem);
   animation: about-palm-wind-left 5.8s ease-in-out infinite;
 }
 
 .about-palm--right {
-  inset-inline-end: clamp(-2.5rem, -4vw, -1rem);
+  right: clamp(-2.5rem, -4vw, -1rem);
   transform: scaleX(-1);
   animation: about-palm-wind-right 6.4s ease-in-out infinite;
 }
