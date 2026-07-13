@@ -30,6 +30,7 @@ export const contact = {
     'https://docs.google.com/forms/d/e/1FAIpQLScsr4erBQvOUwT2dNOZMcnz-cY_HlGrxUelzTbtU9TAwc5u0A/viewform',
   talabat:
     'https://www.talabat.com/jordan/restaurant/769023/drinkat-marj-el-hamam?aid=4962',
+  bmtechs: 'https://www.bmtechs.net',
 }
 
 export const socials = [

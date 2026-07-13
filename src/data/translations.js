@@ -70,7 +70,8 @@ export const uiCopy = {
       social: 'Social',
       careers: 'Careers',
       rights: 'All rights reserved.',
-      made: 'Made with care in Jordan.',
+      poweredBy: 'Powered By',
+      bmtechsLabel: 'BMTechs',
     },
   },
   ar: {
@@ -143,7 +144,8 @@ export const uiCopy = {
       social: 'التواصل الاجتماعي',
       careers: 'الوظائف',
       rights: 'جميع الحقوق محفوظة.',
-      made: 'صُنع بحب في الأردن.',
+      poweredBy: 'مدعوم من',
+      bmtechsLabel: 'BMTechs',
     },
   },
 }

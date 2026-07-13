@@ -445,7 +445,12 @@ function ContactFooter({ copy }) {
         <p>
           Drinkat © {new Date().getFullYear()} {copy.footer.rights}
         </p>
-        <p>{copy.footer.made}</p>
+        <p>
+          {copy.footer.poweredBy}{' '}
+          <a href={contact.bmtechs} target="_blank" rel="noreferrer">
+            {copy.footer.bmtechsLabel}
+          </a>
+        </p>
       </div>
     </footer>
   )
