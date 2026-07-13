@@ -403,6 +403,7 @@ export const menuCategories = [
 
 export const heroMenuItems = menuCategories
   .flatMap((category) => category.items)
+  .filter((item) => !item.imageSrc.includes('HotKatBox'))
   .filter(
     (item, index, items) => items.findIndex((entry) => entry.imageSrc === item.imageSrc) === index,
   )
