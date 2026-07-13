@@ -790,9 +790,9 @@ h1 span {
   gap: 0.42rem;
   max-width: calc(100% - 2.5rem);
   padding: 0.5rem 0.9rem 0.95rem;
-  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(180deg, #e53935 0%, #b71c1c 100%);
   color: white;
-  box-shadow: 0 0.75rem 1.35rem rgba(7, 60, 61, 0.18);
+  box-shadow: 0 0.75rem 1.35rem rgba(183, 28, 28, 0.22);
   transform: translateY(-52%);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), 50% 100%, 0 calc(100% - 11px));
   font-family: var(--font-rounded);
