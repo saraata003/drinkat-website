@@ -335,16 +335,16 @@ function SocialIcon({ platform }) {
   )
 }
 
-function ExcellenceBadge({ label }) {
+function ExcellenceRibbon({ label }) {
   return (
-    <span className="excellence-badge">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
+    <span className="excellence-ribbon">
+      <svg className="excellence-ribbon__icon" viewBox="0 0 24 24" aria-hidden="true">
         <path
-          d="M12 2.8l2.2 6.8h7.1l-5.7 4.2 2.2 6.8L12 16.4l-5.8 4.2 2.2-6.8L2.7 9.6h7.1L12 2.8z"
+          d="M7 4.5h10a1.5 1.5 0 0 1 1.5 1.5V19l-6.25-4.1L6 19V6a1.5 1.5 0 0 1 1.5-1.5z"
           fill="currentColor"
         />
       </svg>
-      {label}
+      <span className="excellence-ribbon__label">{label}</span>
     </span>
   )
 }
@@ -367,7 +367,7 @@ function Socials({ copy, language }) {
           {impactSections.map((section) => (
             <article key={section.title} className={section.excellenceBadge ? 'has-excellence-badge' : undefined}>
               {section.excellenceBadge && (
-                <ExcellenceBadge
+                <ExcellenceRibbon
                   label={language === 'ar' ? section.excellenceBadge.labelAr : section.excellenceBadge.label}
                 />
               )}

@@ -599,40 +599,56 @@ h1 span {
 
 .impact-cards {
   display: grid;
-  gap: 1rem;
+  gap: 1.35rem;
+  padding-top: 0.85rem;
 }
 
 .impact-cards article {
   position: relative;
+  overflow: visible;
   padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 .impact-cards article.has-excellence-badge {
-  padding-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  padding-top: clamp(2rem, 4vw, 2.6rem);
 }
 
-.excellence-badge {
+.excellence-ribbon {
+  position: absolute;
+  top: 0;
+  left: clamp(1.25rem, 3vw, 2rem);
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.9rem;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid rgba(10, 184, 184, 0.22);
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(10, 184, 184, 0.14), rgba(125, 242, 236, 0.28));
-  color: var(--primary-dark);
+  gap: 0.42rem;
+  max-width: calc(100% - 2.5rem);
+  padding: 0.5rem 0.9rem 0.95rem;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  box-shadow: 0 0.75rem 1.35rem rgba(7, 60, 61, 0.18);
+  transform: translateY(-52%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), 50% 100%, 0 calc(100% - 11px));
   font-family: var(--font-rounded);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.08em;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
-.excellence-badge svg {
-  width: 0.9rem;
-  height: 0.9rem;
+.excellence-ribbon__icon {
+  width: 0.95rem;
+  height: 0.95rem;
   flex: 0 0 auto;
-  color: var(--primary);
+}
+
+.excellence-ribbon__label {
+  white-space: nowrap;
+}
+
+[dir='rtl'] .excellence-ribbon {
+  right: clamp(1.25rem, 3vw, 2rem);
+  left: auto;
 }
 
 .impact-cards h3 {
@@ -768,7 +784,7 @@ h1 span {
   letter-spacing: -0.04em;
 }
 
-.app-shell[data-language='ar'] .excellence-badge,
+.app-shell[data-language='ar'] .excellence-ribbon,
 .app-shell[data-language='ar'] .eyebrow,
 .app-shell[data-language='ar'] .desktop-nav,
 .app-shell[data-language='ar'] .language-toggle,
