@@ -20,7 +20,7 @@ export const uiCopy = {
       copy: 'Coffee, fresh juices, and signature smash burgers for students, young professionals, and everyone who wants a place that feels alive.',
       findLocation: 'Find a Location',
       viewMenu: 'View Menu',
-      videoLabel: 'Drinkat branch video',
+      swiperLabel: 'Featured Drinkat menu items',
       badge: 'Drink Now',
     },
     about: {
@@ -94,7 +94,7 @@ export const uiCopy = {
       copy: 'قهوة، عصائر طازجة، وبرغر سماش مميز للطلاب والشباب وكل شخص يبحث عن مكان مليء بالطاقة.',
       findLocation: 'اعثر على فرع',
       viewMenu: 'عرض المنيو',
-      videoLabel: 'فيديو لأحد فروع درينكات',
+      swiperLabel: 'منتجات مميزة من منيو درينكات',
       badge: 'درينك ناو',
     },
     about: {

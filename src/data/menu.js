@@ -401,6 +401,12 @@ export const menuCategories = [
   },
 ]
 
+export const heroMenuItems = menuCategories
+  .flatMap((category) => category.items)
+  .filter(
+    (item, index, items) => items.findIndex((entry) => entry.imageSrc === item.imageSrc) === index,
+  )
+
 export const menuArabic = {
   categories: {
     'juices-cocktails': 'عصائر وكوكتيل',

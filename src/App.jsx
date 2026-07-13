@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
-import { menuArabic, menuCategories } from './data/menu'
+import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
 import './App.css'
 
@@ -137,6 +137,44 @@ function AppHeader({ copy, language, onLanguageToggle, onNavigate }) {
   )
 }
 
+function HeroMenuSwiper({ label }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isSwiping, setIsSwiping] = useState(false)
+
+  const currentItem = heroMenuItems[activeIndex]
+  const nextItem = heroMenuItems[(activeIndex + 1) % heroMenuItems.length]
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setIsSwiping(true)
+    }, 2000)
+
+    return () => window.clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    if (!isSwiping) return undefined
+
+    const timeout = window.setTimeout(() => {
+      setActiveIndex((current) => (current + 1) % heroMenuItems.length)
+      setIsSwiping(false)
+    }, 500)
+
+    return () => window.clearTimeout(timeout)
+  }, [isSwiping])
+
+  return (
+    <div className="hero-menu-swiper" aria-label={label} aria-live="polite">
+      <div className={`hero-menu-card hero-menu-card--under${isSwiping ? ' is-promoted' : ''}`}>
+        <img src={nextItem.imageSrc} alt="" loading="lazy" />
+      </div>
+      <div className={`hero-menu-card hero-menu-card--top${isSwiping ? ' is-swiping' : ''}`}>
+        <img src={currentItem.imageSrc} alt="" loading="eager" />
+      </div>
+    </div>
+  )
+}
+
 function Hero({ copy, onNavigate }) {
   return (
     <section id="home" className="hero-section">
@@ -162,10 +200,8 @@ function Hero({ copy, onNavigate }) {
             </a>
           </div>
         </div>
-        <div className="hero-media-card" aria-label={copy.hero.videoLabel}>
-          <video autoPlay muted loop playsInline poster={brand.featuredImage}>
-            <source src={brand.heroVideo} type="video/mp4" />
-          </video>
+        <div className="hero-media-card">
+          <HeroMenuSwiper label={copy.hero.swiperLabel} />
           <div className="hero-badge">
             <img src={brand.cup} alt="" />
             <span>{copy.hero.badge}</span>
