@@ -797,7 +797,7 @@ h1 span {
   position: absolute;
   bottom: -1.5rem;
   width: auto;
-  height: clamp(16rem, 34vw, 26rem);
+  height: clamp(22rem, 48vw, 38rem);
   opacity: 0.42;
   transform-origin: 50% 92%;
   filter: drop-shadow(0 0.75rem 1.5rem rgba(10, 184, 184, 0.12));
