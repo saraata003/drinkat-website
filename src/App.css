@@ -23,6 +23,104 @@
   margin: 0 auto;
 }
 
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  color: var(--primary);
+}
+
+.menu-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.mobile-sidebar {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.mobile-sidebar.open {
+  pointer-events: auto;
+}
+
+.mobile-sidebar__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(13, 38, 39, 0.45);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  cursor: pointer;
+}
+
+.mobile-sidebar.open .mobile-sidebar__backdrop {
+  opacity: 1;
+}
+
+.mobile-sidebar__panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(84vw, 20rem);
+  height: 100%;
+  padding: 5.5rem 1.5rem 2rem;
+  background: white;
+  box-shadow: 0 0 2.5rem rgba(7, 60, 61, 0.18);
+  transform: translateX(-104%);
+  transition: transform 260ms ease;
+}
+
+.mobile-sidebar.open .mobile-sidebar__panel {
+  transform: translateX(0);
+}
+
+.mobile-sidebar__nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mobile-sidebar__nav a {
+  padding: 0.9rem 0.35rem;
+  border-bottom: 1px solid rgba(7, 60, 61, 0.1);
+  color: var(--ink);
+  font-family: var(--font-rounded);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.mobile-sidebar__nav a:hover {
+  color: var(--primary);
+}
+
+[dir='rtl'] .mobile-sidebar__panel {
+  right: 0;
+  left: auto;
+  transform: translateX(104%);
+}
+
+[dir='rtl'] .mobile-sidebar.open .mobile-sidebar__panel {
+  transform: translateX(0);
+}
+
 .logo-link img {
   width: clamp(7rem, 12vw, 10rem);
   height: auto;
@@ -953,6 +1051,7 @@ h1 span {
 
 .app-shell[data-language='ar'] .excellence-ribbon,
 .app-shell[data-language='ar'] .eyebrow,
+.app-shell[data-language='ar'] .mobile-sidebar__nav a,
 .app-shell[data-language='ar'] .desktop-nav,
 .app-shell[data-language='ar'] .language-toggle,
 .app-shell[data-language='ar'] .primary-action,
@@ -1007,6 +1106,14 @@ h1 span {
     display: none;
   }
 
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-inner {
+    grid-template-columns: 1fr auto;
+  }
+
   .nav-inner,
   .hero-content,
   .split-section,
@@ -1021,7 +1128,7 @@ h1 span {
   }
 
   .hero-media-card {
-    min-height: 22rem;
+    min-height: 26rem;
   }
 
   .menu-browse-grid,
@@ -1042,12 +1149,8 @@ h1 span {
     position: sticky;
   }
 
-  .nav-inner {
-    grid-template-columns: 1fr;
-  }
-
   .nav-actions {
-    justify-content: space-between;
+    gap: 0.45rem;
   }
 
   .talabat-order-button--header img {

@@ -13,6 +13,8 @@ export const uiCopy = {
     header: {
       homeLabel: 'Drinkat home',
       orderNow: 'Order Now',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     hero: {
       eyebrow: 'What is Drinkat?',
@@ -92,6 +94,8 @@ export const uiCopy = {
     header: {
       homeLabel: 'العودة إلى صفحة درينكات الرئيسية',
       orderNow: 'اطلب الآن',
+      openMenu: 'فتح القائمة',
+      closeMenu: 'إغلاق القائمة',
     },
     hero: {
       eyebrow: 'ما هي درينكات؟',

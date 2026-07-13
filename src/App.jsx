@@ -67,39 +67,103 @@ function TranslationIcon() {
   )
 }
 
-function AppHeader({ copy, language, onLanguageToggle, onNavigate }) {
+function HamburgerIcon() {
   return (
-    <header className="site-header">
-      <div className="nav-inner">
-        <a
-          className="logo-link"
-          href="/#home"
-          aria-label={copy.header.homeLabel}
-          onClick={(event) => onNavigate(event, '/#home')}
-        >
-          <img src={brand.logo} alt="Drinkat" />
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={(event) => onNavigate(event, link.href)}>
-              {copy.nav[link.href]}
+    <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+    </svg>
+  )
+}
+
+function AppHeader({
+  copy,
+  language,
+  onLanguageToggle,
+  onNavigate,
+  mobileMenuOpen,
+  onMobileMenuToggle,
+}) {
+  function handleNavClick(event, href) {
+    onNavigate(event, href)
+    onMobileMenuToggle(false)
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="nav-inner">
+          <div className="nav-brand">
+            <button
+              className="menu-toggle"
+              type="button"
+              onClick={() => onMobileMenuToggle(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-sidebar"
+              aria-label={mobileMenuOpen ? copy.header.closeMenu : copy.header.openMenu}
+            >
+              {mobileMenuOpen ? <CloseIcon /> : <HamburgerIcon />}
+            </button>
+            <a
+              className="logo-link"
+              href="/#home"
+              aria-label={copy.header.homeLabel}
+              onClick={(event) => handleNavClick(event, '/#home')}
+            >
+              <img src={brand.logo} alt="Drinkat" />
             </a>
-          ))}
-        </nav>
-        <div className="nav-actions">
-          <button
-            className="language-toggle"
-            type="button"
-            onClick={onLanguageToggle}
-            aria-label={copy.switchLanguage}
-            aria-pressed={language === 'ar'}
-          >
-            <TranslationIcon />
-          </button>
-          <TalabatOrderButton label={copy.header.orderNow} className="talabat-order-button--header" />
+          </div>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} onClick={(event) => onNavigate(event, link.href)}>
+                {copy.nav[link.href]}
+              </a>
+            ))}
+          </nav>
+          <div className="nav-actions">
+            <button
+              className="language-toggle"
+              type="button"
+              onClick={onLanguageToggle}
+              aria-label={copy.switchLanguage}
+              aria-pressed={language === 'ar'}
+            >
+              <TranslationIcon />
+            </button>
+            <TalabatOrderButton label={copy.header.orderNow} className="talabat-order-button--header" />
+          </div>
         </div>
+      </header>
+
+      <div
+        id="mobile-sidebar"
+        className={`mobile-sidebar${mobileMenuOpen ? ' open' : ''}`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <button
+          className="mobile-sidebar__backdrop"
+          type="button"
+          aria-label={copy.header.closeMenu}
+          onClick={() => onMobileMenuToggle(false)}
+        />
+        <aside className="mobile-sidebar__panel">
+          <nav className="mobile-sidebar__nav" aria-label="Mobile navigation">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} onClick={(event) => handleNavClick(event, link.href)}>
+                {copy.nav[link.href]}
+              </a>
+            ))}
+          </nav>
+        </aside>
       </div>
-    </header>
+    </>
   )
 }
 
@@ -537,12 +601,24 @@ function ContactFooter({ copy }) {
 function App() {
   const [language, setLanguage] = useState('ar')
   const [path, setPath] = useState(() => window.location.pathname)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const copy = uiCopy[language]
 
   useEffect(() => {
     document.documentElement.lang = language
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
   }, [language])
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [mobileMenuOpen])
+
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [path])
 
   useEffect(() => {
     function handlePopState() {
@@ -620,6 +696,8 @@ function App() {
         language={language}
         onLanguageToggle={toggleLanguage}
         onNavigate={navigate}
+        mobileMenuOpen={mobileMenuOpen}
+        onMobileMenuToggle={setMobileMenuOpen}
       />
       <main>
         {isMenuPage ? (
