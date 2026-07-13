@@ -229,7 +229,7 @@ h1 span {
 
 .hero-media-card {
   position: relative;
-  min-height: clamp(26rem, 45vw, 38rem);
+  min-height: clamp(30rem, 52vw, 44rem);
   overflow: visible;
 }
 
@@ -252,8 +252,8 @@ h1 span {
 }
 
 .hero-menu-card img {
-  width: min(88%, 22rem);
-  max-height: 92%;
+  width: min(100%, 32rem);
+  max-height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 1.25rem 2.5rem rgba(7, 60, 61, 0.18));
 }
