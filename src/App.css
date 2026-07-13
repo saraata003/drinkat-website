@@ -1325,6 +1325,7 @@ h1 span {
   margin-top: clamp(3rem, 6vw, 5rem);
   padding: clamp(1.5rem, 4vw, 3rem);
   background: var(--surface);
+  scroll-margin-top: 5.5rem;
 }
 
 .social-links {

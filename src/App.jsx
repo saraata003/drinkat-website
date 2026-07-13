@@ -272,7 +272,7 @@ function About({ copy, language }) {
         <div className="split-body">
           <h3>{storySubtitle}</h3>
           <p>{storyBody}</p>
-          <a className="text-link" href="#socials">
+          <a className="text-link" href="#impact">
             {copy.about.link}
           </a>
         </div>
@@ -502,8 +502,8 @@ function Socials({ copy, language }) {
   const impactSections = aboutSections.slice(1)
 
   return (
-    <section id="socials" className="section socials-section">
-      <div className="impact-layout">
+    <section className="section socials-section">
+      <div id="impact" className="impact-layout">
         <div className="impact-intro">
           <p className="eyebrow">{copy.socials.eyebrow}</p>
           <h2>{copy.socials.title}</h2>
@@ -533,7 +533,7 @@ function Socials({ copy, language }) {
         </div>
       </div>
 
-      <div className="newsletter-card">
+      <div id="socials" className="newsletter-card">
         <div>
           <p className="eyebrow">{copy.socials.latestEyebrow}</p>
           <h2>{copy.socials.latestTitle}</h2>
