@@ -303,6 +303,20 @@ function Visit({ copy, language }) {
   )
 }
 
+function ExcellenceBadge({ label }) {
+  return (
+    <span className="excellence-badge">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 2.8l2.2 6.8h7.1l-5.7 4.2 2.2 6.8L12 16.4l-5.8 4.2 2.2-6.8L2.7 9.6h7.1L12 2.8z"
+          fill="currentColor"
+        />
+      </svg>
+      {label}
+    </span>
+  )
+}
+
 function Socials({ copy, language }) {
   const impactSections = aboutSections.slice(1)
 
@@ -319,7 +333,12 @@ function Socials({ copy, language }) {
         </div>
         <div className="impact-cards">
           {impactSections.map((section) => (
-            <article key={section.title}>
+            <article key={section.title} className={section.excellenceBadge ? 'has-excellence-badge' : undefined}>
+              {section.excellenceBadge && (
+                <ExcellenceBadge
+                  label={language === 'ar' ? section.excellenceBadge.labelAr : section.excellenceBadge.label}
+                />
+              )}
               <h3>{language === 'ar' ? section.titleAr : section.title}</h3>
               <p>{language === 'ar' ? section.bodyAr : section.body}</p>
               {section.contact && (

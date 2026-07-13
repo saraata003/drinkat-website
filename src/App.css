@@ -603,7 +603,36 @@ h1 span {
 }
 
 .impact-cards article {
+  position: relative;
   padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.impact-cards article.has-excellence-badge {
+  padding-top: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.excellence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(10, 184, 184, 0.22);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(10, 184, 184, 0.14), rgba(125, 242, 236, 0.28));
+  color: var(--primary-dark);
+  font-family: var(--font-rounded);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.excellence-badge svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+  color: var(--primary);
 }
 
 .impact-cards h3 {
@@ -725,6 +754,7 @@ h1 span {
   letter-spacing: -0.04em;
 }
 
+.app-shell[data-language='ar'] .excellence-badge,
 .app-shell[data-language='ar'] .eyebrow,
 .app-shell[data-language='ar'] .desktop-nav,
 .app-shell[data-language='ar'] .language-toggle,

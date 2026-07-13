@@ -56,6 +56,10 @@ export const aboutSections = [
     body: 'At Drinkat, quality starts with our ingredients. We use carefully selected coffee beans, fresh fruits, and premium components in every item to ensure consistent taste, freshness, and flavor you can trust.',
     bodyAr:
       'في درينكات تبدأ الجودة من المكونات. نستخدم حبوب قهوة مختارة بعناية، فواكه طازجة، ومكونات عالية الجودة في كل منتج لنضمن مذاقاً ثابتاً وطزاجة ونكهة يمكنك الوثوق بها.',
+    excellenceBadge: {
+      label: 'Quality Excellence',
+      labelAr: 'تميز الجودة',
+    },
   },
   {
     title: 'Our team',
@@ -65,6 +69,10 @@ export const aboutSections = [
     body: 'At Drinkat, our team is made up of university students who bring real energy, ambition, and authenticity to the brand. By empowering youth with work opportunities, we create a welcoming environment built by students, for students making every visit feel relatable, lively, and genuine.',
     bodyAr:
       'فريق درينكات يتكون من طلاب جامعات يجلبون الطاقة والطموح والروح الحقيقية للعلامة. من خلال تمكين الشباب بفرص عمل، نصنع بيئة مرحبة بُنيت من الطلاب وللطلاب، لتكون كل زيارة قريبة، حيوية، وصادقة.',
+    excellenceBadge: {
+      label: 'People Excellence',
+      labelAr: 'تميز الفريق',
+    },
   },
   {
     title: 'Partnerships & catering',
