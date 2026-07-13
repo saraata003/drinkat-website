@@ -351,7 +351,7 @@ function ContactFooter({ copy }) {
 }
 
 function App() {
-  const [language, setLanguage] = useState('en')
+  const [language, setLanguage] = useState('ar')
   const [path, setPath] = useState(() => window.location.pathname)
   const copy = uiCopy[language]
 
