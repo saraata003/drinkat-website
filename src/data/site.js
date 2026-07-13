@@ -23,8 +23,8 @@ export const navLinks = [
 export const contact = {
   phoneDisplay: '0792801212',
   phoneHref: 'tel:+962792801212',
-  marketingPhoneDisplay: '0781692833',
-  marketingPhoneHref: 'tel:+962781692833',
+  marketingPhoneDisplay: '0792801212',
+  marketingPhoneHref: 'tel:+962792801212',
   email: 'drinkatjo@gmail.com',
   careers:
     'https://docs.google.com/forms/d/e/1FAIpQLScsr4erBQvOUwT2dNOZMcnz-cY_HlGrxUelzTbtU9TAwc5u0A/viewform',
