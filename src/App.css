@@ -612,7 +612,7 @@ h1 span {
   padding: clamp(5rem, 9vw, 8rem) clamp(1rem, 5vw, 4rem);
   background:
     linear-gradient(rgba(3, 34, 35, 0.74), rgba(3, 34, 35, 0.78)),
-    url('/parallex-photo1.jpeg') center / cover no-repeat;
+    url('/locations-feature.jpeg') center / cover no-repeat;
   color: white;
 }
 
