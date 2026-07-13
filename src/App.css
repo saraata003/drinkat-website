@@ -541,13 +541,18 @@
 .hero-content {
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(20rem, 0.86fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-areas:
+    'copy media'
+    'actions media';
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: 1.35rem;
   align-items: center;
   max-width: 1180px;
   margin: 0 auto;
 }
 
 .hero-copy-panel {
+  grid-area: copy;
   max-width: 42rem;
 }
 
@@ -589,10 +594,11 @@ h1 span {
 }
 
 .hero-actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-top: 2rem;
+  align-self: start;
 }
 
 .primary-action,
@@ -619,6 +625,7 @@ h1 span {
 }
 
 .hero-media-card {
+  grid-area: media;
   position: relative;
   min-height: clamp(30rem, 52vw, 44rem);
   overflow: visible;
@@ -1494,12 +1501,24 @@ h1 span {
     grid-template-columns: 1fr;
   }
 
+  .hero-content {
+    grid-template-areas:
+      'copy'
+      'media'
+      'actions';
+    row-gap: 1.5rem;
+  }
+
   .hero-section {
     padding-top: 3rem;
   }
 
   .hero-media-card {
     min-height: 26rem;
+  }
+
+  .hero-actions {
+    margin-top: 0.35rem;
   }
 
   .menu-browse-grid,

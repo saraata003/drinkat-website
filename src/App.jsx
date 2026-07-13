@@ -232,21 +232,21 @@ function Hero({ copy, onNavigate }) {
             <span>{copy.hero.title[2]}</span>
           </h1>
           <p className="hero-copy">{copy.hero.copy}</p>
-          <div className="hero-actions">
-            <a className="primary-action" href="#visit">
-              {copy.hero.findLocation}
-            </a>
-            <a
-              className="secondary-action"
-              href="/menu"
-              onClick={(event) => onNavigate(event, '/menu')}
-            >
-              {copy.hero.viewMenu}
-            </a>
-          </div>
         </div>
         <div className="hero-media-card">
           <HeroMenuSwiper label={copy.hero.swiperLabel} />
+        </div>
+        <div className="hero-actions">
+          <a className="primary-action" href="#visit">
+            {copy.hero.findLocation}
+          </a>
+          <a
+            className="secondary-action"
+            href="/menu"
+            onClick={(event) => onNavigate(event, '/menu')}
+          >
+            {copy.hero.viewMenu}
+          </a>
         </div>
       </div>
     </section>
