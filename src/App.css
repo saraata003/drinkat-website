@@ -359,9 +359,7 @@
 
 .hero-section {
   padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem);
-  background:
-    linear-gradient(90deg, rgba(247, 255, 255, 0.88), rgba(247, 255, 255, 0.68)),
-    url('/featured-item1.jpeg') right center / cover no-repeat;
+  background: transparent;
 }
 
 .hero-content {
@@ -1208,12 +1206,6 @@ h1 span {
 .app-shell[data-language='ar'] .branch-card h3,
 .app-shell[data-language='ar'] .impact-cards h3 {
   line-height: 1.16;
-}
-
-[dir='rtl'] .hero-section {
-  background:
-    linear-gradient(-90deg, rgba(247, 255, 255, 0.88), rgba(247, 255, 255, 0.68)),
-    url('/featured-item1.jpeg') left center / cover no-repeat;
 }
 
 [dir='rtl'] .footer-bottom {
