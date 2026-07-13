@@ -53,6 +53,7 @@ export const uiCopy = {
     visit: {
       eyebrow: 'Locations',
       title: 'Three branches across Amman and Zarqa.',
+      viewLocation: 'View location on map',
     },
     socials: {
       eyebrow: 'More than just coffee',
@@ -128,6 +129,7 @@ export const uiCopy = {
     visit: {
       eyebrow: 'الفروع',
       title: 'ثلاثة فروع في عمّان والزرقاء.',
+      viewLocation: 'عرض الموقع على الخريطة',
     },
     socials: {
       eyebrow: 'أكثر من مجرد قهوة',

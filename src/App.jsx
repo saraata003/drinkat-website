@@ -278,6 +278,22 @@ function Menu({ copy, language }) {
   )
 }
 
+function LocationPinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 21s6.5-5.1 6.5-10a6.5 6.5 0 1 0-13 0C5.5 15.9 12 21 12 21z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+      <circle cx="12" cy="11" r="2.2" fill="currentColor" />
+    </svg>
+  )
+}
+
 function Visit({ copy, language }) {
   return (
     <section id="visit" className="section visit-section">
@@ -286,18 +302,32 @@ function Visit({ copy, language }) {
         <h2>{copy.visit.title}</h2>
       </div>
       <div className="branches-grid">
-        {branches.map((branch) => (
-          <article className="branch-card" key={branch.name}>
-            <video autoPlay muted loop playsInline preload="auto" poster={brand.featuredImage}>
-              <source src={branch.video} type="video/mp4" />
-            </video>
-            <div>
-              <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
-              <h3>{language === 'ar' ? branch.nameAr : branch.name}</h3>
-              <span>{language === 'ar' ? branch.descriptionAr : branch.description}</span>
-            </div>
-          </article>
-        ))}
+        {branches.map((branch) => {
+          const branchName = language === 'ar' ? branch.nameAr : branch.name
+
+          return (
+            <a
+              className="branch-card"
+              key={branch.name}
+              href={branch.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${copy.visit.viewLocation}: ${branchName}`}
+            >
+              <span className="branch-card__loc-icon" aria-hidden="true">
+                <LocationPinIcon />
+              </span>
+              <video autoPlay muted loop playsInline preload="auto" poster={brand.featuredImage}>
+                <source src={branch.video} type="video/mp4" />
+              </video>
+              <div>
+                <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
+                <h3>{branchName}</h3>
+                <span>{language === 'ar' ? branch.descriptionAr : branch.description}</span>
+              </div>
+            </a>
+          )
+        })}
       </div>
     </section>
   )

@@ -555,7 +555,47 @@ h1 span {
 }
 
 .branch-card {
+  position: relative;
+  display: block;
   overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.branch-card:hover {
+  transform: translateY(-0.4rem);
+  border-color: rgba(10, 184, 184, 0.28);
+  box-shadow: 0 1.35rem 3rem rgba(7, 60, 61, 0.14);
+}
+
+.branch-card__loc-icon {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--primary-dark);
+  box-shadow: 0 0.35rem 1rem rgba(7, 60, 61, 0.16);
+  pointer-events: none;
+}
+
+.branch-card__loc-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+[dir='rtl'] .branch-card__loc-icon {
+  right: auto;
+  left: 0.85rem;
 }
 
 .branch-card video {
@@ -563,6 +603,11 @@ h1 span {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--ink);
+  transition: transform 420ms ease;
+}
+
+.branch-card:hover video {
+  transform: scale(1.05);
 }
 
 .branch-card div {
