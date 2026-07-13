@@ -260,10 +260,21 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
+  opacity: 1;
+  visibility: visible;
   transition:
-    transform 180ms ease,
+    transform 220ms ease,
     box-shadow 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+
+.contact-fab.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.65rem);
 }
 
 .contact-fab svg {
@@ -272,7 +283,7 @@
   flex: 0 0 auto;
 }
 
-.contact-fab:hover {
+.contact-fab:hover:not(.is-hidden) {
   transform: translateY(-2px);
   box-shadow: 0.55rem 0.55rem 0 rgba(7, 60, 61, 0.22);
   background: var(--primary-dark);

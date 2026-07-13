@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { contact } from '../data/site'
 
 function MessageIcon() {
@@ -71,6 +71,28 @@ function MailIcon() {
 }
 
 function ContactFab({ copy, open, onOpenChange }) {
+  const [footerInView, setFooterInView] = useState(false)
+  const showButton = !footerInView
+
+  useEffect(() => {
+    const footer = document.querySelector('.site-footer')
+    if (!footer) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setFooterInView(entry.isIntersecting)
+      },
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
+    )
+
+    observer.observe(footer)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (footerInView && open) onOpenChange(false)
+  }, [footerInView, open, onOpenChange])
+
   useEffect(() => {
     if (!open) return undefined
 
@@ -93,12 +115,14 @@ function ContactFab({ copy, open, onOpenChange }) {
     <>
       <button
         type="button"
-        className="contact-fab"
+        className={`contact-fab${showButton ? '' : ' is-hidden'}`}
         onClick={() => onOpenChange(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="contact-dialog"
         aria-label={copy.contactFab.openLabel}
+        aria-hidden={!showButton}
+        tabIndex={showButton ? 0 : -1}
       >
         <MessageIcon />
         <span>{copy.contactFab.button}</span>
