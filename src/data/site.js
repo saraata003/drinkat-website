@@ -33,9 +33,9 @@ export const contact = {
 }
 
 export const socials = [
-  { label: 'Instagram', handle: '@drinkatjo', href: 'https://instagram.com/drinkatjo' },
-  { label: 'Facebook', handle: 'JoDrinkat', href: 'https://www.facebook.com/Jodrinkat/' },
-  { label: 'TikTok', handle: '@drinkat.jo', href: 'https://www.tiktok.com/@drinkat.jo' },
+  { platform: 'instagram', label: 'Instagram', handle: '@drinkatjo', href: 'https://instagram.com/drinkatjo' },
+  { platform: 'facebook', label: 'Facebook', handle: 'JoDrinkat', href: 'https://www.facebook.com/Jodrinkat/' },
+  { platform: 'tiktok', label: 'TikTok', handle: '@drinkat.jo', href: 'https://www.tiktok.com/@drinkat.jo' },
 ]
 
 export const aboutSections = [

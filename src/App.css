@@ -669,23 +669,37 @@ h1 span {
 }
 
 .social-links a {
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.35rem 1rem;
   background: white;
   border: 1px solid rgba(7, 60, 61, 0.12);
+  text-align: center;
 }
 
-.social-links strong,
+.social-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.social-icon--instagram {
+  color: #e4405f;
+}
+
+.social-icon--facebook {
+  color: #1877f2;
+}
+
+.social-icon--tiktok {
+  color: #111111;
+}
+
 .social-links span {
   display: block;
   font-family: var(--font-rounded);
-}
-
-.social-links strong {
-  color: var(--ink);
-}
-
-.social-links span {
-  margin-top: 0.25rem;
   color: var(--primary);
   font-size: 0.88rem;
   font-weight: 800;

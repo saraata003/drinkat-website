@@ -303,6 +303,38 @@ function Visit({ copy, language }) {
   )
 }
 
+function SocialIcon({ platform }) {
+  if (platform === 'instagram') {
+    return (
+      <svg className={`social-icon social-icon--${platform}`} viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+      </svg>
+    )
+  }
+
+  if (platform === 'facebook') {
+    return (
+      <svg className={`social-icon social-icon--${platform}`} viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M13.2 8.4V6.9c0-.7.55-.9 1-.9h1.4V3.8h-2C11.9 3.8 10.8 5.2 10.8 7.1v1.3H9v2.4h1.8V20h2.9v-9.9h2.5l.3-2.4H13.2V8.4z"
+          fill="currentColor"
+        />
+      </svg>
+    )
+  }
+
+  return (
+    <svg className={`social-icon social-icon--${platform}`} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M15.6 4.2c1 .7 2.1 1.1 3.3 1.1v2.8c-1.1 0-2.2-.3-3.1-.9v7.1a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v3.2a2.3 2.3 0 1 0 1.7 2.2V3h3.6v1.2z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
 function ExcellenceBadge({ label }) {
   return (
     <span className="excellence-badge">
@@ -359,8 +391,14 @@ function Socials({ copy, language }) {
         </div>
         <div className="social-links">
           {socials.map((social) => (
-            <a key={social.href} href={social.href} target="_blank" rel="noreferrer">
-              <strong>{social.label}</strong>
+            <a
+              key={social.href}
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${social.label}: ${social.handle}`}
+            >
+              <SocialIcon platform={social.platform} />
               <span>{social.handle}</span>
             </a>
           ))}
