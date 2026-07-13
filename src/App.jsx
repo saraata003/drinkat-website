@@ -137,39 +137,51 @@ function AppHeader({ copy, language, onLanguageToggle, onNavigate }) {
   )
 }
 
+const HERO_SWIPE_MS = 420
+const HERO_SWIPE_INTERVAL_MS = 1500
+
 function HeroMenuSwiper({ label }) {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isSwiping, setIsSwiping] = useState(false)
-
-  const currentItem = heroMenuItems[activeIndex]
-  const nextItem = heroMenuItems[(activeIndex + 1) % heroMenuItems.length]
+  const [direction, setDirection] = useState('idle')
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setIsSwiping(true)
-    }, 2000)
+    if (direction !== 'idle') return undefined
 
-    return () => window.clearInterval(interval)
-  }, [])
+    const timeout = window.setTimeout(() => {
+      setDirection('out')
+    }, HERO_SWIPE_INTERVAL_MS)
+
+    return () => window.clearTimeout(timeout)
+  }, [direction, activeIndex])
 
   useEffect(() => {
-    if (!isSwiping) return undefined
+    if (direction !== 'out') return undefined
 
     const timeout = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % heroMenuItems.length)
-      setIsSwiping(false)
-    }, 500)
+      setDirection('in')
+    }, HERO_SWIPE_MS)
 
     return () => window.clearTimeout(timeout)
-  }, [isSwiping])
+  }, [direction])
+
+  useEffect(() => {
+    if (direction !== 'in') return undefined
+
+    const timeout = window.setTimeout(() => {
+      setDirection('idle')
+    }, HERO_SWIPE_MS)
+
+    return () => window.clearTimeout(timeout)
+  }, [direction])
+
+  const slideClass =
+    direction === 'out' ? 'is-slide-out' : direction === 'in' ? 'is-slide-in' : 'is-slide-idle'
 
   return (
     <div className="hero-menu-swiper" aria-label={label} aria-live="polite">
-      <div className={`hero-menu-card hero-menu-card--under${isSwiping ? ' is-promoted' : ''}`}>
-        <img src={nextItem.imageSrc} alt="" loading="lazy" />
-      </div>
-      <div className={`hero-menu-card hero-menu-card--top${isSwiping ? ' is-swiping' : ''}`}>
-        <img src={currentItem.imageSrc} alt="" loading="eager" />
+      <div className={`hero-menu-card ${slideClass}`}>
+        <img src={heroMenuItems[activeIndex].imageSrc} alt="" loading="eager" />
       </div>
     </div>
   )
