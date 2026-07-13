@@ -202,10 +202,6 @@ function Hero({ copy, onNavigate }) {
         </div>
         <div className="hero-media-card">
           <HeroMenuSwiper label={copy.hero.swiperLabel} />
-          <div className="hero-badge">
-            <img src={brand.cup} alt="" />
-            <span>{copy.hero.badge}</span>
-          </div>
         </div>
       </div>
     </section>
