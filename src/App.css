@@ -240,6 +240,182 @@
   transform: translateX(0);
 }
 
+.contact-fab {
+  position: fixed;
+  z-index: 45;
+  inset-inline-end: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.15rem 0.85rem 1rem;
+  border: 3px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0.45rem 0.45rem 0 rgba(7, 60, 61, 0.18);
+  font-family: var(--font-rounded);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.contact-fab svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.contact-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0.55rem 0.55rem 0 rgba(7, 60, 61, 0.22);
+  background: var(--primary-dark);
+}
+
+.contact-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  pointer-events: none;
+}
+
+.contact-dialog.open {
+  pointer-events: auto;
+}
+
+.contact-dialog__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(13, 38, 39, 0.5);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  cursor: pointer;
+}
+
+.contact-dialog.open .contact-dialog__backdrop {
+  opacity: 1;
+}
+
+.contact-dialog__panel {
+  position: relative;
+  width: min(100%, 24rem);
+  padding: 1.65rem 1.35rem 1.5rem;
+  border: 4px solid var(--primary);
+  border-radius: 1.35rem;
+  background: #f9f9f4;
+  box-shadow: 0.7rem 0.7rem 0 var(--primary);
+  transform: translateY(1rem) scale(0.98);
+  opacity: 0;
+  transition:
+    transform 240ms ease,
+    opacity 240ms ease;
+}
+
+.contact-dialog.open .contact-dialog__panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.contact-dialog__close {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-end: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.contact-dialog__close svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.contact-dialog__title {
+  margin: 0 0 1.15rem;
+  color: var(--primary);
+  font-family: var(--font-rounded);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.contact-dialog__links {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contact-dialog__subheading {
+  margin: 0.15rem 0 0;
+  color: var(--primary);
+  font-family: var(--font-rounded);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.contact-dialog__link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0.95rem;
+  border: 2px solid var(--primary);
+  border-radius: 0.85rem;
+  background: white;
+  color: var(--primary);
+  font-family: var(--font-rounded);
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.contact-dialog__link:hover {
+  transform: translateY(-1px);
+  background: rgba(10, 184, 184, 0.08);
+}
+
+.contact-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--primary);
+  color: white;
+}
+
+.contact-dialog__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .logo-link img {
   width: clamp(7rem, 12vw, 10rem);
   height: auto;
@@ -1171,6 +1347,10 @@ h1 span {
 .app-shell[data-language='ar'] .mobile-sidebar__nav a,
 .app-shell[data-language='ar'] .desktop-nav,
 .app-shell[data-language='ar'] .language-toggle,
+.app-shell[data-language='ar'] .contact-fab,
+.app-shell[data-language='ar'] .contact-dialog__title,
+.app-shell[data-language='ar'] .contact-dialog__subheading,
+.app-shell[data-language='ar'] .contact-dialog__link,
 .app-shell[data-language='ar'] .primary-action,
 .app-shell[data-language='ar'] .secondary-action,
 .app-shell[data-language='ar'] .hero-copy,
@@ -1187,6 +1367,14 @@ h1 span {
 .app-shell[data-language='ar'] .prices span,
 .app-shell[data-language='ar'] .category-ar {
   font-family: var(--font-arabic);
+}
+
+.app-shell[data-language='ar'] .contact-fab,
+.app-shell[data-language='ar'] .contact-dialog__title,
+.app-shell[data-language='ar'] .contact-dialog__subheading,
+.app-shell[data-language='ar'] .contact-dialog__link {
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .app-shell[data-language='ar'] h1 {

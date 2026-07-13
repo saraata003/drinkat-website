@@ -79,6 +79,14 @@ export const uiCopy = {
       poweredBy: 'Powered By',
       bmtechsLabel: 'BMTechs',
     },
+    contactFab: {
+      button: 'Contact us',
+      openLabel: 'Open contact info',
+      closeLabel: 'Close contact info',
+      title: 'Contact Info',
+      careers: 'Careers',
+      complaintsHeading: 'Complaints & suggestions',
+    },
   },
   ar: {
     languageName: 'العربية',
@@ -158,6 +166,14 @@ export const uiCopy = {
       rights: 'جميع الحقوق محفوظة.',
       poweredBy: 'مدعوم من',
       bmtechsLabel: 'BMTechs',
+    },
+    contactFab: {
+      button: 'تواصل معنا',
+      openLabel: 'فتح معلومات التواصل',
+      closeLabel: 'إغلاق معلومات التواصل',
+      title: 'معلومات التواصل',
+      careers: 'الوظائف',
+      complaintsHeading: 'الشكاوى والاقتراحات',
     },
   },
 }

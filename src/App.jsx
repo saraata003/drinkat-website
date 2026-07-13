@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import DrinkatSiteBackground from './components/DrinkatSiteBackground'
+import ContactFab from './components/ContactFab'
 import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
 import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
@@ -603,6 +604,7 @@ function App() {
   const [language, setLanguage] = useState('ar')
   const [path, setPath] = useState(() => window.location.pathname)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [contactOpen, setContactOpen] = useState(false)
   const copy = uiCopy[language]
 
   useEffect(() => {
@@ -715,6 +717,7 @@ function App() {
         )}
       </main>
       <ContactFooter copy={copy} />
+      <ContactFab copy={copy} open={contactOpen} onOpenChange={setContactOpen} />
     </div>
   )
 }
