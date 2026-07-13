@@ -67,40 +67,6 @@ function TranslationIcon() {
   )
 }
 
-function MenuCategory({ category, copy, language, compact = false }) {
-  const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
-  const categoryMeta = language === 'ar' ? category.title : category.titleAr
-
-  return (
-    <article className={`menu-category${compact ? ' compact' : ''}`}>
-      <div className="category-top">
-        <img src={category.imageSrc} alt="" loading="lazy" />
-        <div>
-          <p className="category-ar">{categoryMeta}</p>
-          <h3>{categoryTitle}</h3>
-        </div>
-      </div>
-      <div className="menu-items">
-        {category.items.map((item) => (
-          <div className="menu-item" key={`${category.id}-${item.name}`}>
-            <img src={item.imageSrc} alt="" loading="lazy" />
-            <div>
-              <h4>{localizedItemName(item, language)}</h4>
-              {localizedItemDescription(item, language) && (
-                <p>{localizedItemDescription(item, language)}</p>
-              )}
-              <div className="menu-item-footer">
-                <PriceList item={item} copy={copy} />
-                <TalabatOrderButton label={copy.menu.itemOrder} className="talabat-order-button--item" />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </article>
-  )
-}
-
 function AppHeader({ copy, language, onLanguageToggle, onNavigate }) {
   return (
     <header className="site-header">
@@ -258,17 +224,81 @@ function LocationsFeature({ copy }) {
   )
 }
 
-function Menu({ copy, language }) {
+function MenuItemRow({ item, copy, language }) {
+  return (
+    <article className="menu-page-item">
+      <img src={item.imageSrc} alt="" loading="lazy" />
+      <div className="menu-page-item__body">
+        <div className="menu-page-item__head">
+          <h3>{localizedItemName(item, language)}</h3>
+          <PriceList item={item} copy={copy} />
+        </div>
+        {localizedItemDescription(item, language) && (
+          <p>{localizedItemDescription(item, language)}</p>
+        )}
+        <TalabatOrderButton label={copy.menu.itemOrder} className="talabat-order-button--item" />
+      </div>
+    </article>
+  )
+}
+
+function MenuBrowse({ copy, language, onNavigate }) {
   return (
     <section id="menu" className="section menu-section menu-page-section">
+      <div className="menu-page-toolbar">
+        <a className="text-link menu-page-back" href="/" onClick={(event) => onNavigate(event, '/')}>
+          {copy.menu.backToHome}
+        </a>
+      </div>
       <div className="section-heading">
         <p className="eyebrow">{copy.menu.eyebrow}</p>
         <h2>{copy.menu.title}</h2>
-        <p>{copy.menu.copy}</p>
+        <p>{copy.menu.browseByCategory}</p>
       </div>
-      <div className="menu-grid">
-        {menuCategories.map((category) => (
-          <MenuCategory key={category.id} category={category} copy={copy} language={language} />
+      <div className="menu-browse-grid">
+        {menuCategories.map((category) => {
+          const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
+
+          return (
+            <a
+              key={category.id}
+              className="menu-browse-card"
+              href={`/menu/${category.id}`}
+              onClick={(event) => onNavigate(event, `/menu/${category.id}`)}
+            >
+              <img src={category.imageSrc} alt="" loading="lazy" />
+              <span>{categoryTitle}</span>
+            </a>
+          )
+        })}
+      </div>
+      <div className="section-action">
+        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" />
+      </div>
+    </section>
+  )
+}
+
+function MenuCategoryPage({ category, copy, language, onNavigate }) {
+  const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
+  const categoryMeta = language === 'ar' ? category.title : category.titleAr
+
+  return (
+    <section id="menu" className="section menu-section menu-page-section">
+      <div className="menu-page-toolbar">
+        <a className="text-link menu-page-back" href="/menu" onClick={(event) => onNavigate(event, '/menu')}>
+          {copy.menu.backToMenu}
+        </a>
+      </div>
+      <div className="menu-page-category-heading">
+        <h2>
+          {categoryTitle}
+          <span className="menu-page-category-meta"> · {categoryMeta}</span>
+        </h2>
+      </div>
+      <div className="menu-page-items">
+        {category.items.map((item) => (
+          <MenuItemRow key={`${category.id}-${item.name}`} item={item} copy={copy} language={language} />
         ))}
       </div>
       <div className="section-action">
@@ -276,6 +306,24 @@ function Menu({ copy, language }) {
       </div>
     </section>
   )
+}
+
+function Menu({ copy, language, path, onNavigate }) {
+  const categoryId = path.startsWith('/menu/') ? path.slice('/menu/'.length) : ''
+  const activeCategory = menuCategories.find((category) => category.id === categoryId)
+
+  if (categoryId && activeCategory) {
+    return (
+      <MenuCategoryPage
+        category={activeCategory}
+        copy={copy}
+        language={language}
+        onNavigate={onNavigate}
+      />
+    )
+  }
+
+  return <MenuBrowse copy={copy} language={language} onNavigate={onNavigate} />
 }
 
 function LocationPinIcon() {
@@ -514,11 +562,24 @@ function App() {
           document.getElementById(targetId)?.scrollIntoView({ block: 'start' })
         }, 0)
       }
-    } else {
-      document.title = `${copy.menu.title} | ${brand.name}`
-      window.scrollTo({ top: 0, left: 0 })
+      return
     }
-  }, [copy.menu.title, path])
+
+    if (path.startsWith('/menu/')) {
+      const categoryId = path.slice('/menu/'.length)
+      const category = menuCategories.find((entry) => entry.id === categoryId)
+      const categoryTitle =
+        language === 'ar'
+          ? menuArabic.categories[category?.id] || copy.menu.title
+          : category?.title || copy.menu.title
+      document.title = `${categoryTitle} | ${brand.name}`
+      window.scrollTo({ top: 0, left: 0 })
+      return
+    }
+
+    document.title = `${copy.menu.title} | ${brand.name}`
+    window.scrollTo({ top: 0, left: 0 })
+  }, [copy.menu.title, language, path])
 
   function toggleLanguage() {
     setLanguage((currentLanguage) => (currentLanguage === 'en' ? 'ar' : 'en'))
@@ -539,7 +600,18 @@ function App() {
     }
   }
 
-  const isMenuPage = path === '/menu'
+  const isMenuPage = path === '/menu' || path.startsWith('/menu/')
+
+  useEffect(() => {
+    if (!path.startsWith('/menu/')) return
+
+    const categoryId = path.slice('/menu/'.length)
+    const categoryExists = menuCategories.some((category) => category.id === categoryId)
+    if (!categoryExists) {
+      window.history.replaceState({}, '', '/menu')
+      setPath('/menu')
+    }
+  }, [path])
 
   return (
     <div className="app-shell" data-language={language}>
@@ -551,7 +623,7 @@ function App() {
       />
       <main>
         {isMenuPage ? (
-          <Menu copy={copy} language={language} />
+          <Menu copy={copy} language={language} path={path} onNavigate={navigate} />
         ) : (
           <>
             <Hero copy={copy} onNavigate={navigate} />

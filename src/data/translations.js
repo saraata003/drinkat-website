@@ -42,6 +42,9 @@ export const uiCopy = {
       itemOrder: 'Order now',
       fullMenu: 'View full recovered menu',
       fullMenuLabel: 'Full menu',
+      browseByCategory: 'Browse by category',
+      backToHome: 'Back to home',
+      backToMenu: 'Back to menu',
       jd: 'JD',
       sizes: {
         S: 'S',
@@ -118,6 +121,9 @@ export const uiCopy = {
       itemOrder: 'اطلب الآن',
       fullMenu: 'عرض المنيو الكامل',
       fullMenuLabel: 'المنيو الكامل',
+      browseByCategory: 'تصفح حسب التصنيف',
+      backToHome: 'العودة للرئيسية',
+      backToMenu: 'العودة للمنيو',
       jd: 'د.أ',
       sizes: {
         S: 'صغير',

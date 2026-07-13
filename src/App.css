@@ -414,6 +414,128 @@ h1 span {
   background: white;
 }
 
+.menu-page-toolbar {
+  max-width: 1180px;
+  margin: 0 auto 1.5rem;
+}
+
+.menu-page-back {
+  margin: 0;
+}
+
+.menu-page-category-heading {
+  max-width: 1180px;
+  margin: 0 auto 2rem;
+}
+
+.menu-page-category-heading h2 {
+  color: var(--ink);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 0.95;
+}
+
+.menu-page-category-meta {
+  color: var(--muted);
+  font-family: var(--font-rounded);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
+}
+
+.menu-browse-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.menu-browse-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem 1rem;
+  background: white;
+  border: 1px solid rgba(7, 60, 61, 0.12);
+  box-shadow: 0 1rem 2.5rem rgba(7, 60, 61, 0.07);
+  text-align: center;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.menu-browse-card:hover {
+  transform: translateY(-0.25rem);
+  border-color: rgba(10, 184, 184, 0.28);
+  box-shadow: 0 1.25rem 2.75rem rgba(7, 60, 61, 0.12);
+}
+
+.menu-browse-card img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+}
+
+.menu-browse-card span {
+  color: var(--ink);
+  font-family: var(--font-rounded);
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.menu-page-items {
+  display: grid;
+  gap: 0;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.menu-page-item {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(7, 60, 61, 0.12);
+}
+
+.menu-page-item:last-child {
+  border-bottom: 1px solid rgba(7, 60, 61, 0.12);
+}
+
+.menu-page-item img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+}
+
+.menu-page-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.menu-page-item h3 {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.05;
+}
+
+.menu-page-item p {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-rounded);
+  line-height: 1.65;
+}
+
+.menu-page-item .talabat-order-button {
+  margin-top: 0.85rem;
+}
+
 .menu-grid,
 .full-menu-grid {
   display: grid;
@@ -840,7 +962,9 @@ h1 span {
 .app-shell[data-language='ar'] .split-body p,
 .app-shell[data-language='ar'] .impact-intro p,
 .app-shell[data-language='ar'] .impact-cards p,
-.app-shell[data-language='ar'] .menu-item p,
+.app-shell[data-language='ar'] .menu-page-item h3,
+.app-shell[data-language='ar'] .menu-browse-card span,
+.app-shell[data-language='ar'] .menu-page-item p,
 .app-shell[data-language='ar'] .branch-card span,
 .app-shell[data-language='ar'] .site-footer a,
 .app-shell[data-language='ar'] .site-footer p,
@@ -900,6 +1024,7 @@ h1 span {
     min-height: 22rem;
   }
 
+  .menu-browse-grid,
   .menu-grid,
   .full-menu-grid,
   .branches-grid,
@@ -941,5 +1066,19 @@ h1 span {
   .primary-action,
   .secondary-action {
     width: 100%;
+  }
+
+  .menu-page-item {
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .menu-page-item img {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .menu-page-item__head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
