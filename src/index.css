@@ -1,20 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@500;700;800;900&family=Inter:wght@500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap');
 
 :root {
-  --background: #ffffff;
-  --surface: #f2fbfb;
-  --ink: #0d2627;
-  --muted: #527173;
-  --primary: #0ab8b8;
-  --primary-dark: #068989;
-  --primary-light: #7df2ec;
-  --font-display: 'Bebas Neue', Impact, sans-serif;
-  --font-rounded: 'Inter', system-ui, sans-serif;
-  --font-arabic: 'Cairo', 'Inter', system-ui, sans-serif;
+  --background: #eec591;
+  --surface: #f5d9b3;
+  --surface-strong: #e3b87a;
+  --ink: #1f1712;
+  --muted: #5c4a3a;
+  --primary: #8b4f1d;
+  --primary-dark: #5f3412;
+  --primary-light: #f8ead8;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-rounded: 'DM Sans', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'DM Sans', system-ui, sans-serif;
 
   color: var(--ink);
   background: var(--background);
-  font-family: var(--font-display);
+  font-family: var(--font-rounded);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

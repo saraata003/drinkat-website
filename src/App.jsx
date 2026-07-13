@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
+import { useEffect, useRef, useState } from 'react'
+import { aboutSections, branches, brand, contact, heroSlides, navLinks, socials } from './data/site'
 import { menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
 import './App.css'
@@ -101,75 +101,332 @@ function MenuCategory({ category, copy, language, compact = false }) {
   )
 }
 
-function AppHeader({ copy, language, onLanguageToggle, onNavigate }) {
+function ArrowIcon() {
   return (
-    <header className="site-header">
-      <div className="nav-inner">
-        <a
-          className="logo-link"
-          href="/#home"
-          aria-label={copy.header.homeLabel}
-          onClick={(event) => onNavigate(event, '/#home')}
-        >
-          <img src={brand.logo} alt="Drinkat" />
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
+    <svg className="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M5 12h14M13 6l6 6-6 6"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  )
+}
+
+function HamburgerIcon() {
+  return (
+    <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 6v12M16 6v12" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 6.5v11l9-5.5-9-5.5z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function ChevronLeftIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function ChevronRightIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function VolumeIcon({ muted }) {
+  if (muted) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M11 5L6.5 9H4v6h2.5L11 19V5zM16 9l4 4m0-4l-4 4"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M11 5L6.5 9H4v6h2.5L11 19V5zM15.5 9.5a4.5 4.5 0 010 5M17.8 7.2a7.5 7.5 0 010 9.6"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  )
+}
+
+function AppHeader({ copy, language, onLanguageToggle, onNavigate, mobileMenuOpen, onMobileMenuToggle }) {
+  return (
+    <>
+      <header className="site-header">
+        <div className="nav-inner">
+          <div className="nav-brand">
+            <button
+              className="menu-toggle"
+              type="button"
+              onClick={onMobileMenuToggle}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {mobileMenuOpen ? <CloseIcon /> : <HamburgerIcon />}
+            </button>
+            <a
+              className="logo-link"
+              href="/#home"
+              aria-label={copy.header.homeLabel}
+              onClick={(event) => onNavigate(event, '/#home')}
+            >
+              <img src={brand.logo} alt="Drinkat" />
+            </a>
+          </div>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} onClick={(event) => onNavigate(event, link.href)}>
+                {copy.nav[link.href]}
+              </a>
+            ))}
+          </nav>
+          <div className="nav-actions">
+            <button
+              className="icon-button language-toggle"
+              type="button"
+              onClick={onLanguageToggle}
+              aria-label={copy.switchLanguage}
+              aria-pressed={language === 'ar'}
+            >
+              <TranslationIcon />
+            </button>
+            <a
+              className="icon-button"
+              href="/menu"
+              aria-label={copy.nav['/menu']}
+              onClick={(event) => onNavigate(event, '/menu')}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 6h15l-1.5 9h-12L6 6zm0 0L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            </a>
+            <TalabatOrderButton label={copy.header.orderNow} className="talabat-order-button--header" />
+          </div>
+        </div>
+      </header>
+
+      <div className={`mobile-nav${mobileMenuOpen ? ' open' : ''}`} aria-hidden={!mobileMenuOpen}>
+        <nav aria-label="Mobile navigation">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={(event) => onNavigate(event, link.href)}>
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(event) => {
+                onNavigate(event, link.href)
+                onMobileMenuToggle()
+              }}
+            >
               {copy.nav[link.href]}
             </a>
           ))}
         </nav>
-        <div className="nav-actions">
-          <button
-            className="language-toggle"
-            type="button"
-            onClick={onLanguageToggle}
-            aria-label={copy.switchLanguage}
-            aria-pressed={language === 'ar'}
-          >
-            <TranslationIcon />
-          </button>
-          <TalabatOrderButton label={copy.header.orderNow} className="talabat-order-button--header" />
-        </div>
       </div>
-    </header>
+    </>
   )
 }
 
-function Hero({ copy, onNavigate }) {
+function Hero({ copy, language, onNavigate }) {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [isMuted, setIsMuted] = useState(true)
+  const [progress, setProgress] = useState(0)
+  const videoRef = useRef(null)
+  const slide = heroSlides[activeSlide]
+  const slideDuration = 14000
+
+  const eyebrow = language === 'ar' ? slide.eyebrowAr : slide.eyebrow
+  const title = language === 'ar' ? slide.titleAr : slide.title
+  const tagline = language === 'ar' ? slide.taglineAr : slide.tagline
+  const body = language === 'ar' ? slide.bodyAr : slide.body
+
+  useEffect(() => {
+    if (!isPlaying) return undefined
+
+    const startedAt = Date.now()
+    const timer = window.setInterval(() => {
+      const elapsed = Date.now() - startedAt
+      const nextProgress = Math.min((elapsed / slideDuration) * 100, 100)
+      setProgress(nextProgress)
+
+      if (nextProgress >= 100) {
+        setActiveSlide((current) => (current + 1) % heroSlides.length)
+        setProgress(0)
+      }
+    }, 120)
+
+    return () => window.clearInterval(timer)
+  }, [activeSlide, isPlaying])
+
+  useEffect(() => {
+    setProgress(0)
+  }, [activeSlide])
+
+  function goToSlide(index) {
+    const total = heroSlides.length
+    const nextIndex = (index + total) % total
+    setActiveSlide(nextIndex)
+  }
+
+  function togglePlayback() {
+    setIsPlaying((current) => !current)
+  }
+
+  function toggleMute() {
+    setIsMuted((current) => {
+      const nextMuted = !current
+      if (videoRef.current) {
+        videoRef.current.muted = nextMuted
+      }
+      return nextMuted
+    })
+  }
+
+  const elapsedSeconds = Math.floor((progress / 100) * (slideDuration / 1000))
+  const totalSeconds = slideDuration / 1000
+  const timeLabel = `${Math.floor(elapsedSeconds / 60)}:${String(elapsedSeconds % 60).padStart(2, '0')} / ${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`
+
   return (
     <section id="home" className="hero-section">
+      <div className="hero-slide-counter" aria-live="polite">
+        {activeSlide + 1} / {heroSlides.length}
+      </div>
+
       <div className="hero-content">
         <div className="hero-copy-panel">
-          <p className="eyebrow">{copy.hero.eyebrow}</p>
-          <h1>
-            {copy.hero.title[0]}
-            <span>{copy.hero.title[1]}</span>
-            <span>{copy.hero.title[2]}</span>
-          </h1>
-          <p className="hero-copy">{copy.hero.copy}</p>
-          <div className="hero-actions">
-            <a className="primary-action" href="#visit">
-              {copy.hero.findLocation}
-            </a>
-            <a
-              className="secondary-action"
-              href="/menu"
-              onClick={(event) => onNavigate(event, '/menu')}
+          <p className="hero-eyebrow">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="hero-price">
+            {copy.menu.jd} {slide.price}
+          </p>
+          <p className="hero-tagline">{tagline}</p>
+          <p className="hero-copy">{body}</p>
+          <a
+            className="hero-cta"
+            href="/menu"
+            onClick={(event) => onNavigate(event, '/menu')}
+          >
+            {copy.hero.shopNow}
+            <ArrowIcon />
+          </a>
+        </div>
+
+        <div className="hero-media-shell" aria-label={copy.hero.videoLabel}>
+          <div className="hero-media-pill">
+            <div
+              className="hero-media-bg"
+              style={{ backgroundImage: `url(${slide.bgImageSrc})` }}
+              aria-hidden="true"
+            />
+            <img className="hero-product-image" src={slide.imageSrc} alt="" />
+            <video
+              ref={videoRef}
+              className="hero-ambient-video"
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+              poster={brand.featuredImage}
             >
-              {copy.hero.viewMenu}
-            </a>
+              <source src={brand.heroVideo} type="video/mp4" />
+            </video>
           </div>
         </div>
-        <div className="hero-media-card" aria-label={copy.hero.videoLabel}>
-          <video autoPlay muted loop playsInline poster={brand.featuredImage}>
-            <source src={brand.heroVideo} type="video/mp4" />
-          </video>
-          <div className="hero-badge">
-            <img src={brand.cup} alt="" />
-            <span>{copy.hero.badge}</span>
-          </div>
+      </div>
+
+      <div className="hero-controls">
+        <div className="hero-controls-left">
+          <button
+            className="icon-button control-button"
+            type="button"
+            onClick={togglePlayback}
+            aria-label={isPlaying ? copy.hero.pause : copy.hero.play}
+          >
+            {isPlaying ? <PauseIcon /> : <PlayIcon />}
+          </button>
+          <span className="hero-time">{timeLabel}</span>
+        </div>
+
+        <div className="hero-progress" aria-hidden="true">
+          <span className="hero-progress-fill" style={{ width: `${progress}%` }} />
+        </div>
+
+        <div className="hero-controls-right">
+          <button
+            className="icon-button control-button"
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? copy.hero.unmute : copy.hero.mute}
+          >
+            <VolumeIcon muted={isMuted} />
+          </button>
+          <button
+            className="icon-button control-button nav-circle"
+            type="button"
+            onClick={() => goToSlide(activeSlide - 1)}
+            aria-label={copy.hero.previous}
+          >
+            <ChevronLeftIcon />
+          </button>
+          <button
+            className="icon-button control-button nav-circle nav-circle--active"
+            type="button"
+            onClick={() => goToSlide(activeSlide + 1)}
+            aria-label={copy.hero.next}
+          >
+            <ChevronRightIcon />
+          </button>
         </div>
       </div>
     </section>
@@ -353,6 +610,7 @@ function ContactFooter({ copy }) {
 function App() {
   const [language, setLanguage] = useState('en')
   const [path, setPath] = useState(() => window.location.pathname)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const copy = uiCopy[language]
 
   useEffect(() => {
@@ -412,13 +670,15 @@ function App() {
         language={language}
         onLanguageToggle={toggleLanguage}
         onNavigate={navigate}
+        mobileMenuOpen={mobileMenuOpen}
+        onMobileMenuToggle={() => setMobileMenuOpen((open) => !open)}
       />
       <main>
         {isMenuPage ? (
           <Menu copy={copy} language={language} />
         ) : (
           <>
-            <Hero copy={copy} onNavigate={navigate} />
+            <Hero copy={copy} language={language} onNavigate={navigate} />
             <About copy={copy} language={language} />
             <LocationsFeature copy={copy} />
             <Visit copy={copy} language={language} />
