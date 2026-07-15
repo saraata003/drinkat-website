@@ -3,12 +3,12 @@ export const menuCategories = [
     id: 'juices-cocktails',
     title: 'Juices & Cocktails',
     titleAr: 'عصائر وكوكتيل',
-    imageSrc: '/Menu_Items/VitaminWow.png',
+    imageSrc: '/Menu_Items/VitaminWow.webp',
     items: [
       {
         name: 'توتي (Tutti)',
         description: 'Lemon - Peach - Strawberry',
-        imageSrc: '/Menu_Items/VitaminWow.png',
+        imageSrc: '/Menu_Items/VitaminWow.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -17,7 +17,7 @@ export const menuCategories = [
       {
         name: 'سوبر سلاور (Super Sour)',
         description: 'Kiwi - Lemon - Strawberry',
-        imageSrc: '/Menu_Items/Kiwi.png',
+        imageSrc: '/Menu_Items/Kiwi.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -26,7 +26,7 @@ export const menuCategories = [
       {
         name: 'فيتامين واو (Vitamin Wow)',
         description: 'Mango - Strawberry - Kiwi',
-        imageSrc: '/Menu_Items/VitaminWow.png',
+        imageSrc: '/Menu_Items/VitaminWow.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -35,7 +35,7 @@ export const menuCategories = [
       {
         name: 'جرين مكس (Green Mix)',
         description: 'Lemon - Mint - Kiwi',
-        imageSrc: '/Menu_Items/GreenMix.png',
+        imageSrc: '/Menu_Items/GreenMix.webp',
         prices: [
           { label: 'S', price: '1.50' },
           { label: 'M', price: '2.00' },
@@ -44,7 +44,7 @@ export const menuCategories = [
       {
         name: 'كابانا (Cabana)',
         description: 'Mango and passion fruit',
-        imageSrc: '/Menu_Items/Orange.png',
+        imageSrc: '/Menu_Items/Orange.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -56,18 +56,18 @@ export const menuCategories = [
     id: 'mocktail-mojito',
     title: 'Mocktail Mojito',
     titleAr: 'موكتيل موهيتو',
-    imageSrc: '/Menu_Items/Sweetie.png',
+    imageSrc: '/Menu_Items/Sweetie.webp',
     items: [
       {
         name: 'سويتي (Sweetie)',
         description: 'A refreshing blend of mint, lime, and soda with a sweet tropical twist.',
-        imageSrc: '/Menu_Items/Sweetie.png',
+        imageSrc: '/Menu_Items/Sweetie.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
       {
         name: 'سيامي (Siamy)',
         description: 'A zesty mojito infused with tangy Siami flavor for a bold taste.',
-        imageSrc: '/Menu_Items/Siamy.png',
+        imageSrc: '/Menu_Items/Siamy.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
     ],
@@ -76,12 +76,12 @@ export const menuCategories = [
     id: 'matcha',
     title: 'Matcha',
     titleAr: 'ماتشا',
-    imageSrc: '/Menu_Items/Matcha.png',
+    imageSrc: '/Menu_Items/Matcha.webp',
     items: [
       {
         name: 'ماتشا (Matcha)',
         description: 'Smooth and refreshing green tea matcha blended with cold milk and ice.',
-        imageSrc: '/Menu_Items/Matcha.png',
+        imageSrc: '/Menu_Items/Matcha.webp',
         prices: [{ label: 'M', price: '2.50' }],
       },
     ],
@@ -90,12 +90,12 @@ export const menuCategories = [
     id: 'milkshake',
     title: 'Milkshake',
     titleAr: 'ميلك شيك',
-    imageSrc: '/Menu_Items/Shiraz.png',
+    imageSrc: '/Menu_Items/Shiraz.webp',
     items: [
       {
         name: 'جوجل (Google)',
         description: 'Mango and coconut',
-        imageSrc: '/Menu_Items/GoogleMilkshake.png',
+        imageSrc: '/Menu_Items/GoogleMilkshake.webp',
         prices: [
           { label: 'S', price: '2.50' },
           { label: 'M', price: '3.00' },
@@ -104,7 +104,7 @@ export const menuCategories = [
       {
         name: 'شيرازي (Shirazi)',
         description: 'A creamy, chilled milkshake infused with tropical cherazi fruit flavor.',
-        imageSrc: '/Menu_Items/Shiraz.png',
+        imageSrc: '/Menu_Items/Shiraz.webp',
         prices: [
           { label: 'S', price: '2.75' },
           { label: 'M', price: '3.25' },
@@ -116,102 +116,102 @@ export const menuCategories = [
     id: 'hot-drinks',
     title: 'Hot Drinks & Lattes',
     titleAr: 'مشروبات ساخنة ولاتيه',
-    imageSrc: '/Menu_Items/Latte.png',
+    imageSrc: '/Menu_Items/Latte.webp',
     items: [
       {
         name: 'ماتشا لاتيه (Matcha Latte)',
         description: 'Steamed milk with ceremonial matcha.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '2.50' }],
       },
       {
         name: 'سينمون لاتيه (Cinnamon Latte)',
         description: 'A warm blend of cinnamon, espresso, and milk, like a cinnamon roll in a cup.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
       {
         name: 'كابتشينو (Cappuccino)',
         description: 'Espresso capped with velvety milk foam.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '1.50' }],
       },
       {
         name: 'كافيه لاتيه (Cafe Latte)',
         description: 'Creamy steamed milk blended with smooth espresso.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '1.50' }],
       },
       {
         name: 'فلات وايت (Flat White)',
         description: 'Velvety steamed milk poured over a double shot of espresso.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '1.50' }],
       },
       {
         name: 'اسبرسو شوت (Espresso Shot)',
         description: 'A bold, concentrated shot of pure coffee flavor.',
-        imageSrc: '/Menu_Items/Espresso.png',
+        imageSrc: '/Menu_Items/Espresso.webp',
         prices: [{ label: 'M', price: '1.00' }],
       },
       {
         name: 'أمريكانو كوڤي (Americano)',
         description: 'Espresso diluted with hot water for a rich, smooth taste.',
-        imageSrc: '/Menu_Items/Americano.png',
+        imageSrc: '/Menu_Items/Americano.webp',
         prices: [{ label: 'M', price: '1.00' }],
       },
       {
         name: 'زنجبيل فريش (Fresh Ginger)',
         description: 'Hot infusion of fresh ginger slices for a warming, spicy drink.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '0.65' }],
       },
       {
         name: 'لوتس لاتيه (Lotus Latte)',
         description: 'Espresso and milk infused with the sweet, spiced flavor of Lotus Biscoff.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
       {
         name: 'موكا لاتيه (Mocha Latte)',
         description: 'Espresso mixed with chocolate syrup and steamed milk.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
       {
         name: 'بستاشيو لاتيه (Pistachio Latte)',
         description: 'Nutty pistachio flavor blended with espresso and milk.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
       {
         name: 'سولتد كراميل لاتيه (Salted Caramel Latte)',
         description: 'Espresso with caramel syrup and a hint of sea salt, topped with steamed milk.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
       {
         name: 'سبنش لاتيه (Spanish Latte)',
         description: 'Sweetened espresso with steamed milk for a creamy, rich taste.',
-        imageSrc: '/Menu_Items/Latte.png',
+        imageSrc: '/Menu_Items/Latte.webp',
         prices: [{ label: 'M', price: '2.00' }],
       },
       {
         name: 'صحالاب بستاشيو ساخن كات بوكس (Sahalab Pistachio Hot Kat Box)',
         description: '',
-        imageSrc: '/Menu_Items/SahalabPistachioHotKatBox.jpg',
+        imageSrc: '/Menu_Items/SahalabPistachioHotKatBox.webp',
         prices: [],
       },
       {
         name: 'صحالاب ساخن كات بوكس (Sahalab Hot Kat Box)',
         description: '',
-        imageSrc: '/Menu_Items/SahalabHotKatBox.jpg',
+        imageSrc: '/Menu_Items/SahalabHotKatBox.webp',
         prices: [],
       },
       {
         name: 'صحالاب مارشميلو ساخن كات بوكس (Sahalab Marshmellow Hot Kat Box)',
         description: '',
-        imageSrc: '/Menu_Items/SahalabMarshmellowHotKatBox.jpg',
+        imageSrc: '/Menu_Items/SahalabMarshmellowHotKatBox.webp',
         prices: [],
       },
     ],
@@ -220,12 +220,12 @@ export const menuCategories = [
     id: 'fresh',
     title: 'Fresh Juices',
     titleAr: 'عصائر طازجة',
-    imageSrc: '/Menu_Items/FreshMangoJuice.png',
+    imageSrc: '/Menu_Items/FreshMangoJuice.webp',
     items: [
       {
         name: 'مانجو (Mango)',
         description: 'Fresh mango, sugar, water, and ice blended together.',
-        imageSrc: '/Menu_Items/FreshMangoJuice.png',
+        imageSrc: '/Menu_Items/FreshMangoJuice.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -234,7 +234,7 @@ export const menuCategories = [
       {
         name: 'ليمون (Lemon)',
         description: 'Made with real lemons and a hint of sweetness.',
-        imageSrc: '/Menu_Items/FreshLemonJuice.png',
+        imageSrc: '/Menu_Items/FreshLemonJuice.webp',
         prices: [
           { label: 'S', price: '1.50' },
           { label: 'M', price: '2.00' },
@@ -243,7 +243,7 @@ export const menuCategories = [
       {
         name: 'برتقال (Orange)',
         description: 'Freshly squeezed orange juice, naturally sweet and full of vitamin C.',
-        imageSrc: '/Menu_Items/FreshOrangeJuice.png',
+        imageSrc: '/Menu_Items/FreshOrangeJuice.webp',
         prices: [
           { label: 'S', price: '1.50' },
           { label: 'M', price: '2.00' },
@@ -252,7 +252,7 @@ export const menuCategories = [
       {
         name: 'فراولة (Strawberry)',
         description: 'Strawberry, water, sugar, and ice.',
-        imageSrc: '/Menu_Items/FreshStrawberryJuice.png',
+        imageSrc: '/Menu_Items/FreshStrawberryJuice.webp',
         prices: [
           { label: 'S', price: '1.75' },
           { label: 'M', price: '2.25' },
@@ -264,12 +264,12 @@ export const menuCategories = [
     id: 'iced-coffee',
     title: 'Iced Coffee & Lattes',
     titleAr: 'قهوة باردة',
-    imageSrc: '/Menu_Items/IcedAmericano.png',
+    imageSrc: '/Menu_Items/IcedAmericano.webp',
     items: [
       {
         name: 'ايس أمريكانو (Iced Americano)',
         description: 'Bold espresso poured over cold water and ice for a crisp, smooth taste.',
-        imageSrc: '/Menu_Items/IcedAmericano.png',
+        imageSrc: '/Menu_Items/IcedAmericano.webp',
         prices: [
           { label: 'S', price: '1.00' },
           { label: 'M', price: '1.50' },
@@ -278,7 +278,7 @@ export const menuCategories = [
       {
         name: 'ايس لاتيه (Iced Latte)',
         description: 'Chilled espresso mixed with cold milk and ice for a refreshing coffee drink.',
-        imageSrc: '/Menu_Items/IcedLatte.png',
+        imageSrc: '/Menu_Items/IcedLatte.webp',
         prices: [
           { label: 'S', price: '1.50' },
           { label: 'M', price: '2.00' },
@@ -287,7 +287,7 @@ export const menuCategories = [
       {
         name: 'ايس سبنش لاتيه (Iced Spanish Latte)',
         description: 'Sweetened espresso with cold milk and ice, rich and refreshing.',
-        imageSrc: '/Menu_Items/IcedLatte.png',
+        imageSrc: '/Menu_Items/IcedLatte.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -296,7 +296,7 @@ export const menuCategories = [
       {
         name: 'ايس سولتد كراميل (Iced Salted Caramel)',
         description: 'Espresso and milk blended with caramel and a touch of sea salt, served over ice.',
-        imageSrc: '/Menu_Items/IcedSaltedCaramel.png',
+        imageSrc: '/Menu_Items/IcedSaltedCaramel.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -305,7 +305,7 @@ export const menuCategories = [
       {
         name: 'ايس بستاشيو (Iced Pistachio)',
         description: 'Creamy pistachio flavor with cold milk and espresso over ice.',
-        imageSrc: '/Menu_Items/IcedLattePistachio.png',
+        imageSrc: '/Menu_Items/IcedLattePistachio.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -314,7 +314,7 @@ export const menuCategories = [
       {
         name: 'ايس سينمون لاتيه (Iced Cinnamon Latte)',
         description: 'Chilled cinnamon-spiced latte with a smooth, sweet finish.',
-        imageSrc: '/Menu_Items/IcedLatte.png',
+        imageSrc: '/Menu_Items/IcedLatte.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -323,7 +323,7 @@ export const menuCategories = [
       {
         name: 'ايس موكا (Iced Mocha)',
         description: 'Espresso, chocolate, and milk served cold over ice.',
-        imageSrc: '/Menu_Items/IcedMocha.png',
+        imageSrc: '/Menu_Items/IcedMocha.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -332,7 +332,7 @@ export const menuCategories = [
       {
         name: 'ايس بينك لاتيه (Iced Pink Latte)',
         description: 'A colorful, creamy iced latte with a hint of berry.',
-        imageSrc: '/Menu_Items/IcedPinkLatte.png',
+        imageSrc: '/Menu_Items/IcedPinkLatte.webp',
         prices: [
           { label: 'S', price: '2.00' },
           { label: 'M', price: '2.50' },
@@ -344,13 +344,13 @@ export const menuCategories = [
     id: 'burgers',
     title: 'Burgers',
     titleAr: 'برغر',
-    imageSrc: '/Menu_Items/TripleBurgerMeal.png',
+    imageSrc: '/Menu_Items/TripleBurgerMeal.webp',
     items: [
       {
         name: 'Triple Burger',
         description:
           'Three juicy beef patties stacked high with melted cheese and fresh toppings on a toasted bun.',
-        imageSrc: '/Menu_Items/TripleBurger.png',
+        imageSrc: '/Menu_Items/TripleBurger.webp',
         prices: [
           { label: 'سناك', price: '3.00' },
           { label: 'وجبة', price: '6.50' },
@@ -360,7 +360,7 @@ export const menuCategories = [
         name: 'Double Burger',
         description:
           'Two juicy beef patties stacked with fresh lettuce, tomato, and our special sauce on a toasted bun.',
-        imageSrc: '/Menu_Items/DoubleBurger.png',
+        imageSrc: '/Menu_Items/DoubleBurger.webp',
         prices: [
           { label: 'سناك', price: '3.00' },
           { label: 'وجبة', price: '4.50' },
@@ -370,7 +370,7 @@ export const menuCategories = [
         name: 'Single Burger',
         description:
           'A classic burger featuring a juicy beef patty grilled to perfection with fresh lettuce and tomato.',
-        imageSrc: '/Menu_Items/SingleBurger.png',
+        imageSrc: '/Menu_Items/SingleBurger.webp',
         prices: [
           { label: 'سناك', price: '2.00' },
           { label: 'وجبة', price: '4.75' },
@@ -382,24 +382,31 @@ export const menuCategories = [
     id: 'fries',
     title: 'Fries',
     titleAr: 'بطاطا',
-    imageSrc: '/Menu_Items/Fries.png',
+    imageSrc: '/Menu_Items/Fries.webp',
     items: [
       {
         name: 'French Fries',
         description: 'Crispy golden potato fries, lightly salted.',
-        imageSrc: '/Menu_Items/Fries.png',
+        imageSrc: '/Menu_Items/Fries.webp',
         prices: [{ label: '', price: '1.00' }],
       },
       {
         name: 'Fried Potatoes With Minced Meat',
         description:
           'Crispy golden fries topped with savory seasoned minced beef and our special house sauce.',
-        imageSrc: '/Menu_Items/FriesWithMeat.png',
+        imageSrc: '/Menu_Items/FriesWithMeat.webp',
         prices: [{ label: '', price: '1.00' }],
       },
     ],
   },
 ]
+
+export const heroMenuItems = menuCategories
+  .flatMap((category) => category.items)
+  .filter((item) => !item.imageSrc.includes('HotKatBox'))
+  .filter(
+    (item, index, items) => items.findIndex((entry) => entry.imageSrc === item.imageSrc) === index,
+  )
 
 export const menuArabic = {
   categories: {

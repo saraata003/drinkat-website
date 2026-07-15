@@ -9,7 +9,7 @@ export const brand = {
   heroVideo: '/hero-airport-branch2.mp4',
   backgroundVideo: '/background-vid2.mp4',
   featuredImage: '/featured-item1.jpeg',
-  parallaxImage: '/parallex-photo1.jpeg',
+  parallaxImage: '/locations-feature.jpeg',
 }
 
 export const navLinks = [
@@ -21,21 +21,22 @@ export const navLinks = [
 ]
 
 export const contact = {
-  phoneDisplay: '07 9663 2111',
-  phoneHref: 'tel:+962796632111',
-  marketingPhoneDisplay: '0781692833',
-  marketingPhoneHref: 'tel:+962781692833',
+  phoneDisplay: '0792801212',
+  phoneHref: 'tel:+962792801212',
+  marketingPhoneDisplay: '0792801212',
+  marketingPhoneHref: 'tel:+962792801212',
   email: 'drinkatjo@gmail.com',
   careers:
     'https://docs.google.com/forms/d/e/1FAIpQLScsr4erBQvOUwT2dNOZMcnz-cY_HlGrxUelzTbtU9TAwc5u0A/viewform',
   talabat:
     'https://www.talabat.com/jordan/restaurant/769023/drinkat-marj-el-hamam?aid=4962',
+  bmtechs: 'https://www.bmtechs.net',
 }
 
 export const socials = [
-  { label: 'Instagram', handle: '@drinkatjo', href: 'https://instagram.com/drinkatjo' },
-  { label: 'Facebook', handle: 'JoDrinkat', href: 'https://www.facebook.com/Jodrinkat/' },
-  { label: 'TikTok', handle: '@drinkat.jo', href: 'https://www.tiktok.com/@drinkat.jo' },
+  { platform: 'instagram', label: 'Instagram', handle: '@drinkatjo', href: 'https://instagram.com/drinkatjo' },
+  { platform: 'facebook', label: 'Facebook', handle: 'JoDrinkat', href: 'https://www.facebook.com/Jodrinkat/' },
+  { platform: 'tiktok', label: 'TikTok', handle: '@drinkat.jo', href: 'https://www.tiktok.com/@drinkat.jo' },
 ]
 
 export const aboutSections = [
@@ -56,6 +57,10 @@ export const aboutSections = [
     body: 'At Drinkat, quality starts with our ingredients. We use carefully selected coffee beans, fresh fruits, and premium components in every item to ensure consistent taste, freshness, and flavor you can trust.',
     bodyAr:
       'في درينكات تبدأ الجودة من المكونات. نستخدم حبوب قهوة مختارة بعناية، فواكه طازجة، ومكونات عالية الجودة في كل منتج لنضمن مذاقاً ثابتاً وطزاجة ونكهة يمكنك الوثوق بها.',
+    excellenceBadge: {
+      label: 'Quality Excellence',
+      labelAr: 'تميز الجودة',
+    },
   },
   {
     title: 'Our team',
@@ -65,6 +70,10 @@ export const aboutSections = [
     body: 'At Drinkat, our team is made up of university students who bring real energy, ambition, and authenticity to the brand. By empowering youth with work opportunities, we create a welcoming environment built by students, for students making every visit feel relatable, lively, and genuine.',
     bodyAr:
       'فريق درينكات يتكون من طلاب جامعات يجلبون الطاقة والطموح والروح الحقيقية للعلامة. من خلال تمكين الشباب بفرص عمل، نصنع بيئة مرحبة بُنيت من الطلاب وللطلاب، لتكون كل زيارة قريبة، حيوية، وصادقة.',
+    excellenceBadge: {
+      label: 'People Excellence',
+      labelAr: 'تميز الفريق',
+    },
   },
   {
     title: 'Partnerships & catering',
@@ -87,6 +96,7 @@ export const branches = [
     description: 'A high-energy branch serving coffee, fresh drinks, and burgers on Airport Road.',
     descriptionAr: 'فرع حيوي على طريق المطار يقدم القهوة، المشروبات الطازجة، والبرغر.',
     video: '/airport-branch1.mp4',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Marj+Al-Hamam+Airport+Road+Amman+Jordan',
   },
   {
     name: 'Hashemite University',
@@ -96,6 +106,7 @@ export const branches = [
     description: 'A student-focused Drinkat spot at Hashemite University.',
     descriptionAr: 'نقطة درينكات مخصصة لأجواء الطلاب في الجامعة الهاشمية.',
     video: '/hu-branch.mp4',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Hashemite+University+Zarqa+Jordan',
   },
   {
     name: 'Middle East University',
@@ -105,5 +116,6 @@ export const branches = [
     description: 'A campus branch at Middle East University for coffee, juices, and quick bites.',
     descriptionAr: 'فرع جامعي في جامعة الشرق الأوسط للقهوة، العصائر، والوجبات السريعة.',
     video: '/meu-branch.mp4',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Middle+East+University+Amman+Jordan',
   },
 ]

@@ -66,4 +66,20 @@ video {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+
+  .site-pattern__float--a,
+  .site-pattern__float--b,
+  .site-pattern__float--c {
+    animation: none !important;
+  }
+
+  .about-palm--left,
+  .about-palm--right {
+    animation: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

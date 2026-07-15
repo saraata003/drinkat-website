@@ -13,6 +13,8 @@ export const uiCopy = {
     header: {
       homeLabel: 'Drinkat home',
       orderNow: 'Order Now',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     hero: {
       eyebrow: 'What is Drinkat?',
@@ -20,7 +22,7 @@ export const uiCopy = {
       copy: 'Coffee, fresh juices, and signature smash burgers for students, young professionals, and everyone who wants a place that feels alive.',
       findLocation: 'Find a Location',
       viewMenu: 'View Menu',
-      videoLabel: 'Drinkat branch video',
+      swiperLabel: 'Featured Drinkat menu items',
       badge: 'Drink Now',
     },
     about: {
@@ -42,6 +44,9 @@ export const uiCopy = {
       itemOrder: 'Order now',
       fullMenu: 'View full recovered menu',
       fullMenuLabel: 'Full menu',
+      browseByCategory: 'Browse by category',
+      backToHome: 'Back to home',
+      backToMenu: 'Back to menu',
       jd: 'JD',
       sizes: {
         S: 'S',
@@ -53,6 +58,7 @@ export const uiCopy = {
     visit: {
       eyebrow: 'Locations',
       title: 'Three branches across Amman and Zarqa.',
+      viewLocation: 'View location on map',
     },
     socials: {
       eyebrow: 'More than just coffee',
@@ -70,7 +76,16 @@ export const uiCopy = {
       social: 'Social',
       careers: 'Careers',
       rights: 'All rights reserved.',
-      made: 'Made with care in Jordan.',
+      poweredBy: 'Powered By',
+      bmtechsLabel: 'BMTechs',
+    },
+    contactFab: {
+      button: 'Contact us',
+      openLabel: 'Open contact info',
+      closeLabel: 'Close contact info',
+      title: 'Contact Info',
+      careers: 'Careers',
+      complaintsHeading: 'Complaints & suggestions',
     },
   },
   ar: {
@@ -87,6 +102,8 @@ export const uiCopy = {
     header: {
       homeLabel: 'العودة إلى صفحة درينكات الرئيسية',
       orderNow: 'اطلب الآن',
+      openMenu: 'فتح القائمة',
+      closeMenu: 'إغلاق القائمة',
     },
     hero: {
       eyebrow: 'ما هي درينكات؟',
@@ -94,7 +111,7 @@ export const uiCopy = {
       copy: 'قهوة، عصائر طازجة، وبرغر سماش مميز للطلاب والشباب وكل شخص يبحث عن مكان مليء بالطاقة.',
       findLocation: 'اعثر على فرع',
       viewMenu: 'عرض المنيو',
-      videoLabel: 'فيديو لأحد فروع درينكات',
+      swiperLabel: 'منتجات مميزة من منيو درينكات',
       badge: 'درينك ناو',
     },
     about: {
@@ -116,6 +133,9 @@ export const uiCopy = {
       itemOrder: 'اطلب الآن',
       fullMenu: 'عرض المنيو الكامل',
       fullMenuLabel: 'المنيو الكامل',
+      browseByCategory: 'تصفح حسب التصنيف',
+      backToHome: 'العودة للرئيسية',
+      backToMenu: 'العودة للمنيو',
       jd: 'د.أ',
       sizes: {
         S: 'صغير',
@@ -127,6 +147,7 @@ export const uiCopy = {
     visit: {
       eyebrow: 'الفروع',
       title: 'ثلاثة فروع في عمّان والزرقاء.',
+      viewLocation: 'عرض الموقع على الخريطة',
     },
     socials: {
       eyebrow: 'أكثر من مجرد قهوة',
@@ -143,7 +164,16 @@ export const uiCopy = {
       social: 'التواصل الاجتماعي',
       careers: 'الوظائف',
       rights: 'جميع الحقوق محفوظة.',
-      made: 'صُنع بحب في الأردن.',
+      poweredBy: 'مدعوم من',
+      bmtechsLabel: 'BMTechs',
+    },
+    contactFab: {
+      button: 'تواصل معنا',
+      openLabel: 'فتح معلومات التواصل',
+      closeLabel: 'إغلاق معلومات التواصل',
+      title: 'معلومات التواصل',
+      careers: 'الوظائف',
+      complaintsHeading: 'الشكاوى والاقتراحات',
     },
   },
 }
