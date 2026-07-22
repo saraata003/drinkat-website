@@ -1227,15 +1227,41 @@ h1 span {
   left: 0.85rem;
 }
 
-.branch-card video {
+.branch-card__media {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  overflow: hidden;
   background: var(--ink);
+}
+
+.branch-card__photo,
+.branch-card__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 420ms ease;
 }
 
-.branch-card:hover video {
+.branch-card__photo {
+  z-index: 0;
+}
+
+.branch-card__video {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+.branch-card__media.is-playing .branch-card__video {
+  opacity: 1;
+}
+
+.branch-card:hover .branch-card__photo,
+.branch-card:hover .branch-card__video {
   transform: scale(1.05);
 }
 

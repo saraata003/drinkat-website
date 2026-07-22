@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import DrinkatSiteBackground from './components/DrinkatSiteBackground'
 import ContactFab from './components/ContactFab'
 import ScrollReveal from './components/ScrollReveal'
@@ -413,6 +413,79 @@ function LocationPinIcon() {
   )
 }
 
+function BranchMedia({ videoSrc, posterSrc, label }) {
+  const videoRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+
+    let cancelled = false
+
+    function handlePlaying() {
+      if (!cancelled) setIsPlaying(true)
+    }
+
+    function handlePause() {
+      if (!cancelled && video.paused) setIsPlaying(false)
+    }
+
+    video.muted = true
+    video.defaultMuted = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', '')
+
+    video.addEventListener('playing', handlePlaying)
+    video.addEventListener('pause', handlePause)
+
+    const tryPlay = () => {
+      const playAttempt = video.play()
+      if (playAttempt && typeof playAttempt.then === 'function') {
+        playAttempt.catch(() => {
+          if (!cancelled) setIsPlaying(false)
+        })
+      }
+    }
+
+    tryPlay()
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') tryPlay()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    return () => {
+      cancelled = true
+      video.removeEventListener('playing', handlePlaying)
+      video.removeEventListener('pause', handlePause)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [videoSrc])
+
+  return (
+    <div className={`branch-card__media${isPlaying ? ' is-playing' : ''}`}>
+      <img className="branch-card__photo" src={posterSrc} alt="" loading="lazy" decoding="async" />
+      <video
+        ref={videoRef}
+        className="branch-card__video"
+        muted
+        loop
+        playsInline
+        autoPlay
+        preload="metadata"
+        poster={posterSrc}
+        aria-label={label}
+        disablePictureInPicture
+        controlsList="nodownload nofullscreen noremoteplayback"
+      >
+        <source src={videoSrc} type="video/mp4" />
+      </video>
+    </div>
+  )
+}
+
 function Visit({ copy, language }) {
   return (
     <section id="visit" className="section visit-section">
@@ -436,9 +509,7 @@ function Visit({ copy, language }) {
               <span className="branch-card__loc-icon" aria-hidden="true">
                 <LocationPinIcon />
               </span>
-              <video autoPlay muted loop playsInline preload="auto" poster={brand.featuredImage}>
-                <source src={branch.video} type="video/mp4" />
-              </video>
+              <BranchMedia videoSrc={branch.video} posterSrc={branch.poster} label={branchName} />
               <div>
                 <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
                 <h3>{branchName}</h3>

@@ -96,6 +96,7 @@ export const branches = [
     description: 'A high-energy branch serving coffee, fresh drinks, and burgers on Airport Road.',
     descriptionAr: 'فرع حيوي على طريق المطار يقدم القهوة، المشروبات الطازجة، والبرغر.',
     video: '/airport-branch1.mp4',
+    poster: '/airport-branch1-poster.jpg',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Marj+Al-Hamam+Airport+Road+Amman+Jordan',
   },
   {
@@ -106,6 +107,7 @@ export const branches = [
     description: 'A student-focused Drinkat spot at Hashemite University.',
     descriptionAr: 'نقطة درينكات مخصصة لأجواء الطلاب في الجامعة الهاشمية.',
     video: '/hu-branch.mp4',
+    poster: '/hu-branch-poster.jpg',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Hashemite+University+Zarqa+Jordan',
   },
   {
@@ -116,6 +118,7 @@ export const branches = [
     description: 'A campus branch at Middle East University for coffee, juices, and quick bites.',
     descriptionAr: 'فرع جامعي في جامعة الشرق الأوسط للقهوة، العصائر، والوجبات السريعة.',
     video: '/meu-branch.mp4',
+    poster: '/meu-branch-poster.jpg',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Middle+East+University+Amman+Jordan',
   },
 ]
