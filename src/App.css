@@ -1506,7 +1506,7 @@ h1 span {
   }
 
   .logo-link img {
-    width: clamp(9.5rem, 46vw, 12rem);
+    width: clamp(11.5rem, 56vw, 14.5rem);
   }
 
   .hero-content,
