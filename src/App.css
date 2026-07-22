@@ -157,6 +157,7 @@
   padding: 0;
   border: none;
   background: transparent;
+  box-shadow: none;
   color: var(--ink);
   cursor: pointer;
 }
@@ -427,6 +428,27 @@
   height: 1.15rem;
 }
 
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.logo-link:focus,
+.logo-link:focus-visible {
+  outline: none;
+}
+
+.logo-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 .logo-link img {
   width: clamp(7rem, 12vw, 10rem);
   height: auto;
@@ -478,6 +500,7 @@
   padding: 0;
   border: none;
   background: transparent;
+  box-shadow: none;
   color: var(--ink);
   cursor: pointer;
 }
@@ -514,7 +537,9 @@
   justify-content: center;
   flex-shrink: 0;
   padding: 0;
+  border: none;
   background: transparent;
+  box-shadow: none;
   transition:
     transform 180ms ease,
     opacity 180ms ease;
@@ -1506,7 +1531,7 @@ h1 span {
   }
 
   .logo-link img {
-    width: clamp(11.5rem, 56vw, 14.5rem);
+    width: clamp(13.5rem, 64vw, 17rem);
   }
 
   .hero-content,
