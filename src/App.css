@@ -1505,6 +1505,10 @@ h1 span {
     grid-template-columns: 1fr auto;
   }
 
+  .logo-link img {
+    width: clamp(9.5rem, 46vw, 12rem);
+  }
+
   .hero-content,
   .split-section,
   .impact-layout,
