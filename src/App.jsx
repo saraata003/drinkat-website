@@ -432,20 +432,21 @@ function LocationsFeature({ copy, language }) {
 
           return (
             <article className="branch-card" key={branch.name}>
-              <BranchMedia videoSrc={branch.video} posterSrc={branch.poster} label={name} />
+              <a
+                className="branch-card__media-link"
+                href={branch.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${copy.visit.viewLocation}: ${name}`}
+              >
+                <span className="branch-card__loc-icon" aria-hidden="true">
+                  <LocationPinIcon />
+                </span>
+                <BranchMedia videoSrc={branch.video} posterSrc={branch.poster} label={name} />
+              </a>
               <div className="branch-card__body">
                 <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
                 <h3>{name}</h3>
-                <span>{language === 'ar' ? branch.descriptionAr : branch.description}</span>
-                <a
-                  className="branch-card__location"
-                  href={branch.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <LocationPinIcon />
-                  <span>{copy.visit.viewLocation}</span>
-                </a>
               </div>
             </article>
           )
