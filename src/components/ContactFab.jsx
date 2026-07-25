@@ -72,7 +72,8 @@ function MailIcon() {
 
 function ContactFab({ copy, open, onOpenChange }) {
   const [footerInView, setFooterInView] = useState(false)
-  const showButton = !footerInView
+  const [scrolledAway, setScrolledAway] = useState(false)
+  const showButton = !footerInView && !scrolledAway
 
   useEffect(() => {
     const footer = document.querySelector('.site-footer')
@@ -87,6 +88,35 @@ function ContactFab({ copy, open, onOpenChange }) {
 
     observer.observe(footer)
     return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    let lastY = window.scrollY
+    let ticking = false
+
+    function onScroll() {
+      if (ticking) return
+      ticking = true
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY
+        const scrollingDown = currentY > lastY + 8
+        const scrollingUp = currentY < lastY - 8
+        const isMobile = window.matchMedia('(max-width: 980px)').matches
+
+        if (isMobile) {
+          if (scrollingDown && currentY > 120) setScrolledAway(true)
+          if (scrollingUp || currentY <= 80) setScrolledAway(false)
+        } else {
+          setScrolledAway(false)
+        }
+
+        lastY = currentY
+        ticking = false
+      })
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {

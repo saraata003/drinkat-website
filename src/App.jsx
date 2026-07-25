@@ -41,16 +41,16 @@ function PriceList({ item, copy }) {
   )
 }
 
-function TalabatOrderButton({ label, className = '' }) {
+function TalabatOrderButton({ label, className = '', variant = 'logo' }) {
   return (
     <a
-      className={`talabat-order-button ${className}`.trim()}
+      className={`talabat-order-button talabat-order-button--${variant} ${className}`.trim()}
       href={contact.talabat}
       target="_blank"
       rel="noreferrer"
-      aria-label={label}
+      aria-label={variant === 'logo' ? label : undefined}
     >
-      <img src="/talabat-logo.png" alt="" />
+      {variant === 'text' ? <span>{label}</span> : <img src="/talabat-logo.png" alt="" />}
     </a>
   )
 }
@@ -140,7 +140,11 @@ function AppHeader({
             >
               <TranslationIcon />
             </button>
-            <TalabatOrderButton label={copy.header.orderNow} className="talabat-order-button--header" />
+            <TalabatOrderButton
+              label={copy.header.orderNow}
+              className="talabat-order-button--header"
+              variant="text"
+            />
           </div>
         </div>
       </header>
@@ -298,16 +302,15 @@ function LocationsFeature({ copy }) {
 function MenuItemRow({ item, copy, language }) {
   return (
     <article className="menu-page-item">
-      <img src={item.imageSrc} alt="" loading="lazy" />
+      <div className="menu-page-item__media">
+        <img src={item.imageSrc} alt="" loading="lazy" />
+      </div>
       <div className="menu-page-item__body">
-        <div className="menu-page-item__head">
-          <h3>{localizedItemName(item, language)}</h3>
-          <PriceList item={item} copy={copy} />
-        </div>
+        <h3>{localizedItemName(item, language)}</h3>
         {localizedItemDescription(item, language) && (
           <p>{localizedItemDescription(item, language)}</p>
         )}
-        <TalabatOrderButton label={copy.menu.itemOrder} className="talabat-order-button--item" />
+        <PriceList item={item} copy={copy} />
       </div>
     </article>
   )
@@ -344,7 +347,7 @@ function MenuBrowse({ copy, language, onNavigate }) {
         })}
       </div>
       <div className="section-action">
-        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" />
+        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" variant="text" />
       </div>
     </section>
   )
@@ -373,7 +376,7 @@ function MenuCategoryPage({ category, copy, language, onNavigate }) {
         ))}
       </div>
       <div className="section-action">
-        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" />
+        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" variant="text" />
       </div>
     </section>
   )

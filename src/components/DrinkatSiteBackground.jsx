@@ -1,7 +1,7 @@
 const CHECKER_COLS = 8
 const CHECKER_ROWS = 10
 const CHECKER_TILE_SIZE = 50
-const CHECKER_TILE_OPACITY = 0.1
+const CHECKER_TILE_OPACITY = 0.035
 
 function warpPoint(x, y, width, height) {
   const centerX = width / 2
@@ -118,14 +118,8 @@ function TakeoutBagIcon() {
 }
 
 const floatingIcons = [
-  { Icon: CupSodaIcon, className: 'site-pattern__float site-pattern__float--a', style: { top: '6%', right: '4%', animationDelay: '0s' } },
-  { Icon: SandwichIcon, className: 'site-pattern__float site-pattern__float--b', style: { top: '10%', right: '22%', animationDelay: '0.4s' } },
-  { Icon: CoffeeIcon, className: 'site-pattern__float site-pattern__float--c', style: { bottom: '18%', right: '6%', animationDelay: '0.8s' } },
-  { Icon: TakeoutBagIcon, className: 'site-pattern__float site-pattern__float--a', style: { bottom: '24%', right: '14%', animationDelay: '1.2s' } },
-  { Icon: CupSodaIcon, className: 'site-pattern__float site-pattern__float--b site-pattern__float--sm', style: { top: '42%', right: '18%', animationDelay: '0.2s' } },
-  { Icon: SandwichIcon, className: 'site-pattern__float site-pattern__float--c site-pattern__float--sm', style: { top: '36%', right: '26%', animationDelay: '1s' } },
-  { Icon: CoffeeIcon, className: 'site-pattern__float site-pattern__float--a site-pattern__float--sm', style: { top: '54%', right: '3%', animationDelay: '0.6s' } },
-  { Icon: TakeoutBagIcon, className: 'site-pattern__float site-pattern__float--b', style: { bottom: '8%', right: '5%', animationDelay: '1.4s' } },
+  { Icon: CupSodaIcon, className: 'site-pattern__float site-pattern__float--a', style: { top: '8%', right: '5%', animationDelay: '0s' } },
+  { Icon: CoffeeIcon, className: 'site-pattern__float site-pattern__float--c site-pattern__float--sm', style: { bottom: '14%', right: '7%', animationDelay: '0.8s' } },
 ]
 
 function FloatingFoodIcons() {
