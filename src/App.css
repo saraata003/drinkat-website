@@ -1196,16 +1196,6 @@ h1 span {
   line-height: 1.05;
 }
 
-.branches-directory__soon {
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--font-rounded);
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  font-weight: 800;
-  line-height: 1.45;
-  text-align: center;
-}
-
 .menu-section {
   background: white;
   border-block: 1px solid rgba(7, 60, 61, 0.05);

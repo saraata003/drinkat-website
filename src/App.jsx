@@ -452,7 +452,6 @@ function LocationsFeature({ copy, language }) {
         <div className="section-heading branches-directory__heading">
           <h2>{copy.locationsFeature.title}</h2>
         </div>
-        <p className="branches-directory__soon">{copy.locationsFeature.comingSoon}</p>
       </ScrollReveal>
 
       <div className="branches-grid">
