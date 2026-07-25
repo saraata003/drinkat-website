@@ -19,7 +19,8 @@ export const uiCopy = {
     hero: {
       eyebrow: 'What is Drinkat?',
       title: ['Drink Now.', 'Fresh Every Day.', 'Since 2019.'],
-      copy: 'Coffee, fresh juices, and signature smash burgers for students, young professionals, and everyone who wants a place that feels alive.',
+      copy:
+        "Drinkat's story began in 2019 in Amman, with a passion for serving fresh drinks and distinctive flavors that feel close to people. In 2024, Drinkat launched with a new look and added burgers to its menu — bringing together fresh drinks and delicious meals in a youthful experience full of taste, good vibes, and moments we love to share. Today, we continue to expand and grow while staying true to our core specialty: fresh drinks.",
       findLocation: 'Find a Location',
       viewMenu: 'View Menu',
       swiperLabel: 'Featured Drinkat menu items',
@@ -108,7 +109,8 @@ export const uiCopy = {
     hero: {
       eyebrow: 'ما هي درينكات؟',
       title: ['درينك ناو.', 'طازج كل يوم.', 'منذ 2019.'],
-      copy: 'قهوة، عصائر طازجة، وبرغر سماش مميز للطلاب والشباب وكل شخص يبحث عن مكان مليء بالطاقة.',
+      copy:
+        'بدأت قصة Drinkat عام 2019 في عمّان، بشغف لتقديم مشروبات طازجة ونكهات مميزة قريبة من الناس. وفي عام 2024، انطلقت Drinkat بحلّة جديدة، وأضافت البرغر إلى قائمتها لتجمع بين المشروبات الطازجة والوجبات الشهية في تجربة شبابية مليئة بالطعم، الأجواء الحلوة، واللحظات اللي بنحب نشاركها. واليوم، نواصل التوسع والنمو مع الحفاظ على تخصصنا الأساسي في المشروبات الطازجة.',
       findLocation: 'اعثر على فرع',
       viewMenu: 'عرض المنيو',
       swiperLabel: 'منتجات مميزة من منيو درينكات',
