@@ -1560,6 +1560,101 @@ h1 span {
   border-top: 1px solid rgba(7, 60, 61, 0.05);
 }
 
+.community-section {
+  background: var(--ink);
+  color: white;
+  border-block: none;
+  scroll-margin-top: 5.5rem;
+}
+
+.community-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.community-panel__copy {
+  max-width: 34rem;
+}
+
+.community-panel__copy .eyebrow {
+  color: var(--primary-light);
+}
+
+.community-panel__copy h2 {
+  margin-top: 0.55rem;
+  color: white;
+  font-size: clamp(1.9rem, 4.2vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.community-panel__copy p:not(.eyebrow) {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-rounded);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.community-panel__careers {
+  margin-top: 1.5rem;
+  background: var(--primary);
+  color: white;
+}
+
+.community-panel__careers:hover {
+  background: var(--primary-dark);
+}
+
+.community-panel__follow {
+  margin: 0 0 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-rounded);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.community-panel .social-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.community-panel .social-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.1rem 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: white;
+  text-align: center;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.community-panel .social-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(125, 242, 236, 0.45);
+  transform: translateY(-2px);
+  color: white;
+}
+
+.community-panel .social-links span {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+}
+
 .impact-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(20rem, 1fr);
@@ -1785,6 +1880,9 @@ h1 span {
 .app-shell[data-language='ar'] .faq-trigger,
 .app-shell[data-language='ar'] .faq-panel p,
 .app-shell[data-language='ar'] .about-story__block p,
+.app-shell[data-language='ar'] .community-panel__copy p,
+.app-shell[data-language='ar'] .community-panel__follow,
+.app-shell[data-language='ar'] .community-panel .social-links span,
 .app-shell[data-language='ar'] .branches-directory__group h3,
 .app-shell[data-language='ar'] .branches-directory__group a,
 .app-shell[data-language='ar'] .branches-directory__soon,
@@ -1809,6 +1907,15 @@ h1 span {
 
 .app-shell[data-language='ar'] h1 {
   line-height: 1.04;
+}
+
+.app-shell[data-language='ar'] .community-panel__follow {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.app-shell[data-language='ar'] .community-panel__copy h2 {
+  line-height: 1.12;
 }
 
 .app-shell[data-language='ar'] .section-heading h2,
@@ -1880,6 +1987,7 @@ h1 span {
 
   .hero-content,
   .split-section,
+  .community-panel,
   .impact-layout,
   .newsletter-card,
   .footer-main {

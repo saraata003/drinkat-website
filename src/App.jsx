@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import DrinkatSiteBackground from './components/DrinkatSiteBackground'
 import ContactFab from './components/ContactFab'
 import ScrollReveal from './components/ScrollReveal'
-import { aboutSections, branchDirectory, brand, contact, navLinks, socials } from './data/site'
+import { branchDirectory, brand, contact, navLinks, socials } from './data/site'
 import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
 import './App.css'
@@ -505,75 +505,37 @@ function SocialIcon({ platform }) {
   )
 }
 
-function ExcellenceRibbon({ label }) {
+function Socials({ copy }) {
   return (
-    <span className="excellence-ribbon">
-      <svg className="excellence-ribbon__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M7 4.5h10a1.5 1.5 0 0 1 1.5 1.5V19l-6.25-4.1L6 19V6a1.5 1.5 0 0 1 1.5-1.5z"
-          fill="currentColor"
-        />
-      </svg>
-      <span className="excellence-ribbon__label">{label}</span>
-    </span>
-  )
-}
-
-function Socials({ copy, language }) {
-  const impactSections = aboutSections.slice(1)
-
-  return (
-    <section className="section socials-section">
-      <div id="impact" className="impact-layout">
-        <div className="impact-intro">
+    <section id="socials" className="section community-section">
+      <ScrollReveal className="community-panel">
+        <div className="community-panel__copy">
           <p className="eyebrow">{copy.socials.eyebrow}</p>
           <h2>{copy.socials.title}</h2>
           <p>{copy.socials.copy}</p>
-          <a className="text-link" href={contact.careers} target="_blank" rel="noreferrer">
+          <a className="primary-action community-panel__careers" href={contact.careers} target="_blank" rel="noreferrer">
             {copy.socials.careers}
           </a>
         </div>
-        <div className="impact-cards">
-          {impactSections.map((section) => (
-            <article key={section.title} className={section.excellenceBadge ? 'has-excellence-badge' : undefined}>
-              {section.excellenceBadge && (
-                <ExcellenceRibbon
-                  label={language === 'ar' ? section.excellenceBadge.labelAr : section.excellenceBadge.label}
-                />
-              )}
-              <h3>{language === 'ar' ? section.titleAr : section.title}</h3>
-              <p>{language === 'ar' ? section.bodyAr : section.body}</p>
-              {section.contact && (
-                <div className="inline-contact">
-                  <a href={contact.marketingPhoneHref}>{contact.marketingPhoneDisplay}</a>
-                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </div>
 
-      <div id="socials" className="newsletter-card">
-        <div>
-          <p className="eyebrow">{copy.socials.latestEyebrow}</p>
-          <h2>{copy.socials.latestTitle}</h2>
+        <div className="community-panel__socials">
+          <p className="community-panel__follow">{copy.socials.followLabel}</p>
+          <div className="social-links">
+            {socials.map((social) => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${social.label}: ${social.handle}`}
+              >
+                <SocialIcon platform={social.platform} />
+                <span>{social.handle}</span>
+              </a>
+            ))}
+          </div>
         </div>
-        <div className="social-links">
-          {socials.map((social) => (
-            <a
-              key={social.href}
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${social.label}: ${social.handle}`}
-            >
-              <SocialIcon platform={social.platform} />
-              <span>{social.handle}</span>
-            </a>
-          ))}
-        </div>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }
@@ -738,7 +700,7 @@ function App() {
             <About copy={copy} />
             <Faq copy={copy} />
             <LocationsFeature copy={copy} language={language} />
-            <Socials copy={copy} language={language} />
+            <Socials copy={copy} />
           </>
         )}
       </main>

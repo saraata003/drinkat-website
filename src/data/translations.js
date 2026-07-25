@@ -107,12 +107,11 @@ export const uiCopy = {
       viewLocation: 'View location on map',
     },
     socials: {
-      eyebrow: 'More than just coffee',
-      title: 'Built by students, for students.',
-      copy: 'We hire locally, create opportunities, and build a social space around fresh drinks, food, and real community energy.',
-      careers: 'Careers',
-      latestEyebrow: 'Sign up to get the latest',
-      latestTitle: 'Follow the Drinkat community.',
+      eyebrow: 'Community',
+      title: 'Stay close to Drinkat.',
+      copy: 'New flavors, campus moments, and openings — follow along, or join the team.',
+      careers: 'Join the team',
+      followLabel: 'Follow us',
     },
     footer: {
       brand:
@@ -240,12 +239,11 @@ export const uiCopy = {
       viewLocation: 'عرض الموقع على الخريطة',
     },
     socials: {
-      eyebrow: 'أكثر من مجرد قهوة',
-      title: 'بُنيت من الطلاب وللطلاب.',
-      copy: 'نوظف محلياً، نخلق فرصاً، ونبني مساحة اجتماعية حول المشروبات الطازجة، الطعام، والطاقة الحقيقية.',
-      careers: 'الوظائف',
-      latestEyebrow: 'تابع آخر أخبارنا',
-      latestTitle: 'تابع مجتمع درينكات.',
+      eyebrow: 'مجتمعنا',
+      title: 'خلك قريب من درينكات.',
+      copy: 'نكهات جديدة، أجواء الجامعات، وفرص عمل — تابعنا، أو انضم للفريق.',
+      careers: 'انضم للفريق',
+      followLabel: 'تابعنا',
     },
     footer: {
       brand: 'درينكات قهوة، عصائر، وبرغر سماش لجيل جريء ومليء بالطاقة.',
