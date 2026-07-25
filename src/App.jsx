@@ -257,6 +257,24 @@ function Hero({ copy, onNavigate }) {
   )
 }
 
+function About({ copy }) {
+  return (
+    <section id="about" className="section about-section">
+      <ScrollReveal className="about-story">
+        <div className="about-story__grid">
+          {copy.about.blocks.map((block) => (
+            <article key={block.title} className="about-story__block">
+              <h2>{block.title}</h2>
+              <p>{block.body}</p>
+              <p className="about-story__highlight">{block.highlight}</p>
+            </article>
+          ))}
+        </div>
+      </ScrollReveal>
+    </section>
+  )
+}
+
 function Faq({ copy }) {
   const [openIndex, setOpenIndex] = useState(0)
 
@@ -717,6 +735,7 @@ function App() {
         ) : (
           <>
             <Hero copy={copy} onNavigate={navigate} />
+            <About copy={copy} />
             <Faq copy={copy} />
             <LocationsFeature copy={copy} language={language} />
             <Socials copy={copy} language={language} />

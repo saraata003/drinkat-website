@@ -5,6 +5,7 @@ export const uiCopy = {
     switchLanguage: 'Switch to Arabic',
     nav: {
       '/#home': 'Home',
+      '/#about': 'About',
       '/#faq': 'FAQ',
       '/menu': 'Menu',
       '/#visit': 'Visit',
@@ -27,9 +28,23 @@ export const uiCopy = {
       badge: 'Drink Now',
     },
     about: {
-      eyebrow: 'We answered a simple question',
-      title: '"Can we create a place that feels energetic, fresh, and easy to love?"',
-      link: 'Our Story',
+      blocks: [
+        {
+          title: 'The beginning — 7th Circle, 2019',
+          body: "Our journey began with Drinkat's first branch in 7th Circle in 2019. That first chapter was about learning, understanding the market, and shaping the Drinkat experience. In 2021, the branch closed because of the impact of the COVID-19 pandemic — but it laid the foundation for a stronger comeback.",
+          highlight: 'The branch closed, but the journey continued.',
+        },
+        {
+          title: 'Our vision',
+          body: 'To be closer to everyone; starting by covering Amman, then expanding to Irbid and the rest of Jordan\'s governorates, and eventually taking the Drinkat experience beyond Jordan.',
+          highlight: 'From Amman to all of Jordan, and from Jordan further still.',
+        },
+        {
+          title: 'Our mission',
+          body: 'To serve fresh food and drinks in a modern way that fits the new generation — from coffee and juices to smash burgers made with Angus beef — with consistent quality and a youthful, energetic experience.',
+          highlight: 'Fresh, modern, and made for today\'s generation.',
+        },
+      ],
     },
     faq: {
       title: 'Questions on your mind',
@@ -125,6 +140,7 @@ export const uiCopy = {
     switchLanguage: 'التبديل إلى الإنجليزية',
     nav: {
       '/#home': 'الرئيسية',
+      '/#about': 'من نحن',
       '/#faq': 'أسئلة شائعة',
       '/menu': 'المنيو',
       '/#visit': 'فروعنا',
@@ -147,9 +163,23 @@ export const uiCopy = {
       badge: 'درينك ناو',
     },
     about: {
-      eyebrow: 'أجبنا على سؤال بسيط',
-      title: '"هل يمكننا خلق مكان حيوي، طازج، وسهل أن تحبه؟"',
-      link: 'قصتنا',
+      blocks: [
+        {
+          title: 'البداية — الدوار السابع، 2019',
+          body: 'انطلقت رحلتنا بافتتاح أول فرع لدرينكات في الدوار السابع عام 2019. كانت المرحلة الأولى للتعلّم، وفهم السوق، وتطوير تجربة درينكات. وفي عام 2021 أُغلق الفرع بسبب تداعيات جائحة كورونا، لكنه وضع الأساس لانطلاقة أقوى.',
+          highlight: 'أغلق الفرع، لكن الرحلة استمرت.',
+        },
+        {
+          title: 'رؤيتنا',
+          body: 'أن نكون أقرب إلى الجميع؛ نبدأ بتغطية عمّان، ثم نتوسع إلى إربد وباقي محافظات المملكة، وصولًا إلى نقل تجربة درينكات خارج الأردن.',
+          highlight: 'من عمّان إلى كل الأردن، ومن الأردن إلى أبعد.',
+        },
+        {
+          title: 'رسالتنا',
+          body: 'تقديم الطعام والمشروبات الطازجة بصورة عصرية تناسب الجيل الجديد، من القهوة والعصائر إلى سماش برغر المحضّر من لحم أنغس، بجودة ثابتة وتجربة شبابية مليئة بالطاقة.',
+          highlight: 'طازج، عصري، ومصنوع لجيل اليوم.',
+        },
+      ],
     },
     faq: {
       title: 'أسئلة بتخطر ببالك',
