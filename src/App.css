@@ -955,7 +955,7 @@ h1 span {
 }
 
 .faq-section {
-  background: color-mix(in srgb, var(--surface) 82%, white);
+  background: transparent;
   border-block: 1px solid rgba(7, 60, 61, 0.06);
 }
 
