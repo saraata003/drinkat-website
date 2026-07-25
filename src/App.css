@@ -834,8 +834,7 @@ h1 span {
 .split-body p,
 .impact-intro p,
 .impact-cards p,
-.menu-item p,
-.branch-card span {
+.menu-item p {
   color: var(--muted);
   font-family: var(--font-rounded);
   line-height: 1.7;
