@@ -257,67 +257,9 @@ function Hero({ copy, onNavigate }) {
   )
 }
 
-function AboutMark() {
-  return (
-    <svg className="about-story__mark-svg" viewBox="0 0 300 540" fill="none" aria-hidden="true">
-      <g fill="currentColor">
-        <g fontFamily="Impact, Arial Black, Helvetica Neue, sans-serif" fontWeight="900" fontSize="76">
-          <text x="18" y="70">
-            D
-          </text>
-          <text x="18" y="140">
-            R
-          </text>
-          <text x="18" y="210">
-            I
-          </text>
-          <text x="18" y="280">
-            N
-          </text>
-          <text x="18" y="350">
-            K
-          </text>
-          <path
-            fillRule="evenodd"
-            d="M55.5 372L84 440H66.5l-4.8-13.2H37.3L32.5 440H15L43.5 372h12zm-1.8 28.8l-9.4 25.8h18.8l-9.4-25.8z"
-          />
-          <text x="18" y="510">
-            T
-          </text>
-          <text x="88" y="468" fontSize="13" fontWeight="700" letterSpacing="0.06em">
-            TM
-          </text>
-        </g>
-        <g
-          fontFamily="Arial Narrow, Helvetica Neue, Arial, sans-serif"
-          fontWeight="700"
-          fontSize="20"
-          letterSpacing="0.16em"
-        >
-          <text x="138" y="42">
-            ENJOY
-          </text>
-          <text x="138" y="70">
-            THE
-          </text>
-          <text x="138" y="98">
-            FRESH
-          </text>
-          <text x="138" y="126">
-            ENERGY
-          </text>
-        </g>
-      </g>
-    </svg>
-  )
-}
-
 function About({ copy }) {
   return (
     <section id="about" className="section about-section">
-      <div className="about-story__mark" aria-hidden="true">
-        <AboutMark />
-      </div>
       <ScrollReveal className="about-story">
         <div className="about-story__grid">
           {copy.about.blocks.map((block) => (
