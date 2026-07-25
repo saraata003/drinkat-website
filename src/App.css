@@ -857,11 +857,33 @@ h1 span {
 .about-section {
   position: relative;
   overflow: hidden;
-  background: color-mix(in srgb, var(--surface) 82%, white);
+  background: transparent;
   border-block: 1px solid rgba(7, 60, 61, 0.06);
 }
 
+.about-story__mark {
+  position: absolute;
+  z-index: 0;
+  top: 12%;
+  inset-inline-end: clamp(0.75rem, 5vw, 4rem);
+  width: min(36vw, 17rem);
+  max-height: 78%;
+  color: color-mix(in srgb, var(--primary) 42%, var(--ink));
+  opacity: 0.14;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-story__mark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
 .about-story {
+  position: relative;
+  z-index: 1;
   max-width: 980px;
   margin: 0 auto;
 }
@@ -2061,6 +2083,12 @@ h1 span {
 
   .hero-actions {
     margin-top: 0.15rem;
+  }
+
+  .about-story__mark {
+    width: min(46vw, 11rem);
+    opacity: 0.1;
+    top: 8%;
   }
 
   .menu-browse-grid,
