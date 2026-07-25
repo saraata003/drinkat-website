@@ -1605,9 +1605,9 @@ h1 span {
 }
 
 .community-section {
-  background: var(--ink);
-  color: white;
-  border-block: none;
+  background: transparent;
+  color: var(--ink);
+  border-block: 1px solid rgba(7, 60, 61, 0.06);
   scroll-margin-top: 5.5rem;
 }
 
@@ -1625,19 +1625,19 @@ h1 span {
 }
 
 .community-panel__copy .eyebrow {
-  color: var(--primary-light);
+  color: var(--primary);
 }
 
 .community-panel__copy h2 {
   margin-top: 0.55rem;
-  color: white;
+  color: var(--ink);
   font-size: clamp(1.9rem, 4.2vw, 3.5rem);
   line-height: 1.05;
 }
 
 .community-panel__copy p:not(.eyebrow) {
   margin-top: 1rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--muted);
   font-family: var(--font-rounded);
   font-size: 1.05rem;
   font-weight: 700;
@@ -1656,7 +1656,7 @@ h1 span {
 
 .community-panel__follow {
   margin: 0 0 0.85rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
   font-family: var(--font-rounded);
   font-size: 0.88rem;
   font-weight: 800;
@@ -1677,25 +1677,27 @@ h1 span {
   justify-content: center;
   gap: 0.55rem;
   padding: 1.1rem 0.75rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: white;
+  background: white;
+  border: 1px solid rgba(7, 60, 61, 0.12);
+  color: var(--ink);
   text-align: center;
+  box-shadow: 0 0.75rem 1.75rem rgba(7, 60, 61, 0.06);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
-    transform 180ms ease;
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .community-panel .social-links a:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(125, 242, 236, 0.45);
+  border-color: rgba(10, 184, 184, 0.28);
   transform: translateY(-2px);
-  color: white;
+  box-shadow: 0 1rem 2rem rgba(7, 60, 61, 0.1);
+  color: var(--ink);
 }
 
 .community-panel .social-links span {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--primary-dark);
   font-size: 0.82rem;
 }
 
