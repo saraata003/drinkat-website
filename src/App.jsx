@@ -473,7 +473,6 @@ function LocationsFeature({ copy, language }) {
                 <BranchMedia videoSrc={branch.video} posterSrc={branch.poster} label={name} />
               </a>
               <div className="branch-card__body">
-                <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
                 <h3>{name}</h3>
               </div>
             </article>
