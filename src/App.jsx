@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import DrinkatSiteBackground from './components/DrinkatSiteBackground'
 import ContactFab from './components/ContactFab'
 import ScrollReveal from './components/ScrollReveal'
-import { branchDirectory, branches, brand, contact, navLinks, socials } from './data/site'
+import { branches, brand, contact, navLinks, socials } from './data/site'
 import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
 import './App.css'
@@ -413,9 +413,6 @@ function BranchMedia({ videoSrc, posterSrc, label }) {
 }
 
 function LocationsFeature({ copy, language }) {
-  const universitiesLabel = copy.locationsFeature.universities
-  const otherLabel = copy.locationsFeature.other
-
   function branchName(branch) {
     return language === 'ar' ? branch.nameAr : branch.name
   }
@@ -426,35 +423,6 @@ function LocationsFeature({ copy, language }) {
         <div className="section-heading branches-directory__heading">
           <h2>{copy.locationsFeature.title}</h2>
         </div>
-
-        <div className="branches-directory__groups">
-          <div className="branches-directory__group">
-            <h3>{universitiesLabel}</h3>
-            <ul>
-              {branchDirectory.universities.map((branch) => (
-                <li key={branch.name}>
-                  <a href={branch.mapsUrl} target="_blank" rel="noreferrer">
-                    {branchName(branch)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="branches-directory__group">
-            <h3>{otherLabel}</h3>
-            <ul>
-              {branchDirectory.other.map((branch) => (
-                <li key={branch.name}>
-                  <a href={branch.mapsUrl} target="_blank" rel="noreferrer">
-                    {branchName(branch)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
         <p className="branches-directory__soon">{copy.locationsFeature.comingSoon}</p>
       </ScrollReveal>
 

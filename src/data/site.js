@@ -42,8 +42,8 @@ export const socials = [
 
 export const branches = [
   {
-    name: 'Marj Al Hamam — Food Truck',
-    nameAr: 'مرج الحمام — فود ترك',
+    name: 'Marj Al Hamam Food Truck',
+    nameAr: 'مرج الحمام فود ترك',
     city: 'Amman',
     cityAr: 'عمّان',
     description: 'Our food truck on Airport Road in Marj Al Hamam — coffee, fresh drinks, and smash burgers.',
@@ -53,8 +53,8 @@ export const branches = [
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Marj+Al-Hamam+Airport+Road+Amman+Jordan',
   },
   {
-    name: 'HU — Hashemite University',
-    nameAr: 'HU — الجامعة الهاشمية',
+    name: 'HU Hashemite University',
+    nameAr: 'الجامعة الهاشمية HU',
     city: 'Zarqa',
     cityAr: 'الزرقاء',
     description: 'A student-focused Drinkat spot at Hashemite University.',
@@ -64,8 +64,8 @@ export const branches = [
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Hashemite+University+Zarqa+Jordan',
   },
   {
-    name: 'MEU — Middle East University',
-    nameAr: 'MEU — جامعة الشرق الأوسط',
+    name: 'MEU Middle East University',
+    nameAr: 'جامعة الشرق الأوسط MEU',
     city: 'Amman',
     cityAr: 'عمّان',
     description: 'A campus branch at Middle East University for coffee, juices, and quick bites.',
@@ -75,25 +75,3 @@ export const branches = [
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Middle+East+University+Amman+Jordan',
   },
 ]
-
-export const branchDirectory = {
-  universities: [
-    {
-      name: 'MEU — Middle East University',
-      nameAr: 'MEU — جامعة الشرق الأوسط',
-      mapsUrl: branches[2].mapsUrl,
-    },
-    {
-      name: 'HU — Hashemite University',
-      nameAr: 'HU — الجامعة الهاشمية',
-      mapsUrl: branches[1].mapsUrl,
-    },
-  ],
-  other: [
-    {
-      name: 'Marj Al Hamam — Food Truck',
-      nameAr: 'مرج الحمام — فود ترك',
-      mapsUrl: branches[0].mapsUrl,
-    },
-  ],
-}
