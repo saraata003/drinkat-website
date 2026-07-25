@@ -42,19 +42,19 @@ export const socials = [
 
 export const branches = [
   {
-    name: 'Airport Road',
-    nameAr: 'طريق المطار',
+    name: 'Marj Al Hamam — Food Truck',
+    nameAr: 'مرج الحمام — فود ترك',
     city: 'Amman',
     cityAr: 'عمّان',
-    description: 'A high-energy branch serving coffee, fresh drinks, and burgers on Airport Road.',
-    descriptionAr: 'فرع حيوي على طريق المطار يقدم القهوة، المشروبات الطازجة، والبرغر.',
+    description: 'Our food truck on Airport Road in Marj Al Hamam — coffee, fresh drinks, and smash burgers.',
+    descriptionAr: 'فود ترك درينكات في مرج الحمام على طريق المطار — قهوة، مشروبات طازجة، وبرغر سماش.',
     video: '/airport-branch1.mp4',
     poster: '/airport-branch1-poster.jpg',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Marj+Al-Hamam+Airport+Road+Amman+Jordan',
   },
   {
-    name: 'Hashemite University',
-    nameAr: 'الجامعة الهاشمية',
+    name: 'HU — Hashemite University',
+    nameAr: 'HU — الجامعة الهاشمية',
     city: 'Zarqa',
     cityAr: 'الزرقاء',
     description: 'A student-focused Drinkat spot at Hashemite University.',
@@ -64,8 +64,8 @@ export const branches = [
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Hashemite+University+Zarqa+Jordan',
   },
   {
-    name: 'Middle East University',
-    nameAr: 'جامعة الشرق الأوسط',
+    name: 'MEU — Middle East University',
+    nameAr: 'MEU — جامعة الشرق الأوسط',
     city: 'Amman',
     cityAr: 'عمّان',
     description: 'A campus branch at Middle East University for coffee, juices, and quick bites.',
