@@ -856,11 +856,71 @@ h1 span {
 .about-section {
   position: relative;
   overflow: hidden;
-  background: color-mix(in srgb, var(--surface) 82%, white);
+  background: transparent;
   border-block: 1px solid rgba(7, 60, 61, 0.06);
 }
 
+.about-story__mark {
+  position: absolute;
+  z-index: 0;
+  top: 10%;
+  inset-inline-end: clamp(0.75rem, 6vw, 5rem);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: color-mix(in srgb, var(--primary) 38%, var(--ink));
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+}
+
+[dir='ltr'] .about-story__mark {
+  flex-direction: row-reverse;
+}
+
+.about-story__mark-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 4.6rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+}
+
+.about-story__mark-word span {
+  display: block;
+  position: relative;
+}
+
+.about-story__mark-word sup {
+  position: absolute;
+  top: 0.15em;
+  inset-inline-start: 100%;
+  margin-inline-start: 0.12em;
+  font-family: var(--font-rounded);
+  font-size: 0.22em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.about-story__mark-tag {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: 0.35rem;
+  font-family: var(--font-rounded);
+  font-size: clamp(0.72rem, 1.5vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
 .about-story {
+  position: relative;
+  z-index: 1;
   max-width: 980px;
   margin: 0 auto;
 }
@@ -873,7 +933,7 @@ h1 span {
 .about-story__block {
   display: grid;
   gap: 0.85rem;
-  max-width: 42rem;
+  max-width: min(42rem, 100%);
 }
 
 .about-story__block h2 {
@@ -1998,6 +2058,21 @@ h1 span {
 
   .hero-actions {
     margin-top: 0.15rem;
+  }
+
+  .about-story__mark {
+    top: 6%;
+    inset-inline-end: 0.5rem;
+    opacity: 0.1;
+    gap: 0.45rem;
+  }
+
+  .about-story__mark-word {
+    font-size: clamp(2.1rem, 9vw, 3rem);
+  }
+
+  .about-story__mark-tag {
+    font-size: 0.62rem;
   }
 
   .menu-browse-grid,

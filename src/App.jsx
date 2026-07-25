@@ -257,9 +257,34 @@ function Hero({ copy, onNavigate }) {
   )
 }
 
+function AboutMark() {
+  return (
+    <div className="about-story__mark" aria-hidden="true">
+      <div className="about-story__mark-word" lang="en">
+        <span>D</span>
+        <span>R</span>
+        <span>I</span>
+        <span>N</span>
+        <span>K</span>
+        <span>A</span>
+        <span>
+          T<sup>TM</sup>
+        </span>
+      </div>
+      <div className="about-story__mark-tag" lang="en">
+        <span>Enjoy</span>
+        <span>the</span>
+        <span>fresh</span>
+        <span>energy</span>
+      </div>
+    </div>
+  )
+}
+
 function About({ copy }) {
   return (
     <section id="about" className="section about-section">
+      <AboutMark />
       <ScrollReveal className="about-story">
         <div className="about-story__grid">
           {copy.about.blocks.map((block) => (
