@@ -1,7 +1,7 @@
 const CHECKER_COLS = 8
 const CHECKER_ROWS = 10
 const CHECKER_TILE_SIZE = 50
-const CHECKER_TILE_OPACITY = 0.06
+const CHECKER_TILE_OPACITY = 0.085
 
 function warpPoint(x, y, width, height) {
   const centerX = width / 2
