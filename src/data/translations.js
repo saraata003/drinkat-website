@@ -62,10 +62,10 @@ export const uiCopy = {
       ],
     },
     locationsFeature: {
-      eyebrow: 'Find us everywhere',
-      title:
-        'From university campuses to Airport Road, Drinkat keeps the day moving across Amman and Zarqa.',
-      action: 'Find a Location',
+      title: 'Our branches',
+      universities: 'On campus',
+      other: 'Other locations',
+      comingSoon: 'Coming soon… new branches closer to you',
     },
     menu: {
       eyebrow: 'Menu Drinkat',
@@ -180,10 +180,10 @@ export const uiCopy = {
       ],
     },
     locationsFeature: {
-      eyebrow: 'تجدنا في أكثر من مكان',
-      title:
-        'من الجامعات إلى طريق المطار، درينكات يرافق يومك في عمّان والزرقاء.',
-      action: 'اعثر على فرع',
+      title: 'فروعنا',
+      universities: 'داخل الجامعات',
+      other: 'فروع أخرى',
+      comingSoon: 'وقريبًا… فروع جديدة أقرب إلكم',
     },
     menu: {
       eyebrow: 'منيو درينكات',

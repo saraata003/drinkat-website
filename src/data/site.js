@@ -122,3 +122,25 @@ export const branches = [
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Middle+East+University+Amman+Jordan',
   },
 ]
+
+export const branchDirectory = {
+  universities: [
+    {
+      name: 'MEU — Middle East University',
+      nameAr: 'MEU — جامعة الشرق الأوسط',
+      mapsUrl: branches[2].mapsUrl,
+    },
+    {
+      name: 'HU — Hashemite University',
+      nameAr: 'HU — الجامعة الهاشمية',
+      mapsUrl: branches[1].mapsUrl,
+    },
+  ],
+  other: [
+    {
+      name: 'Marj Al Hamam — Food Truck',
+      nameAr: 'مرج الحمام — فود ترك',
+      mapsUrl: branches[0].mapsUrl,
+    },
+  ],
+}

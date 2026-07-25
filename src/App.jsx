@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import DrinkatSiteBackground from './components/DrinkatSiteBackground'
 import ContactFab from './components/ContactFab'
 import ScrollReveal from './components/ScrollReveal'
-import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
+import { aboutSections, branchDirectory, brand, contact, navLinks, socials } from './data/site'
 import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
 import './App.css'
@@ -305,16 +305,51 @@ function Faq({ copy }) {
   )
 }
 
-function LocationsFeature({ copy }) {
+function LocationsFeature({ copy, language }) {
+  const universitiesLabel = copy.locationsFeature.universities
+  const otherLabel = copy.locationsFeature.other
+
+  function branchName(branch) {
+    return language === 'ar' ? branch.nameAr : branch.name
+  }
+
   return (
-    <section className="locations-feature">
-      <div>
-        <p className="eyebrow">{copy.locationsFeature.eyebrow}</p>
-        <h2>{copy.locationsFeature.title}</h2>
-        <a className="primary-action dark-action" href="#visit">
-          {copy.locationsFeature.action}
-        </a>
-      </div>
+    <section id="visit" className="section branches-directory-section">
+      <ScrollReveal className="branches-directory">
+        <div className="section-heading left-heading branches-directory__heading">
+          <h2>{copy.locationsFeature.title}</h2>
+        </div>
+
+        <div className="branches-directory__groups">
+          <div className="branches-directory__group">
+            <h3>{universitiesLabel}</h3>
+            <ul>
+              {branchDirectory.universities.map((branch) => (
+                <li key={branch.name}>
+                  <a href={branch.mapsUrl} target="_blank" rel="noreferrer">
+                    {branchName(branch)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="branches-directory__group">
+            <h3>{otherLabel}</h3>
+            <ul>
+              {branchDirectory.other.map((branch) => (
+                <li key={branch.name}>
+                  <a href={branch.mapsUrl} target="_blank" rel="noreferrer">
+                    {branchName(branch)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p className="branches-directory__soon">{copy.locationsFeature.comingSoon}</p>
+      </ScrollReveal>
     </section>
   )
 }
@@ -418,132 +453,6 @@ function Menu({ copy, language, path, onNavigate }) {
   }
 
   return <MenuBrowse copy={copy} language={language} onNavigate={onNavigate} />
-}
-
-function LocationPinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M12 21s6.5-5.1 6.5-10a6.5 6.5 0 1 0-13 0C5.5 15.9 12 21 12 21z"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.8"
-      />
-      <circle cx="12" cy="11" r="2.2" fill="currentColor" />
-    </svg>
-  )
-}
-
-function BranchMedia({ videoSrc, posterSrc, label }) {
-  const videoRef = useRef(null)
-  const [isPlaying, setIsPlaying] = useState(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return undefined
-
-    let cancelled = false
-
-    function handlePlaying() {
-      if (!cancelled) setIsPlaying(true)
-    }
-
-    function handlePause() {
-      if (!cancelled && video.paused) setIsPlaying(false)
-    }
-
-    video.muted = true
-    video.defaultMuted = true
-    video.setAttribute('muted', '')
-    video.setAttribute('playsinline', '')
-    video.setAttribute('webkit-playsinline', '')
-
-    video.addEventListener('playing', handlePlaying)
-    video.addEventListener('pause', handlePause)
-
-    const tryPlay = () => {
-      const playAttempt = video.play()
-      if (playAttempt && typeof playAttempt.then === 'function') {
-        playAttempt.catch(() => {
-          if (!cancelled) setIsPlaying(false)
-        })
-      }
-    }
-
-    tryPlay()
-
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible') tryPlay()
-    }
-    document.addEventListener('visibilitychange', onVisibility)
-
-    return () => {
-      cancelled = true
-      video.removeEventListener('playing', handlePlaying)
-      video.removeEventListener('pause', handlePause)
-      document.removeEventListener('visibilitychange', onVisibility)
-    }
-  }, [videoSrc])
-
-  return (
-    <div className={`branch-card__media${isPlaying ? ' is-playing' : ''}`}>
-      <img className="branch-card__photo" src={posterSrc} alt="" loading="lazy" decoding="async" />
-      <video
-        ref={videoRef}
-        className="branch-card__video"
-        muted
-        loop
-        playsInline
-        autoPlay
-        preload="metadata"
-        poster={posterSrc}
-        aria-label={label}
-        disablePictureInPicture
-        controlsList="nodownload nofullscreen noremoteplayback"
-      >
-        <source src={videoSrc} type="video/mp4" />
-      </video>
-    </div>
-  )
-}
-
-function Visit({ copy, language }) {
-  return (
-    <section id="visit" className="section visit-section">
-      <div className="section-heading left-heading">
-        <p className="eyebrow">{copy.visit.eyebrow}</p>
-        <h2>{copy.visit.title}</h2>
-      </div>
-      <div className="branches-grid">
-        {branches.map((branch) => {
-          const branchName = language === 'ar' ? branch.nameAr : branch.name
-
-          return (
-            <a
-              className="branch-card"
-              key={branch.name}
-              href={branch.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${copy.visit.viewLocation}: ${branchName}`}
-            >
-              <span className="branch-card__loc-icon" aria-hidden="true">
-                <LocationPinIcon />
-              </span>
-              <BranchMedia videoSrc={branch.video} posterSrc={branch.poster} label={branchName} />
-              <div>
-                <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
-                <h3>{branchName}</h3>
-                <span>{language === 'ar' ? branch.descriptionAr : branch.description}</span>
-              </div>
-            </a>
-          )
-        })}
-      </div>
-    </section>
-  )
 }
 
 function SocialIcon({ platform }) {
@@ -809,8 +718,7 @@ function App() {
           <>
             <Hero copy={copy} onNavigate={navigate} />
             <Faq copy={copy} />
-            <LocationsFeature copy={copy} />
-            <Visit copy={copy} language={language} />
+            <LocationsFeature copy={copy} language={language} />
             <Socials copy={copy} language={language} />
           </>
         )}
