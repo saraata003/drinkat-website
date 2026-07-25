@@ -5,7 +5,7 @@ export const uiCopy = {
     switchLanguage: 'Switch to Arabic',
     nav: {
       '/#home': 'Home',
-      '/#about': 'About',
+      '/#faq': 'FAQ',
       '/menu': 'Menu',
       '/#visit': 'Visit',
       '/#socials': 'Socials',
@@ -30,6 +30,36 @@ export const uiCopy = {
       eyebrow: 'We answered a simple question',
       title: '"Can we create a place that feels energetic, fresh, and easy to love?"',
       link: 'Our Story',
+    },
+    faq: {
+      title: 'Questions on your mind',
+      items: [
+        {
+          question: 'What does Drinkat offer?',
+          answer:
+            'Coffee, fresh juices and drinks, smash burgers, and a variety of options for every time of day.',
+        },
+        {
+          question: 'Where are you located?',
+          answer:
+            "You'll find us on Airport Road, at Hashemite University, and at Middle East University.",
+        },
+        {
+          question: 'Do you have job opportunities for students?',
+          answer:
+            'Yes — Drinkat was built by students, for students, and we always welcome new young talent.',
+        },
+        {
+          question: 'Do you take part in events and offer catering services?',
+          answer:
+            'Yes — we welcome sponsorships, events, partnerships, and hospitality services.',
+        },
+        {
+          question: 'How can I get in touch?',
+          answer:
+            'You can reach us by phone, email, or through our social media accounts.',
+        },
+      ],
     },
     locationsFeature: {
       eyebrow: 'Find us everywhere',
@@ -95,7 +125,7 @@ export const uiCopy = {
     switchLanguage: 'التبديل إلى الإنجليزية',
     nav: {
       '/#home': 'الرئيسية',
-      '/#about': 'من نحن',
+      '/#faq': 'أسئلة شائعة',
       '/menu': 'المنيو',
       '/#visit': 'فروعنا',
       '/#socials': 'تواصل معنا',
@@ -120,6 +150,34 @@ export const uiCopy = {
       eyebrow: 'أجبنا على سؤال بسيط',
       title: '"هل يمكننا خلق مكان حيوي، طازج، وسهل أن تحبه؟"',
       link: 'قصتنا',
+    },
+    faq: {
+      title: 'أسئلة بتخطر ببالك',
+      items: [
+        {
+          question: 'شو بتقدم درينكات؟',
+          answer:
+            'قهوة، عصائر ومشروبات طازجة، برغر سماش، وخيارات متنوعة تناسب كل الأوقات.',
+        },
+        {
+          question: 'وين موجودين؟',
+          answer: 'بتلاقينا في طريق المطار، الجامعة الهاشمية، وجامعة الشرق الأوسط.',
+        },
+        {
+          question: 'هل عندكم فرص عمل للطلاب؟',
+          answer:
+            'نعم، درينكات بُنيت من الطلاب وللطلاب، ودائمًا بنرحب بالطاقات الشبابية الجديدة.',
+        },
+        {
+          question: 'هل بتشاركوا بالفعاليات وبتقدموا خدمات ضيافة؟',
+          answer: 'نعم، بنرحب بفرص الرعاية، الفعاليات، الشراكات وخدمات الضيافة.',
+        },
+        {
+          question: 'كيف بقدر أتواصل معكم؟',
+          answer:
+            'تقدر تتواصل معنا عبر الهاتف، الإيميل، أو حساباتنا على مواقع التواصل الاجتماعي.',
+        },
+      ],
     },
     locationsFeature: {
       eyebrow: 'تجدنا في أكثر من مكان',

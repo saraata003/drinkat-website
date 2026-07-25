@@ -257,28 +257,48 @@ function Hero({ copy, onNavigate }) {
   )
 }
 
-function About({ copy, language }) {
-  const story = aboutSections[0]
-  const storySubtitle = language === 'ar' ? story.subtitleAr : story.subtitle
-  const storyBody = language === 'ar' ? story.bodyAr : story.body
+function Faq({ copy }) {
+  const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section id="about" className="section about-section">
-      <div className="about-section__palms" aria-hidden="true">
-        <img className="about-palm about-palm--left" src="/palm-tree.png" alt="" loading="lazy" />
-        <img className="about-palm about-palm--right" src="/palm-tree.png" alt="" loading="lazy" />
-      </div>
-      <ScrollReveal className="split-section about-section__content">
-        <div className="split-kicker">
-          <p className="eyebrow">{copy.about.eyebrow}</p>
-          <h2>{copy.about.title}</h2>
+    <section id="faq" className="section faq-section">
+      <ScrollReveal className="faq-layout">
+        <div className="section-heading left-heading faq-heading">
+          <h2>{copy.faq.title}</h2>
         </div>
-        <div className="split-body">
-          <h3>{storySubtitle}</h3>
-          <p>{storyBody}</p>
-          <a className="text-link" href="#impact">
-            {copy.about.link}
-          </a>
+        <div className="faq-list">
+          {copy.faq.items.map((item, index) => {
+            const isOpen = openIndex === index
+            const panelId = `faq-panel-${index}`
+            const buttonId = `faq-trigger-${index}`
+
+            return (
+              <div key={item.question} className={`faq-item${isOpen ? ' is-open' : ''}`}>
+                <h3>
+                  <button
+                    id={buttonId}
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                  >
+                    <span>{item.question}</span>
+                    <span className="faq-trigger__icon" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="faq-panel"
+                  hidden={!isOpen}
+                >
+                  <p>{item.answer}</p>
+                </div>
+              </div>
+            )
+          })}
         </div>
       </ScrollReveal>
     </section>
@@ -788,7 +808,7 @@ function App() {
         ) : (
           <>
             <Hero copy={copy} onNavigate={navigate} />
-            <About copy={copy} language={language} />
+            <Faq copy={copy} />
             <LocationsFeature copy={copy} />
             <Visit copy={copy} language={language} />
             <Socials copy={copy} language={language} />
