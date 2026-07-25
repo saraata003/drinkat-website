@@ -869,8 +869,8 @@ h1 span {
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
-  color: rgba(255, 255, 255, 0.92);
-  opacity: 0.38;
+  color: #ffffff;
+  opacity: 0.55;
   pointer-events: none;
   user-select: none;
 }
