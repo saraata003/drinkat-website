@@ -957,14 +957,16 @@ h1 span {
   font-weight: 900 !important;
 }
 
-.about-section__palms {
+.about-section__palms,
+.section-palms {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
 }
 
-.about-palm {
+.about-palm,
+.section-palm {
   position: absolute;
   bottom: -1.5rem;
   width: auto;
@@ -974,12 +976,14 @@ h1 span {
   filter: drop-shadow(0 0.75rem 1.5rem rgba(10, 184, 184, 0.12));
 }
 
-.about-palm--left {
+.about-palm--left,
+.section-palm--left {
   left: clamp(-2.5rem, -4vw, -1rem);
   animation: about-palm-wind-left 5.8s ease-in-out infinite;
 }
 
-.about-palm--right {
+.about-palm--right,
+.section-palm--right {
   right: clamp(-2.5rem, -4vw, -1rem);
   transform: scaleX(-1);
   animation: about-palm-wind-right 6.4s ease-in-out infinite;
@@ -1013,11 +1017,15 @@ h1 span {
 }
 
 .faq-section {
+  position: relative;
+  overflow: hidden;
   background: transparent;
   border-block: 1px solid rgba(7, 60, 61, 0.06);
 }
 
 .faq-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: clamp(1.5rem, 3vw, 2.25rem);
   max-width: 760px;

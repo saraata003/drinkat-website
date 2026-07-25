@@ -74,7 +74,9 @@ video {
   }
 
   .about-palm--left,
-  .about-palm--right {
+  .about-palm--right,
+  .section-palm--left,
+  .section-palm--right {
     animation: none !important;
   }
 

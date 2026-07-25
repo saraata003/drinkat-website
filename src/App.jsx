@@ -305,6 +305,10 @@ function Faq({ copy }) {
 
   return (
     <section id="faq" className="section faq-section">
+      <div className="section-palms" aria-hidden="true">
+        <img className="section-palm section-palm--left" src="/palm-tree.png" alt="" loading="lazy" />
+        <img className="section-palm section-palm--right" src="/palm-tree.png" alt="" loading="lazy" />
+      </div>
       <ScrollReveal className="faq-layout">
         <div className="section-heading left-heading faq-heading">
           <h2>{copy.faq.title}</h2>
