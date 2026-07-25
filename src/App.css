@@ -2062,18 +2062,7 @@ h1 span {
   }
 
   .about-story__mark {
-    top: 6%;
-    inset-inline-end: 0.5rem;
-    opacity: 0.45;
-    gap: 0.45rem;
-  }
-
-  .about-story__mark-word {
-    font-size: clamp(2.1rem, 9vw, 3rem);
-  }
-
-  .about-story__mark-tag {
-    font-size: 0.62rem;
+    display: none;
   }
 
   .menu-browse-grid,
