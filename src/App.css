@@ -1829,11 +1829,11 @@ h1 span {
   justify-content: center;
   gap: 0.55rem;
   padding: 1.1rem 0.75rem;
-  background: #4eb7b7;
-  border: 1px solid rgba(7, 60, 61, 0.08);
+  background: var(--branch-closed);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: white;
   text-align: center;
-  box-shadow: 0 0.75rem 1.75rem rgba(7, 60, 61, 0.1);
+  box-shadow: 0 0.75rem 1.75rem rgba(7, 60, 61, 0.12);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -1842,10 +1842,10 @@ h1 span {
 }
 
 .community-panel .social-links a:hover {
-  background: #3ea8a8;
-  border-color: rgba(7, 60, 61, 0.14);
+  background: #1a2626;
+  border-color: rgba(125, 242, 236, 0.28);
   transform: translateY(-2px);
-  box-shadow: 0 1rem 2rem rgba(7, 60, 61, 0.14);
+  box-shadow: 0 1rem 2rem rgba(7, 60, 61, 0.16);
   color: white;
 }
 
@@ -1855,7 +1855,7 @@ h1 span {
 }
 
 .community-panel .social-icon--tiktok {
-  color: #111111;
+  color: #ffffff;
 }
 
 .impact-layout {
