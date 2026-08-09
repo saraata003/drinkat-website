@@ -306,24 +306,43 @@ function About({ copy }) {
                 </div>
                 {index < copy.about.timeline.length - 1 ? (
                   <span
-                    className={`about-timeline__arrow about-timeline__arrow--${index % 2 === 0 ? 'a' : 'b'}`}
+                    className={`about-timeline__arrow about-timeline__arrow--${index === 0 ? 'a' : 'b'}`}
                     aria-hidden="true"
                   >
-                    <svg viewBox="0 0 72 128" focusable="false">
-                      <path
-                        className="about-timeline__arrow-path"
-                        d="M34 8
-                          C16 26, 10 44, 24 54
-                          C40 66, 58 58, 56 40
-                          C54 22, 34 20, 28 36
-                          C22 52, 30 70, 36 84
-                          C40 94, 38 100, 36 106"
-                      />
-                      <path
-                        className="about-timeline__arrow-head"
-                        d="M22 94 L36 116 L50 94"
-                      />
-                    </svg>
+                    {index === 0 ? (
+                      <svg viewBox="0 0 72 128" focusable="false">
+                        <path
+                          className="about-timeline__arrow-path"
+                          d="M36 6
+                            C22 22, 18 38, 28 48
+                            C42 62, 60 56, 58 38
+                            C56 22, 38 24, 34 38
+                            C30 54, 34 72, 36 88
+                            C37 98, 36 104, 36 108"
+                        />
+                        <path
+                          className="about-timeline__arrow-head"
+                          d="M22 96 L36 118 L50 96"
+                        />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 72 128" focusable="false">
+                        <path
+                          className="about-timeline__arrow-path"
+                          d="M36 6
+                            C50 20, 56 34, 46 48
+                            C34 64, 12 60, 14 40
+                            C16 24, 32 20, 42 32
+                            C52 44, 48 62, 40 76
+                            C34 88, 30 96, 28 104
+                            C30 108, 32 110, 34 112"
+                        />
+                        <path
+                          className="about-timeline__arrow-head"
+                          d="M18 98 L34 120 L44 94"
+                        />
+                      </svg>
+                    )}
                   </span>
                 ) : null}
               </li>
