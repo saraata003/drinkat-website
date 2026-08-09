@@ -1354,7 +1354,6 @@ h1 span {
 }
 
 .menu-category,
-.branch-card,
 .impact-cards article,
 .newsletter-card {
   background: white;
@@ -1495,17 +1494,15 @@ h1 span {
   flex-direction: column;
   overflow: hidden;
   background: white;
-  border: 1px solid rgba(7, 60, 61, 0.12);
+  border: none;
   box-shadow: 0 1rem 2.5rem rgba(7, 60, 61, 0.07);
   transition:
     transform 220ms ease,
-    box-shadow 220ms ease,
-    border-color 220ms ease;
+    box-shadow 220ms ease;
 }
 
 .branch-card:hover {
   transform: translateY(-0.4rem);
-  border-color: rgba(10, 184, 184, 0.28);
   box-shadow: 0 1.35rem 3rem rgba(7, 60, 61, 0.14);
 }
 
