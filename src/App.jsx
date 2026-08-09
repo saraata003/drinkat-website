@@ -306,8 +306,9 @@ function About({ copy }) {
                 </div>
                 {index < copy.about.timeline.length - 1 ? (
                   <span className="about-timeline__arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M12 4v12.5M7.5 12.5 12 17l4.5-4.5" />
+                    <svg viewBox="0 0 24 64" focusable="false">
+                      <path d="M12 2v48" />
+                      <path d="M5 42l7 14 7-14" />
                     </svg>
                   </span>
                 ) : null}

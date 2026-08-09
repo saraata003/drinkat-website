@@ -949,29 +949,31 @@ h1 span {
   display: grid;
   place-items: center;
   width: 5.5rem;
-  height: 1.65rem;
+  height: 3.25rem;
+  margin-block: 0.15rem 0.35rem;
   color: var(--primary-light);
   opacity: 0;
-  transform: translateY(-0.35rem);
+  transform: translateY(-0.45rem) scaleY(0.85);
+  transform-origin: top center;
   transition:
     opacity 420ms ease,
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about-timeline__arrow svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.35rem;
+  height: 3.25rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.25;
+  stroke-width: 2.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .about-layout.is-visible .about-timeline__arrow {
-  opacity: 0.85;
-  transform: translateY(0);
-  animation: about-arrow-pulse 1.8s ease-in-out infinite;
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+  animation: about-arrow-pulse 2s ease-in-out infinite;
 }
 
 .about-layout.is-visible .about-timeline__item:nth-child(1) .about-timeline__arrow {
@@ -988,11 +990,11 @@ h1 span {
   0%,
   100% {
     transform: translateY(0);
-    opacity: 0.55;
+    opacity: 0.72;
   }
 
   50% {
-    transform: translateY(0.2rem);
+    transform: translateY(0.28rem);
     opacity: 1;
   }
 }
