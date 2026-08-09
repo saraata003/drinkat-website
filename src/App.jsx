@@ -309,22 +309,20 @@ function About({ copy }) {
                     className={`about-timeline__arrow about-timeline__arrow--${index % 2 === 0 ? 'a' : 'b'}`}
                     aria-hidden="true"
                   >
-                    <svg viewBox="0 0 48 110" focusable="false">
-                      {index % 2 === 0 ? (
-                        <>
-                          <path d="M24 4 C10 22, 38 34, 18 52 C4 66, 34 78, 24 92" />
-                          <path d="M14 82 C20 90, 24 96, 24 102" />
-                          <path d="M24 102 L14 90" />
-                          <path d="M24 102 L34 92" />
-                        </>
-                      ) : (
-                        <>
-                          <path d="M24 4 C38 22, 10 34, 30 52 C44 66, 14 78, 24 92" />
-                          <path d="M34 82 C28 90, 24 96, 24 102" />
-                          <path d="M24 102 L14 92" />
-                          <path d="M24 102 L34 90" />
-                        </>
-                      )}
+                    <svg viewBox="0 0 72 128" focusable="false">
+                      <path
+                        className="about-timeline__arrow-path"
+                        d="M34 8
+                          C16 26, 10 44, 24 54
+                          C40 66, 58 58, 56 40
+                          C54 22, 34 20, 28 36
+                          C22 52, 30 70, 36 84
+                          C40 94, 38 100, 36 106"
+                      />
+                      <path
+                        className="about-timeline__arrow-head"
+                        d="M22 94 L36 116 L50 94"
+                      />
                     </svg>
                   </span>
                 ) : null}
