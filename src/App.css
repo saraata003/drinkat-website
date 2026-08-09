@@ -856,45 +856,247 @@ h1 span {
 .about-section {
   position: relative;
   overflow: hidden;
-  background: var(--ink);
+  background:
+    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(10, 184, 184, 0.22), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 90% 100%, rgba(10, 184, 184, 0.12), transparent 50%),
+    var(--ink);
   border-block: none;
   color: white;
 }
 
-.about-story__mark {
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: stretch;
+  max-width: 1180px;
+}
+
+.about-story {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.35rem;
+  align-content: start;
+}
+
+.about-story .eyebrow {
+  color: var(--primary-light);
+  margin: 0;
+}
+
+.about-story__title {
+  margin: 0;
+  color: white;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.about-story__quote {
+  margin: 0;
+  max-width: 28rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-rounded);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.about-timeline {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-inline-start: 2px solid rgba(125, 242, 236, 0.35);
+}
+
+.about-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr);
+  gap: 0.85rem 1.1rem;
+  align-items: start;
+  padding: 0 0 1.35rem 1.25rem;
+}
+
+.about-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.about-timeline__item::before {
+  content: '';
   position: absolute;
-  z-index: 0;
-  top: 10%;
-  inset-inline-end: clamp(0.75rem, 6vw, 5rem);
+  inset-inline-start: -5px;
+  top: 0.55rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  box-shadow: 0 0 0 4px rgba(10, 184, 184, 0.18);
+}
+
+.about-timeline__signal {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--primary-light);
+}
+
+.about-timeline__copy {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.2rem;
+}
+
+.about-timeline__copy h3 {
+  margin: 0;
+  color: white;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.15;
+}
+
+.about-timeline__copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-rounded);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+[dir='rtl'] .about-timeline__item {
+  padding: 0 1.25rem 1.35rem 0;
+}
+
+[dir='rtl'] .about-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.about-card {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid rgba(125, 242, 236, 0.28);
+}
+
+.about-card__signal {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--primary-light);
+}
+
+.about-card__quote {
+  margin: 0;
+  color: white;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 900;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.about-card h3 {
+  margin: 0.15rem 0 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-rounded);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-card p:not(.about-card__quote) {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-rounded);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.about-media {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background: #061818;
+  align-self: stretch;
+}
+
+.about-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 32rem;
+  object-fit: cover;
+  filter: saturate(0.95) contrast(1.05);
+}
+
+.about-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(13, 38, 39, 0.12) 0%, rgba(13, 38, 39, 0.55) 100%),
+    linear-gradient(90deg, rgba(13, 38, 39, 0.4) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+[dir='rtl'] .about-media::after {
+  background:
+    linear-gradient(180deg, rgba(13, 38, 39, 0.12) 0%, rgba(13, 38, 39, 0.55) 100%),
+    linear-gradient(270deg, rgba(13, 38, 39, 0.4) 0%, transparent 50%);
+}
+
+.about-media__mark {
+  position: absolute;
+  z-index: 1;
+  top: 8%;
+  inset-inline-end: 0.75rem;
   display: flex;
   align-items: flex-start;
-  gap: 0.7rem;
+  gap: 0.55rem;
   color: #ffffff;
-  opacity: 0.55;
+  opacity: 0.72;
   pointer-events: none;
   user-select: none;
 }
 
-[dir='ltr'] .about-story__mark {
+[dir='ltr'] .about-media__mark {
   flex-direction: row-reverse;
 }
 
-.about-story__mark-word {
+.about-media__mark-word {
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 7vw, 4.6rem);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
   line-height: 0.88;
   letter-spacing: 0.02em;
 }
 
-.about-story__mark-word span {
+.about-media__mark-word span {
   display: block;
   position: relative;
 }
 
-.about-story__mark-word sup {
+.about-media__mark-word sup {
   position: absolute;
   top: 0.15em;
   inset-inline-start: 100%;
@@ -906,59 +1108,19 @@ h1 span {
   line-height: 1;
 }
 
-.about-story__mark-tag {
+.about-media__mark-tag {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
   padding-top: 0.35rem;
   font-family: var(--font-rounded);
-  font-size: clamp(0.72rem, 1.5vw, 0.95rem);
+  font-size: clamp(0.68rem, 1.3vw, 0.85rem);
   font-weight: 800;
   letter-spacing: 0.16em;
   line-height: 1.35;
   text-transform: uppercase;
 }
 
-.about-story {
-  position: relative;
-  z-index: 1;
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.about-story__grid {
-  display: grid;
-  gap: clamp(1.75rem, 3.5vw, 2.5rem);
-}
-
-.about-story__block {
-  display: grid;
-  gap: 0.85rem;
-  max-width: min(42rem, 100%);
-}
-
-.about-story__block h2 {
-  margin: 0;
-  color: white;
-  font-size: clamp(1.45rem, 3vw, 2.15rem);
-  line-height: 1.15;
-}
-
-.about-story__block p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-family: var(--font-rounded);
-  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
-  font-weight: 700;
-  line-height: 1.75;
-}
-
-.about-story__highlight {
-  color: white !important;
-  font-weight: 900 !important;
-}
-
-.about-section__palms,
 .section-palms {
   position: absolute;
   inset: 0;
@@ -966,7 +1128,6 @@ h1 span {
   pointer-events: none;
 }
 
-.about-palm,
 .section-palm {
   position: absolute;
   bottom: -1.5rem;
@@ -977,13 +1138,11 @@ h1 span {
   filter: drop-shadow(0 0.75rem 1.5rem rgba(10, 184, 184, 0.12));
 }
 
-.about-palm--left,
 .section-palm--left {
   left: clamp(-2.5rem, -4vw, -1rem);
   animation: about-palm-wind-left 5.8s ease-in-out infinite;
 }
 
-.about-palm--right,
 .section-palm--right {
   right: clamp(-2.5rem, -4vw, -1rem);
   transform: scaleX(-1);
@@ -1010,11 +1169,6 @@ h1 span {
   50% {
     transform: scaleX(-1) rotate(3deg);
   }
-}
-
-.about-section__content {
-  position: relative;
-  z-index: 1;
 }
 
 .faq-section {
@@ -1922,7 +2076,12 @@ h1 span {
 .app-shell[data-language='ar'] .impact-cards p,
 .app-shell[data-language='ar'] .faq-trigger,
 .app-shell[data-language='ar'] .faq-panel p,
-.app-shell[data-language='ar'] .about-story__block p,
+.app-shell[data-language='ar'] .about-story__quote,
+.app-shell[data-language='ar'] .about-timeline__copy h3,
+.app-shell[data-language='ar'] .about-timeline__copy p,
+.app-shell[data-language='ar'] .about-card__quote,
+.app-shell[data-language='ar'] .about-card h3,
+.app-shell[data-language='ar'] .about-card p,
 .app-shell[data-language='ar'] .community-panel__copy p,
 .app-shell[data-language='ar'] .community-panel__follow,
 .app-shell[data-language='ar'] .community-panel .social-links span,
@@ -2058,8 +2217,26 @@ h1 span {
     margin-top: 0.15rem;
   }
 
-  .about-story__mark {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-media {
+    order: -1;
+    min-height: 16rem;
+  }
+
+  .about-media img {
+    min-height: 16rem;
+    aspect-ratio: 16 / 10;
+  }
+
+  .about-media__mark {
     display: none;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
   }
 
   .menu-browse-grid,

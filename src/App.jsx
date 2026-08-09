@@ -259,8 +259,8 @@ function Hero({ copy, onNavigate }) {
 
 function AboutMark() {
   return (
-    <div className="about-story__mark" aria-hidden="true">
-      <div className="about-story__mark-word" lang="en">
+    <div className="about-media__mark" aria-hidden="true">
+      <div className="about-media__mark-word" lang="en">
         <span>D</span>
         <span>R</span>
         <span>I</span>
@@ -271,7 +271,7 @@ function AboutMark() {
           T<sup>TM</sup>
         </span>
       </div>
-      <div className="about-story__mark-tag" lang="en">
+      <div className="about-media__mark-tag" lang="en">
         <span>Enjoy</span>
         <span>the</span>
         <span>fresh</span>
@@ -284,16 +284,39 @@ function AboutMark() {
 function About({ copy }) {
   return (
     <section id="about" className="section about-section">
-      <AboutMark />
-      <ScrollReveal className="about-story">
-        <div className="about-story__grid">
-          {copy.about.blocks.map((block) => (
-            <article key={block.title} className="about-story__block">
-              <h2>{block.title}</h2>
-              <p>{block.body}</p>
-              <p className="about-story__highlight">{block.highlight}</p>
-            </article>
-          ))}
+      <ScrollReveal className="about-layout">
+        <div className="about-story">
+          <p className="eyebrow">{copy.about.eyebrow}</p>
+          <h2 className="about-story__title">{copy.about.timelineTitle}</h2>
+          <p className="about-story__quote">{copy.about.timelineQuote}</p>
+
+          <ol className="about-timeline">
+            {copy.about.timeline.map((item) => (
+              <li key={item.signal} className="about-timeline__item">
+                <span className="about-timeline__signal">{item.signal}</span>
+                <div className="about-timeline__copy">
+                  <h3>{item.label}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="about-cards">
+            {copy.about.cards.map((card) => (
+              <article key={card.title} className="about-card">
+                <p className="about-card__quote">{card.quote}</p>
+                <span className="about-card__signal">{card.signal}</span>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="about-media">
+          <img src="/featured-item1.jpeg" alt="" loading="lazy" />
+          <AboutMark />
         </div>
       </ScrollReveal>
     </section>
