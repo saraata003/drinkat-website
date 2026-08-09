@@ -297,54 +297,54 @@ function About({ copy }) {
                 key={item.signal}
                 className={`about-timeline__item about-reveal about-reveal--${index + 4}`}
               >
-                <div className="about-timeline__beat">
+                <div className="about-timeline__rail">
                   <span className="about-timeline__signal">{item.signal}</span>
-                  <div className="about-timeline__copy">
-                    <h3>{item.label}</h3>
-                    <p>{item.body}</p>
-                  </div>
+                  {index < copy.about.timeline.length - 1 ? (
+                    <span
+                      className={`about-timeline__arrow about-timeline__arrow--${index === 0 ? 'a' : 'b'}`}
+                      aria-hidden="true"
+                    >
+                      {index === 0 ? (
+                        <svg viewBox="0 0 72 128" focusable="false" preserveAspectRatio="xMidYMid meet">
+                          <path
+                            className="about-timeline__arrow-path"
+                            d="M36 6
+                              C22 22, 18 38, 28 48
+                              C42 62, 60 56, 58 38
+                              C56 22, 38 24, 34 38
+                              C30 54, 34 72, 36 88
+                              C37 98, 36 104, 36 108"
+                          />
+                          <path
+                            className="about-timeline__arrow-head"
+                            d="M22 96 L36 118 L50 96"
+                          />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 72 128" focusable="false" preserveAspectRatio="xMidYMid meet">
+                          <path
+                            className="about-timeline__arrow-path"
+                            d="M36 6
+                              C50 20, 56 34, 46 48
+                              C34 64, 12 60, 14 40
+                              C16 24, 32 20, 42 32
+                              C52 44, 48 62, 40 76
+                              C34 88, 30 96, 28 104
+                              C30 108, 32 110, 34 112"
+                          />
+                          <path
+                            className="about-timeline__arrow-head"
+                            d="M18 98 L34 120 L44 94"
+                          />
+                        </svg>
+                      )}
+                    </span>
+                  ) : null}
                 </div>
-                {index < copy.about.timeline.length - 1 ? (
-                  <span
-                    className={`about-timeline__arrow about-timeline__arrow--${index === 0 ? 'a' : 'b'}`}
-                    aria-hidden="true"
-                  >
-                    {index === 0 ? (
-                      <svg viewBox="0 0 72 128" focusable="false">
-                        <path
-                          className="about-timeline__arrow-path"
-                          d="M36 6
-                            C22 22, 18 38, 28 48
-                            C42 62, 60 56, 58 38
-                            C56 22, 38 24, 34 38
-                            C30 54, 34 72, 36 88
-                            C37 98, 36 104, 36 108"
-                        />
-                        <path
-                          className="about-timeline__arrow-head"
-                          d="M22 96 L36 118 L50 96"
-                        />
-                      </svg>
-                    ) : (
-                      <svg viewBox="0 0 72 128" focusable="false">
-                        <path
-                          className="about-timeline__arrow-path"
-                          d="M36 6
-                            C50 20, 56 34, 46 48
-                            C34 64, 12 60, 14 40
-                            C16 24, 32 20, 42 32
-                            C52 44, 48 62, 40 76
-                            C34 88, 30 96, 28 104
-                            C30 108, 32 110, 34 112"
-                        />
-                        <path
-                          className="about-timeline__arrow-head"
-                          d="M18 98 L34 120 L44 94"
-                        />
-                      </svg>
-                    )}
-                  </span>
-                ) : null}
+                <div className="about-timeline__copy">
+                  <h3>{item.label}</h3>
+                  <p>{item.body}</p>
+                </div>
               </li>
             ))}
           </ol>
