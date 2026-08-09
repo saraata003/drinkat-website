@@ -87,8 +87,7 @@ video {
     transform: none !important;
   }
 
-  .about-timeline::before,
-  .about-timeline__item::before {
+  .about-timeline__signal::after {
     transform: none !important;
     animation: none !important;
   }

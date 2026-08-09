@@ -1195,15 +1195,15 @@ h1 span {
   transition-delay: 820ms;
 }
 
-.about-layout.is-visible .about-timeline__item:nth-child(1)::before {
+.about-layout.is-visible .about-timeline__item:nth-child(1) .about-timeline__signal::after {
   transition-delay: 360ms;
 }
 
-.about-layout.is-visible .about-timeline__item:nth-child(2)::before {
+.about-layout.is-visible .about-timeline__item:nth-child(2) .about-timeline__signal::after {
   transition-delay: 480ms;
 }
 
-.about-layout.is-visible .about-timeline__item:nth-child(3)::before {
+.about-layout.is-visible .about-timeline__item:nth-child(3) .about-timeline__signal::after {
   transition-delay: 600ms;
 }
 
