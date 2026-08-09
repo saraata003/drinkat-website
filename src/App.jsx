@@ -700,7 +700,7 @@ function ContactFooter({ copy }) {
 }
 
 function App() {
-  const [language, setLanguage] = useState('ar')
+  const [language, setLanguage] = useState('en')
   const [path, setPath] = useState(() => window.location.pathname)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
