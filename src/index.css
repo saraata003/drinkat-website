@@ -88,8 +88,7 @@ video {
   }
 
   .about-timeline::before,
-  .about-timeline__item::before,
-  .about-media img {
+  .about-timeline__item::before {
     transform: none !important;
     animation: none !important;
   }

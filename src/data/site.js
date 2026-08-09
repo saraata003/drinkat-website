@@ -8,7 +8,6 @@ export const brand = {
   cup: '/cup.png',
   heroVideo: '/hero-airport-branch2.mp4',
   backgroundVideo: '/background-vid2.mp4',
-  featuredImage: '/featured-item1.jpeg',
   parallaxImage: '/locations-feature.jpeg',
 }
 

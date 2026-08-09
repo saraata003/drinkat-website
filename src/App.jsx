@@ -257,30 +257,6 @@ function Hero({ copy, onNavigate }) {
   )
 }
 
-function AboutMark() {
-  return (
-    <div className="about-media__mark" aria-hidden="true">
-      <div className="about-media__mark-word" lang="en">
-        <span>D</span>
-        <span>R</span>
-        <span>I</span>
-        <span>N</span>
-        <span>K</span>
-        <span>A</span>
-        <span>
-          T<sup>TM</sup>
-        </span>
-      </div>
-      <div className="about-media__mark-tag" lang="en">
-        <span>Enjoy</span>
-        <span>the</span>
-        <span>fresh</span>
-        <span>energy</span>
-      </div>
-    </div>
-  )
-}
-
 function About({ copy }) {
   return (
     <section id="about" className="section about-section">
@@ -318,11 +294,6 @@ function About({ copy }) {
               </article>
             ))}
           </div>
-        </div>
-
-        <div className="about-media about-reveal about-reveal--media">
-          <img src="/featured-item1.jpeg" alt="" loading="lazy" />
-          <AboutMark />
         </div>
       </ScrollReveal>
     </section>

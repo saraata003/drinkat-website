@@ -866,10 +866,8 @@ h1 span {
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: stretch;
-  max-width: 1180px;
+  max-width: 760px;
 }
 
 .scroll-reveal.about-layout {
