@@ -1067,54 +1067,12 @@ h1 span {
   transform-origin: right center;
 }
 
-.about-media {
-  position: relative;
-  min-height: 100%;
-  overflow: hidden;
-  background: #061818;
-  align-self: stretch;
-}
-
-.about-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 32rem;
-  object-fit: cover;
-  filter: saturate(0.95) contrast(1.05);
-  transform: scale(1.08);
-  transition: transform 1600ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
-}
-
-.about-layout.is-visible .about-media img {
-  transform: scale(1);
-  animation: about-media-drift 12s ease-in-out 1.6s infinite alternate;
-}
-
-@keyframes about-media-drift {
-  from {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: scale(1.04) translate3d(0, -1.25%, 0);
-  }
-}
-
 .about-reveal {
   opacity: 0;
   transform: translateY(1.35rem);
   transition:
     opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.about-reveal--media {
-  transform: translateX(1.5rem);
-}
-
-[dir='rtl'] .about-reveal--media {
-  transform: translateX(-1.5rem);
 }
 
 .about-layout.is-visible .about-reveal {
@@ -1174,10 +1132,6 @@ h1 span {
   transition-delay: 820ms;
 }
 
-.about-reveal--media {
-  transition-delay: 180ms;
-}
-
 .about-layout.is-visible .about-timeline__item:nth-child(1)::before {
   transition-delay: 360ms;
 }
@@ -1188,80 +1142,6 @@ h1 span {
 
 .about-layout.is-visible .about-timeline__item:nth-child(3)::before {
   transition-delay: 600ms;
-}
-
-.about-media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(13, 38, 39, 0.12) 0%, rgba(13, 38, 39, 0.55) 100%),
-    linear-gradient(90deg, rgba(13, 38, 39, 0.4) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-[dir='rtl'] .about-media::after {
-  background:
-    linear-gradient(180deg, rgba(13, 38, 39, 0.12) 0%, rgba(13, 38, 39, 0.55) 100%),
-    linear-gradient(270deg, rgba(13, 38, 39, 0.4) 0%, transparent 50%);
-}
-
-.about-media__mark {
-  position: absolute;
-  z-index: 1;
-  top: 8%;
-  inset-inline-end: 0.75rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  color: #ffffff;
-  opacity: 0.72;
-  pointer-events: none;
-  user-select: none;
-}
-
-[dir='ltr'] .about-media__mark {
-  flex-direction: row-reverse;
-}
-
-.about-media__mark-word {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
-  line-height: 0.88;
-  letter-spacing: 0.02em;
-}
-
-.about-media__mark-word span {
-  display: block;
-  position: relative;
-}
-
-.about-media__mark-word sup {
-  position: absolute;
-  top: 0.15em;
-  inset-inline-start: 100%;
-  margin-inline-start: 0.12em;
-  font-family: var(--font-rounded);
-  font-size: 0.22em;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-.about-media__mark-tag {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding-top: 0.35rem;
-  font-family: var(--font-rounded);
-  font-size: clamp(0.68rem, 1.3vw, 0.85rem);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  line-height: 1.35;
-  text-transform: uppercase;
 }
 
 .section-palms {
@@ -2363,24 +2243,6 @@ h1 span {
 
   .hero-actions {
     margin-top: 0.15rem;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .about-media {
-    order: -1;
-    min-height: 16rem;
-  }
-
-  .about-media img {
-    min-height: 16rem;
-    aspect-ratio: 16 / 10;
-  }
-
-  .about-media__mark {
-    display: none;
   }
 
   .about-cards {
