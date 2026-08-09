@@ -87,7 +87,8 @@ video {
     transform: none !important;
   }
 
-  .about-timeline__signal::after {
+  .about-timeline__arrow {
+    opacity: 0.75 !important;
     transform: none !important;
     animation: none !important;
   }

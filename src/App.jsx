@@ -297,11 +297,20 @@ function About({ copy }) {
                 key={item.signal}
                 className={`about-timeline__item about-reveal about-reveal--${index + 4}`}
               >
-                <span className="about-timeline__signal">{item.signal}</span>
-                <div className="about-timeline__copy">
-                  <h3>{item.label}</h3>
-                  <p>{item.body}</p>
+                <div className="about-timeline__beat">
+                  <span className="about-timeline__signal">{item.signal}</span>
+                  <div className="about-timeline__copy">
+                    <h3>{item.label}</h3>
+                    <p>{item.body}</p>
+                  </div>
                 </div>
+                {index < copy.about.timeline.length - 1 ? (
+                  <span className="about-timeline__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path d="M12 4v12.5M7.5 12.5 12 17l4.5-4.5" />
+                    </svg>
+                  </span>
+                ) : null}
               </li>
             ))}
           </ol>
