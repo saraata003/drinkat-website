@@ -373,9 +373,11 @@ function Faq({ copy }) {
                   role="region"
                   aria-labelledby={buttonId}
                   className="faq-panel"
-                  hidden={!isOpen}
+                  aria-hidden={!isOpen}
                 >
-                  <p>{item.answer}</p>
+                  <div className="faq-panel__inner">
+                    <p>{item.answer}</p>
+                  </div>
                 </div>
               </div>
             )
