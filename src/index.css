@@ -81,8 +81,20 @@ video {
     animation: none !important;
   }
 
-  .scroll-reveal {
+  .scroll-reveal,
+  .about-reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .about-timeline::before,
+  .about-timeline__item::before,
+  .about-media img {
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .about-layout.is-visible .about-card__signal {
+    animation: none !important;
   }
 }

@@ -34,17 +34,17 @@ export const uiCopy = {
         {
           signal: '2019',
           label: '7th Circle',
-          body: 'First Drinkat branch. Learning the market and shaping the experience.',
+          body: "Our journey began with Drinkat's first branch in 7th Circle. That first chapter was about learning, understanding the market, and shaping the Drinkat experience.",
         },
         {
           signal: '2021',
           label: 'Pause',
-          body: 'COVID closed the doors — and set up a stronger comeback.',
+          body: 'In 2021, the branch closed because of the impact of COVID-19 — but that pause laid the foundation for a stronger comeback.',
         },
         {
           signal: 'NOW',
           label: 'Back bigger',
-          body: 'Fresh drinks, smash burgers, and energy across Amman & Zarqa.',
+          body: 'Today we are back with fresh drinks, smash burgers, and energy across Amman and Zarqa — still growing, still true to what we started.',
         },
       ],
       cards: [
@@ -52,13 +52,13 @@ export const uiCopy = {
           signal: 'JO',
           title: 'Our vision',
           quote: 'From Amman to all of Jordan, and from Jordan further still.',
-          body: 'Closer to everyone — Amman first, then Irbid, the kingdom, and beyond.',
+          body: "To be closer to everyone — starting by covering Amman, then expanding to Irbid and the rest of Jordan's governorates, and eventually taking the Drinkat experience beyond Jordan.",
         },
         {
           signal: 'FRESH',
           title: 'Our mission',
           quote: 'Fresh, modern, and made for today\'s generation.',
-          body: 'Coffee, juices, and Angus smash burgers — quality you can feel.',
+          body: 'To serve fresh food and drinks in a modern way that fits the new generation — from coffee and juices to smash burgers made with Angus beef — with consistent quality and a youthful, energetic experience.',
         },
       ],
     },
@@ -184,17 +184,17 @@ export const uiCopy = {
         {
           signal: '2019',
           label: 'الدوار السابع',
-          body: 'أول فرع لدرينكات. تعلّم، فهم للسوق، وبناء التجربة.',
+          body: 'انطلقت رحلتنا بافتتاح أول فرع لدرينكات في الدوار السابع عام 2019. كانت المرحلة الأولى للتعلّم، وفهم السوق، وتطوير تجربة درينكات.',
         },
         {
           signal: '2021',
           label: 'توقف',
-          body: 'كورونا أغلقت الأبواب — ومهّدت لانطلاقة أقوى.',
+          body: 'في عام 2021 أُغلق الفرع بسبب تداعيات جائحة كورونا، لكنه وضع الأساس لانطلاقة أقوى.',
         },
         {
           signal: 'الآن',
           label: 'رجوع أقوى',
-          body: 'مشروبات طازجة، برغر سماش، وطاقة في عمّان والزرقاء.',
+          body: 'اليوم رجعنا بمشروبات طازجة، برغر سماش، وطاقة في عمّان والزرقاء — وما زلنا نكبر ونحافظ على بدايتنا.',
         },
       ],
       cards: [
@@ -202,13 +202,13 @@ export const uiCopy = {
           signal: 'JO',
           title: 'رؤيتنا',
           quote: 'من عمّان إلى كل الأردن، ومن الأردن إلى أبعد.',
-          body: 'نكون أقرب للجميع — عمّان أولاً، ثم إربد، المملكة، وما بعد.',
+          body: 'أن نكون أقرب إلى الجميع؛ نبدأ بتغطية عمّان، ثم نتوسع إلى إربد وباقي محافظات المملكة، وصولًا إلى نقل تجربة درينكات خارج الأردن.',
         },
         {
           signal: 'FRESH',
           title: 'رسالتنا',
           quote: 'طازج، عصري، ومصنوع لجيل اليوم.',
-          body: 'قهوة، عصائر، وسماش برغر من لحم أنغس — جودة تحسّها.',
+          body: 'تقديم الطعام والمشروبات الطازجة بصورة عصرية تناسب الجيل الجديد، من القهوة والعصائر إلى سماش برغر المحضّر من لحم أنغس، بجودة ثابتة وتجربة شبابية مليئة بالطاقة.',
         },
       ],
     },

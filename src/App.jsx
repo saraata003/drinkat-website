@@ -286,13 +286,16 @@ function About({ copy }) {
     <section id="about" className="section about-section">
       <ScrollReveal className="about-layout">
         <div className="about-story">
-          <p className="eyebrow">{copy.about.eyebrow}</p>
-          <h2 className="about-story__title">{copy.about.timelineTitle}</h2>
-          <p className="about-story__quote">{copy.about.timelineQuote}</p>
+          <p className="about-reveal about-reveal--1 eyebrow">{copy.about.eyebrow}</p>
+          <h2 className="about-reveal about-reveal--2 about-story__title">{copy.about.timelineTitle}</h2>
+          <p className="about-reveal about-reveal--3 about-story__quote">{copy.about.timelineQuote}</p>
 
           <ol className="about-timeline">
-            {copy.about.timeline.map((item) => (
-              <li key={item.signal} className="about-timeline__item">
+            {copy.about.timeline.map((item, index) => (
+              <li
+                key={item.signal}
+                className={`about-timeline__item about-reveal about-reveal--${index + 4}`}
+              >
                 <span className="about-timeline__signal">{item.signal}</span>
                 <div className="about-timeline__copy">
                   <h3>{item.label}</h3>
@@ -303,8 +306,11 @@ function About({ copy }) {
           </ol>
 
           <div className="about-cards">
-            {copy.about.cards.map((card) => (
-              <article key={card.title} className="about-card">
+            {copy.about.cards.map((card, index) => (
+              <article
+                key={card.title}
+                className={`about-card about-reveal about-reveal--${index + 7}`}
+              >
                 <p className="about-card__quote">{card.quote}</p>
                 <span className="about-card__signal">{card.signal}</span>
                 <h3>{card.title}</h3>
@@ -314,7 +320,7 @@ function About({ copy }) {
           </div>
         </div>
 
-        <div className="about-media">
+        <div className="about-media about-reveal about-reveal--media">
           <img src="/featured-item1.jpeg" alt="" loading="lazy" />
           <AboutMark />
         </div>
