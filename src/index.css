@@ -88,7 +88,7 @@ video {
   }
 
   .about-timeline__arrow {
-    opacity: 0.75 !important;
+    opacity: 1 !important;
     transform: none !important;
     animation: none !important;
   }
