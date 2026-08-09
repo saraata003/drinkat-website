@@ -284,6 +284,7 @@ function AboutMark() {
 function About({ copy }) {
   return (
     <section id="about" className="section about-section">
+      <AboutMark />
       <ScrollReveal className="about-layout">
         <div className="about-story">
           <p className="about-reveal about-reveal--1 eyebrow">{copy.about.eyebrow}</p>
@@ -318,10 +319,6 @@ function About({ copy }) {
               </article>
             ))}
           </div>
-        </div>
-
-        <div className="about-media about-reveal about-reveal--media">
-          <AboutMark />
         </div>
       </ScrollReveal>
     </section>
