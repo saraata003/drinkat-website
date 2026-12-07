@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import DrinkatSiteBackground from './components/DrinkatSiteBackground'
 import ContactFab from './components/ContactFab'
 import ScrollReveal from './components/ScrollReveal'
-import { aboutSections, branches, brand, contact, navLinks, socials } from './data/site'
+import { branches, brand, contact, navLinks, socials } from './data/site'
 import { heroMenuItems, menuArabic, menuCategories } from './data/menu'
 import { uiCopy } from './data/translations'
 import './App.css'
@@ -41,16 +41,16 @@ function PriceList({ item, copy }) {
   )
 }
 
-function TalabatOrderButton({ label, className = '' }) {
+function TalabatOrderButton({ label, className = '', variant = 'logo' }) {
   return (
     <a
-      className={`talabat-order-button ${className}`.trim()}
+      className={`talabat-order-button talabat-order-button--${variant} ${className}`.trim()}
       href={contact.talabat}
       target="_blank"
       rel="noreferrer"
-      aria-label={label}
+      aria-label={variant === 'logo' ? label : undefined}
     >
-      <img src="/talabat-logo.png" alt="" />
+      {variant === 'text' ? <span>{label}</span> : <img src="/talabat-logo.png" alt="" />}
     </a>
   )
 }
@@ -140,7 +140,11 @@ function AppHeader({
             >
               <TranslationIcon />
             </button>
-            <TalabatOrderButton label={copy.header.orderNow} className="talabat-order-button--header" />
+            <TalabatOrderButton
+              label={copy.header.orderNow}
+              className="talabat-order-button--header"
+              variant="text"
+            />
           </div>
         </div>
       </header>
@@ -253,148 +257,169 @@ function Hero({ copy, onNavigate }) {
   )
 }
 
-function About({ copy, language }) {
-  const story = aboutSections[0]
-  const storySubtitle = language === 'ar' ? story.subtitleAr : story.subtitle
-  const storyBody = language === 'ar' ? story.bodyAr : story.body
+function AboutMark() {
+  return (
+    <div className="about-brand" aria-hidden="true">
+      <div className="about-brand__tag" lang="en">
+        <span>Enjoy</span>
+        <span>the</span>
+        <span>fresh</span>
+        <span>energy</span>
+      </div>
+      <div className="about-brand__word" lang="en">
+        <span>D</span>
+        <span>R</span>
+        <span>I</span>
+        <span>N</span>
+        <span>K</span>
+        <span>A</span>
+        <span>
+          T<sup>TM</sup>
+        </span>
+      </div>
+    </div>
+  )
+}
 
+function About({ copy }) {
   return (
     <section id="about" className="section about-section">
-      <div className="about-section__palms" aria-hidden="true">
-        <img className="about-palm about-palm--left" src="/palm-tree.png" alt="" loading="lazy" />
-        <img className="about-palm about-palm--right" src="/palm-tree.png" alt="" loading="lazy" />
-      </div>
-      <ScrollReveal className="split-section about-section__content">
-        <div className="split-kicker">
-          <p className="eyebrow">{copy.about.eyebrow}</p>
-          <h2>{copy.about.title}</h2>
-        </div>
-        <div className="split-body">
-          <h3>{storySubtitle}</h3>
-          <p>{storyBody}</p>
-          <a className="text-link" href="#impact">
-            {copy.about.link}
-          </a>
+      <AboutMark />
+      <ScrollReveal className="about-layout">
+        <div className="about-story">
+          <p className="about-reveal about-reveal--1 eyebrow">{copy.about.eyebrow}</p>
+          <h2 className="about-reveal about-reveal--2 about-story__title">{copy.about.timelineTitle}</h2>
+          <p className="about-reveal about-reveal--3 about-story__quote">{copy.about.timelineQuote}</p>
+
+          <ol className="about-timeline">
+            {copy.about.timeline.map((item, index) => (
+              <li
+                key={item.signal}
+                className={`about-timeline__item about-reveal about-reveal--${index + 4}`}
+              >
+                <div className="about-timeline__rail">
+                  <span className="about-timeline__signal">{item.signal}</span>
+                  {index < copy.about.timeline.length - 1 ? (
+                    <span
+                      className={`about-timeline__arrow about-timeline__arrow--${index === 0 ? 'a' : 'b'}`}
+                      aria-hidden="true"
+                    >
+                      {index === 0 ? (
+                        <svg viewBox="0 0 72 128" focusable="false" preserveAspectRatio="xMidYMid meet">
+                          <path
+                            className="about-timeline__arrow-path"
+                            d="M36 6
+                              C22 22, 18 38, 28 48
+                              C42 62, 60 56, 58 38
+                              C56 22, 38 24, 34 38
+                              C30 54, 34 72, 36 88
+                              C37 98, 36 104, 36 108"
+                          />
+                          <path
+                            className="about-timeline__arrow-head"
+                            d="M22 96 L36 118 L50 96"
+                          />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 72 128" focusable="false" preserveAspectRatio="xMidYMid meet">
+                          <path
+                            className="about-timeline__arrow-path"
+                            d="M36 6
+                              C50 20, 56 34, 46 48
+                              C34 64, 12 60, 14 40
+                              C16 24, 32 20, 42 32
+                              C52 44, 48 62, 40 76
+                              C34 88, 30 96, 28 104
+                              C30 108, 32 110, 34 112"
+                          />
+                          <path
+                            className="about-timeline__arrow-head"
+                            d="M18 98 L34 120 L44 94"
+                          />
+                        </svg>
+                      )}
+                    </span>
+                  ) : null}
+                </div>
+                <div className="about-timeline__copy">
+                  <h3>{item.label}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="about-cards">
+            {copy.about.cards.map((card, index) => (
+              <article
+                key={card.title}
+                className={`about-card about-reveal about-reveal--${index + 7}`}
+              >
+                <p className="about-card__quote">{card.quote}</p>
+                <span className="about-card__signal">{card.signal}</span>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </ScrollReveal>
     </section>
   )
 }
 
-function LocationsFeature({ copy }) {
-  return (
-    <section className="locations-feature">
-      <div>
-        <p className="eyebrow">{copy.locationsFeature.eyebrow}</p>
-        <h2>{copy.locationsFeature.title}</h2>
-        <a className="primary-action dark-action" href="#visit">
-          {copy.locationsFeature.action}
-        </a>
-      </div>
-    </section>
-  )
-}
+function Faq({ copy }) {
+  const [openIndex, setOpenIndex] = useState(0)
 
-function MenuItemRow({ item, copy, language }) {
   return (
-    <article className="menu-page-item">
-      <img src={item.imageSrc} alt="" loading="lazy" />
-      <div className="menu-page-item__body">
-        <div className="menu-page-item__head">
-          <h3>{localizedItemName(item, language)}</h3>
-          <PriceList item={item} copy={copy} />
+    <section id="faq" className="section faq-section">
+      <div className="section-palms" aria-hidden="true">
+        <img className="section-palm section-palm--left" src="/palm-tree.png" alt="" loading="lazy" />
+        <img className="section-palm section-palm--right" src="/palm-tree.png" alt="" loading="lazy" />
+      </div>
+      <ScrollReveal className="faq-layout">
+        <div className="section-heading left-heading faq-heading">
+          <h2>{copy.faq.title}</h2>
         </div>
-        {localizedItemDescription(item, language) && (
-          <p>{localizedItemDescription(item, language)}</p>
-        )}
-        <TalabatOrderButton label={copy.menu.itemOrder} className="talabat-order-button--item" />
-      </div>
-    </article>
-  )
-}
+        <div className="faq-list">
+          {copy.faq.items.map((item, index) => {
+            const isOpen = openIndex === index
+            const panelId = `faq-panel-${index}`
+            const buttonId = `faq-trigger-${index}`
 
-function MenuBrowse({ copy, language, onNavigate }) {
-  return (
-    <section id="menu" className="section menu-section menu-page-section">
-      <div className="menu-page-toolbar">
-        <a className="text-link menu-page-back" href="/" onClick={(event) => onNavigate(event, '/')}>
-          {copy.menu.backToHome}
-        </a>
-      </div>
-      <div className="section-heading">
-        <p className="eyebrow">{copy.menu.eyebrow}</p>
-        <h2>{copy.menu.title}</h2>
-        <p>{copy.menu.browseByCategory}</p>
-      </div>
-      <div className="menu-browse-grid">
-        {menuCategories.map((category) => {
-          const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
-
-          return (
-            <a
-              key={category.id}
-              className="menu-browse-card"
-              href={`/menu/${category.id}`}
-              onClick={(event) => onNavigate(event, `/menu/${category.id}`)}
-            >
-              <img src={category.imageSrc} alt="" loading="lazy" />
-              <span>{categoryTitle}</span>
-            </a>
-          )
-        })}
-      </div>
-      <div className="section-action">
-        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" />
-      </div>
+            return (
+              <div key={item.question} className={`faq-item${isOpen ? ' is-open' : ''}`}>
+                <h3>
+                  <button
+                    id={buttonId}
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                  >
+                    <span>{item.question}</span>
+                    <span className="faq-trigger__icon" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="faq-panel"
+                  aria-hidden={!isOpen}
+                >
+                  <div className="faq-panel__inner">
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </ScrollReveal>
     </section>
   )
-}
-
-function MenuCategoryPage({ category, copy, language, onNavigate }) {
-  const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
-  const categoryMeta = language === 'ar' ? category.title : category.titleAr
-
-  return (
-    <section id="menu" className="section menu-section menu-page-section">
-      <div className="menu-page-toolbar">
-        <a className="text-link menu-page-back" href="/menu" onClick={(event) => onNavigate(event, '/menu')}>
-          {copy.menu.backToMenu}
-        </a>
-      </div>
-      <div className="menu-page-category-heading">
-        <h2>
-          {categoryTitle}
-          <span className="menu-page-category-meta"> · {categoryMeta}</span>
-        </h2>
-      </div>
-      <div className="menu-page-items">
-        {category.items.map((item) => (
-          <MenuItemRow key={`${category.id}-${item.name}`} item={item} copy={copy} language={language} />
-        ))}
-      </div>
-      <div className="section-action">
-        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" />
-      </div>
-    </section>
-  )
-}
-
-function Menu({ copy, language, path, onNavigate }) {
-  const categoryId = path.startsWith('/menu/') ? path.slice('/menu/'.length) : ''
-  const activeCategory = menuCategories.find((category) => category.id === categoryId)
-
-  if (categoryId && activeCategory) {
-    return (
-      <MenuCategoryPage
-        category={activeCategory}
-        copy={copy}
-        language={language}
-        onNavigate={onNavigate}
-      />
-    )
-  }
-
-  return <MenuBrowse copy={copy} language={language} onNavigate={onNavigate} />
 }
 
 function LocationPinIcon() {
@@ -486,41 +511,147 @@ function BranchMedia({ videoSrc, posterSrc, label }) {
   )
 }
 
-function Visit({ copy, language }) {
+function LocationsFeature({ copy, language }) {
+  function branchName(branch) {
+    return language === 'ar' ? branch.nameAr : branch.name
+  }
+
   return (
-    <section id="visit" className="section visit-section">
-      <div className="section-heading left-heading">
-        <p className="eyebrow">{copy.visit.eyebrow}</p>
-        <h2>{copy.visit.title}</h2>
-      </div>
+    <section id="visit" className="section branches-directory-section">
+      <ScrollReveal className="branches-directory">
+        <div className="section-heading branches-directory__heading">
+          <h2>{copy.locationsFeature.title}</h2>
+        </div>
+      </ScrollReveal>
+
       <div className="branches-grid">
         {branches.map((branch) => {
-          const branchName = language === 'ar' ? branch.nameAr : branch.name
+          const name = branchName(branch)
 
           return (
-            <a
-              className="branch-card"
-              key={branch.name}
-              href={branch.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${copy.visit.viewLocation}: ${branchName}`}
-            >
-              <span className="branch-card__loc-icon" aria-hidden="true">
-                <LocationPinIcon />
-              </span>
-              <BranchMedia videoSrc={branch.video} posterSrc={branch.poster} label={branchName} />
-              <div>
-                <p>{language === 'ar' ? branch.cityAr : branch.city}</p>
-                <h3>{branchName}</h3>
-                <span>{language === 'ar' ? branch.descriptionAr : branch.description}</span>
+            <article className="branch-card" key={branch.name}>
+              <a
+                className="branch-card__media-link"
+                href={branch.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${copy.visit.viewLocation}: ${name}`}
+              >
+                <span className="branch-card__loc-icon" aria-hidden="true">
+                  <LocationPinIcon />
+                </span>
+                <BranchMedia videoSrc={branch.video} posterSrc={branch.poster} label={name} />
+              </a>
+              <div className="branch-card__body">
+                <h3>{name}</h3>
               </div>
-            </a>
+            </article>
           )
         })}
       </div>
     </section>
   )
+}
+
+function MenuItemRow({ item, copy, language }) {
+  return (
+    <article className="menu-page-item">
+      <div className="menu-page-item__media">
+        <img src={item.imageSrc} alt="" loading="lazy" />
+      </div>
+      <div className="menu-page-item__body">
+        <h3>{localizedItemName(item, language)}</h3>
+        {localizedItemDescription(item, language) && (
+          <p>{localizedItemDescription(item, language)}</p>
+        )}
+        <PriceList item={item} copy={copy} />
+      </div>
+    </article>
+  )
+}
+
+function MenuBrowse({ copy, language, onNavigate }) {
+  return (
+    <section id="menu" className="section menu-section menu-page-section">
+      <div className="menu-page-toolbar">
+        <a className="text-link menu-page-back" href="/" onClick={(event) => onNavigate(event, '/')}>
+          {copy.menu.backToHome}
+        </a>
+      </div>
+      <div className="section-heading">
+        <p className="eyebrow">{copy.menu.eyebrow}</p>
+        <h2>{copy.menu.title}</h2>
+        <p>{copy.menu.browseByCategory}</p>
+      </div>
+      <div className="menu-browse-grid">
+        {menuCategories.map((category) => {
+          const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
+
+          return (
+            <a
+              key={category.id}
+              className="menu-browse-card"
+              href={`/menu/${category.id}`}
+              onClick={(event) => onNavigate(event, `/menu/${category.id}`)}
+            >
+              <img src={category.imageSrc} alt="" loading="lazy" />
+              <span>{categoryTitle}</span>
+            </a>
+          )
+        })}
+      </div>
+      <div className="section-action">
+        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" variant="text" />
+      </div>
+    </section>
+  )
+}
+
+function MenuCategoryPage({ category, copy, language, onNavigate }) {
+  const categoryTitle = language === 'ar' ? menuArabic.categories[category.id] : category.title
+  const categoryMeta = language === 'ar' ? category.title : category.titleAr
+
+  return (
+    <section id="menu" className="section menu-section menu-page-section">
+      <div className="menu-page-toolbar">
+        <a className="text-link menu-page-back" href="/menu" onClick={(event) => onNavigate(event, '/menu')}>
+          {copy.menu.backToMenu}
+        </a>
+      </div>
+      <div className="menu-page-category-heading">
+        <h2>
+          {categoryTitle}
+          <span className="menu-page-category-meta"> · {categoryMeta}</span>
+        </h2>
+      </div>
+      <div className="menu-page-items">
+        {category.items.map((item) => (
+          <MenuItemRow key={`${category.id}-${item.name}`} item={item} copy={copy} language={language} />
+        ))}
+      </div>
+      <div className="section-action">
+        <TalabatOrderButton label={copy.menu.order} className="talabat-order-button--section" variant="text" />
+      </div>
+    </section>
+  )
+}
+
+function Menu({ copy, language, path, onNavigate }) {
+  const categoryId = path.startsWith('/menu/') ? path.slice('/menu/'.length) : ''
+  const activeCategory = menuCategories.find((category) => category.id === categoryId)
+
+  if (categoryId && activeCategory) {
+    return (
+      <MenuCategoryPage
+        category={activeCategory}
+        copy={copy}
+        language={language}
+        onNavigate={onNavigate}
+      />
+    )
+  }
+
+  return <MenuBrowse copy={copy} language={language} onNavigate={onNavigate} />
 }
 
 function SocialIcon({ platform }) {
@@ -555,75 +686,36 @@ function SocialIcon({ platform }) {
   )
 }
 
-function ExcellenceRibbon({ label }) {
+function Socials({ copy }) {
   return (
-    <span className="excellence-ribbon">
-      <svg className="excellence-ribbon__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M7 4.5h10a1.5 1.5 0 0 1 1.5 1.5V19l-6.25-4.1L6 19V6a1.5 1.5 0 0 1 1.5-1.5z"
-          fill="currentColor"
-        />
-      </svg>
-      <span className="excellence-ribbon__label">{label}</span>
-    </span>
-  )
-}
-
-function Socials({ copy, language }) {
-  const impactSections = aboutSections.slice(1)
-
-  return (
-    <section className="section socials-section">
-      <div id="impact" className="impact-layout">
-        <div className="impact-intro">
+    <section id="socials" className="section community-section">
+      <ScrollReveal className="community-panel">
+        <div className="community-panel__copy">
           <p className="eyebrow">{copy.socials.eyebrow}</p>
           <h2>{copy.socials.title}</h2>
           <p>{copy.socials.copy}</p>
-          <a className="text-link" href={contact.careers} target="_blank" rel="noreferrer">
+          <a className="primary-action community-panel__careers" href={contact.careers} target="_blank" rel="noreferrer">
             {copy.socials.careers}
           </a>
         </div>
-        <div className="impact-cards">
-          {impactSections.map((section) => (
-            <article key={section.title} className={section.excellenceBadge ? 'has-excellence-badge' : undefined}>
-              {section.excellenceBadge && (
-                <ExcellenceRibbon
-                  label={language === 'ar' ? section.excellenceBadge.labelAr : section.excellenceBadge.label}
-                />
-              )}
-              <h3>{language === 'ar' ? section.titleAr : section.title}</h3>
-              <p>{language === 'ar' ? section.bodyAr : section.body}</p>
-              {section.contact && (
-                <div className="inline-contact">
-                  <a href={contact.marketingPhoneHref}>{contact.marketingPhoneDisplay}</a>
-                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                </div>
-              )}
-            </article>
-          ))}
+        <div className="community-panel__socials">
+          <p className="community-panel__follow">{copy.socials.followLabel}</p>
+          <div className="social-links">
+            {socials.map((social) => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${social.label}: ${social.handle}`}
+              >
+                <SocialIcon platform={social.platform} />
+                <span>{social.handle}</span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-
-      <div id="socials" className="newsletter-card">
-        <div>
-          <p className="eyebrow">{copy.socials.latestEyebrow}</p>
-          <h2>{copy.socials.latestTitle}</h2>
-        </div>
-        <div className="social-links">
-          {socials.map((social) => (
-            <a
-              key={social.href}
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${social.label}: ${social.handle}`}
-            >
-              <SocialIcon platform={social.platform} />
-              <span>{social.handle}</span>
-            </a>
-          ))}
-        </div>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }
@@ -677,7 +769,7 @@ function ContactFooter({ copy }) {
 }
 
 function App() {
-  const [language, setLanguage] = useState('ar')
+  const [language, setLanguage] = useState('en')
   const [path, setPath] = useState(() => window.location.pathname)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
@@ -785,10 +877,10 @@ function App() {
         ) : (
           <>
             <Hero copy={copy} onNavigate={navigate} />
-            <About copy={copy} language={language} />
-            <LocationsFeature copy={copy} />
-            <Visit copy={copy} language={language} />
-            <Socials copy={copy} language={language} />
+            <About copy={copy} />
+            <Faq copy={copy} />
+            <LocationsFeature copy={copy} language={language} />
+            <Socials copy={copy} />
           </>
         )}
       </main>

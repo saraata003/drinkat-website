@@ -8,23 +8,21 @@ export const brand = {
   cup: '/cup.png',
   heroVideo: '/hero-airport-branch2.mp4',
   backgroundVideo: '/background-vid2.mp4',
-  featuredImage: '/featured-item1.jpeg',
   parallaxImage: '/locations-feature.jpeg',
 }
 
 export const navLinks = [
   { label: 'Home', href: '/#home' },
   { label: 'About', href: '/#about' },
+  { label: 'FAQ', href: '/#faq' },
   { label: 'Menu', href: '/menu' },
   { label: 'Visit', href: '/#visit' },
   { label: 'Socials', href: '/#socials' },
 ]
 
 export const contact = {
-  phoneDisplay: '0792801212',
-  phoneHref: 'tel:+962792801212',
-  marketingPhoneDisplay: '0792801212',
-  marketingPhoneHref: 'tel:+962792801212',
+  phoneDisplay: '0796632111',
+  phoneHref: 'tel:+962796632111',
   email: 'drinkatjo@gmail.com',
   careers:
     'https://docs.google.com/forms/d/e/1FAIpQLScsr4erBQvOUwT2dNOZMcnz-cY_HlGrxUelzTbtU9TAwc5u0A/viewform',
@@ -39,69 +37,21 @@ export const socials = [
   { platform: 'tiktok', label: 'TikTok', handle: '@drinkat.jo', href: 'https://www.tiktok.com/@drinkat.jo' },
 ]
 
-export const aboutSections = [
-  {
-    title: 'Our story',
-    titleAr: 'قصتنا',
-    subtitle: 'You know the question — we know the answer.',
-    subtitleAr: 'أنت تعرف السؤال، ونحن نعرف الإجابة.',
-    body: 'Drinkat is a modern lifestyle brand for a bold, energetic generation. Great coffee, fresh juices, and signature smash burgers fuel a vibrant social space where youth culture and connection meet — a go-to for students and young professionals who want quality, convenience, and a place that feels like home.',
-    bodyAr:
-      'درينكات علامة عصرية لجيل جريء ومليء بالطاقة. قهوة رائعة، عصائر طازجة، وبرغر سماش مميز في مساحة اجتماعية نابضة تجمع ثقافة الشباب والتواصل، لتكون وجهة للطلاب والشباب الباحثين عن الجودة والراحة ومكان يشعرون فيه كأنه بيتهم.',
-  },
-  {
-    title: 'Ingredients & quality',
-    titleAr: 'المكونات والجودة',
-    subtitle: 'Fresh ingredients, every time',
-    subtitleAr: 'مكونات طازجة في كل مرة',
-    body: 'At Drinkat, quality starts with our ingredients. We use carefully selected coffee beans, fresh fruits, and premium components in every item to ensure consistent taste, freshness, and flavor you can trust.',
-    bodyAr:
-      'في درينكات تبدأ الجودة من المكونات. نستخدم حبوب قهوة مختارة بعناية، فواكه طازجة، ومكونات عالية الجودة في كل منتج لنضمن مذاقاً ثابتاً وطزاجة ونكهة يمكنك الوثوق بها.',
-    excellenceBadge: {
-      label: 'Quality Excellence',
-      labelAr: 'تميز الجودة',
-    },
-  },
-  {
-    title: 'Our team',
-    titleAr: 'فريقنا',
-    subtitle: 'Built by students, for students',
-    subtitleAr: 'بُنيت من الطلاب وللطلاب',
-    body: 'At Drinkat, our team is made up of university students who bring real energy, ambition, and authenticity to the brand. By empowering youth with work opportunities, we create a welcoming environment built by students, for students making every visit feel relatable, lively, and genuine.',
-    bodyAr:
-      'فريق درينكات يتكون من طلاب جامعات يجلبون الطاقة والطموح والروح الحقيقية للعلامة. من خلال تمكين الشباب بفرص عمل، نصنع بيئة مرحبة بُنيت من الطلاب وللطلاب، لتكون كل زيارة قريبة، حيوية، وصادقة.',
-    excellenceBadge: {
-      label: 'People Excellence',
-      labelAr: 'تميز الفريق',
-    },
-  },
-  {
-    title: 'Partnerships & catering',
-    titleAr: 'الشراكات والضيافة',
-    subtitle: 'Marketing & contact',
-    subtitleAr: 'التسويق والتواصل',
-    body: "For sponsorships, events, and catering opportunities, please contact our Marketing Department. We're always open to collaborations and partnerships that bring value, creativity, and memorable experiences to our community.",
-    bodyAr:
-      'للفرص المتعلقة بالرعايات، الفعاليات، وخدمات الضيافة، يرجى التواصل مع قسم التسويق. نحن دائماً منفتحون على التعاون والشراكات التي تضيف قيمة وإبداعاً وتجارب مميزة لمجتمعنا.',
-    contact: true,
-  },
-]
-
 export const branches = [
   {
-    name: 'Airport Road',
-    nameAr: 'طريق المطار',
+    name: 'Marj Al Hamam Food Truck',
+    nameAr: 'مرج الحمام فود ترك',
     city: 'Amman',
     cityAr: 'عمّان',
-    description: 'A high-energy branch serving coffee, fresh drinks, and burgers on Airport Road.',
-    descriptionAr: 'فرع حيوي على طريق المطار يقدم القهوة، المشروبات الطازجة، والبرغر.',
+    description: 'Our food truck on Airport Road in Marj Al Hamam — coffee, fresh drinks, and smash burgers.',
+    descriptionAr: 'فود ترك درينكات في مرج الحمام على طريق المطار — قهوة، مشروبات طازجة، وبرغر سماش.',
     video: '/airport-branch1.mp4',
     poster: '/airport-branch1-poster.jpg',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Marj+Al-Hamam+Airport+Road+Amman+Jordan',
   },
   {
-    name: 'Hashemite University',
-    nameAr: 'الجامعة الهاشمية',
+    name: 'HU Hashemite University',
+    nameAr: 'الجامعة الهاشمية HU',
     city: 'Zarqa',
     cityAr: 'الزرقاء',
     description: 'A student-focused Drinkat spot at Hashemite University.',
@@ -111,8 +61,8 @@ export const branches = [
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkat+Hashemite+University+Zarqa+Jordan',
   },
   {
-    name: 'Middle East University',
-    nameAr: 'جامعة الشرق الأوسط',
+    name: 'MEU Middle East University',
+    nameAr: 'جامعة الشرق الأوسط MEU',
     city: 'Amman',
     cityAr: 'عمّان',
     description: 'A campus branch at Middle East University for coffee, juices, and quick bites.',
