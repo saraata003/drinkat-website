@@ -738,6 +738,7 @@ function ContactFooter({ copy }) {
         </nav>
         <div>
           <h2>{copy.footer.contact}</h2>
+          <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.careers} target="_blank" rel="noreferrer">
             {copy.footer.careers}

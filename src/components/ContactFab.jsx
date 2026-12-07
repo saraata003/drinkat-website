@@ -40,6 +40,21 @@ function BriefcaseIcon() {
   )
 }
 
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M6.5 4.8c.4-1 1.5-1.4 2.4-.9l1.6.9c.8.5 1.1 1.5.7 2.4l-.8 1.8c1.4 2.7 3.6 4.9 6.3 6.3l1.8-.8c.9-.4 1.9-.1 2.4.7l.9 1.6c.5.9.1 2-.9 2.4-1.3.5-2.7.8-4.1.8-6.1 0-11-4.9-11-11 0-1.4.3-2.8.8-4.1z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+    </svg>
+  )
+}
+
 function MailIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -185,6 +200,13 @@ function ContactFab({ copy, open, onOpenChange }) {
             </a>
 
             <p className="contact-dialog__subheading">{copy.contactFab.complaintsHeading}</p>
+
+            <a className="contact-dialog__link" href={contact.phoneHref}>
+              <span className="contact-dialog__icon" aria-hidden="true">
+                <PhoneIcon />
+              </span>
+              <span>{contact.phoneDisplay}</span>
+            </a>
 
             <a className="contact-dialog__link" href={`mailto:${contact.email}`}>
               <span className="contact-dialog__icon" aria-hidden="true">

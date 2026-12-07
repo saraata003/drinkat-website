@@ -21,6 +21,8 @@ export const navLinks = [
 ]
 
 export const contact = {
+  phoneDisplay: '0796632111',
+  phoneHref: 'tel:+962796632111',
   email: 'drinkatjo@gmail.com',
   careers:
     'https://docs.google.com/forms/d/e/1FAIpQLScsr4erBQvOUwT2dNOZMcnz-cY_HlGrxUelzTbtU9TAwc5u0A/viewform',
