@@ -88,7 +88,7 @@ export const uiCopy = {
         {
           question: 'How can I get in touch?',
           answer:
-            'You can reach us by phone, email, or through our social media accounts.',
+            'You can reach us by email or through our social media accounts.',
         },
       ],
     },
@@ -236,7 +236,7 @@ export const uiCopy = {
         {
           question: 'كيف بقدر أتواصل معكم؟',
           answer:
-            'تقدر تتواصل معنا عبر الهاتف، الإيميل، أو حساباتنا على مواقع التواصل الاجتماعي.',
+            'تقدر تتواصل معنا عبر الإيميل أو حساباتنا على مواقع التواصل الاجتماعي.',
         },
       ],
     },
