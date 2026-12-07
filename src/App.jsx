@@ -595,7 +595,6 @@ function Socials({ copy, language }) {
               <p>{language === 'ar' ? section.bodyAr : section.body}</p>
               {section.contact && (
                 <div className="inline-contact">
-                  <a href={contact.marketingPhoneHref}>{contact.marketingPhoneDisplay}</a>
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </div>
               )}
@@ -646,7 +645,6 @@ function ContactFooter({ copy }) {
         </nav>
         <div>
           <h2>{copy.footer.contact}</h2>
-          <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.careers} target="_blank" rel="noreferrer">
             {copy.footer.careers}
